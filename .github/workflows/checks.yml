@@ -1,0 +1,39 @@
+name: Checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python3 -B -m unittest -v
+      - run: node --test tests/engine.test.mjs
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --no-package-lock playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -B -m http.server 8765 --bind 127.0.0.1 --directory docs &
+          trap 'kill "$!"' EXIT
+          curl --retry 5 --retry-connrefused --fail http://127.0.0.1:8765/ -o /dev/null
+          SCREENSHOT_PATH=deltax-field-mobile.png node tests/browser.cjs http://127.0.0.1:8765/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deltax-field-mobile-sintetico
+          path: deltax-field-mobile.png
