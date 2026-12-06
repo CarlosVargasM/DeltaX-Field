@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161615">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>DeltaX Field</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="./">Delta<span>X</span> Field</a>
+    <button id="language" type="button" lang="en">English</button>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <h1 data-text="title">Observaciones de campo</h1>
+        <p data-text="intro">Registra y exporta observaciones desde este dispositivo.</p>
+      </div>
+      <p class="privacy" data-text="privacy">Los registros se mantienen en esta pestaña. Exporta antes de cerrarla.</p>
+    </div>
+    <div class="workspace">
+      <section class="panel">
+        <h2 data-text="capture">Nueva observación</h2>
+        <form id="capture" novalidate autocomplete="off">
+          <label for="producer_id" data-text="producer">Identificador del productor</label>
+          <input id="producer_id" name="producer_id" required aria-describedby="producer_id-error">
+          <small id="producer_id-error"></small>
+          <label for="crop" data-text="crop">Cultivo</label>
+          <input id="crop" name="crop" required aria-describedby="crop-error">
+          <small id="crop-error"></small>
+          <div class="coordinates">
+            <div>
+              <label for="latitude" data-text="latitude">Latitud</label>
+              <input id="latitude" name="latitude" inputmode="decimal" placeholder="−90 a 90" required aria-describedby="latitude-error">
+              <small id="latitude-error"></small>
+            </div>
+            <div>
+              <label for="longitude" data-text="longitude">Longitud</label>
+              <input id="longitude" name="longitude" inputmode="decimal" placeholder="−180 a 180" required aria-describedby="longitude-error">
+              <small id="longitude-error"></small>
+            </div>
+          </div>
+          <label for="observed_at" data-text="date">Fecha y hora de observación</label>
+          <input id="observed_at" name="observed_at" required placeholder="2026-01-15T12:00:00Z" aria-describedby="date-help observed_at-error">
+          <p id="date-help" class="hint" data-text="dateHelp">Incluye segundos y zona horaria (Z o ±HH:MM).</p>
+          <small id="observed_at-error"></small>
+          <div class="actions">
+            <button type="submit" class="primary" data-text="save">Agregar observación</button>
+            <button type="button" id="demo" data-text="demo">Agregar demo</button>
+          </div>
+        </form>
+      </section>
+      <section class="panel">
+        <h2 data-text="records">Registros de esta sesión</h2>
+        <p id="count" class="summary"></p>
+        <label for="filter" data-text="filter">Origen</label>
+        <select id="filter">
+          <option value="all" data-text="all">Todos</option>
+          <option value="local" data-text="local">Captura local</option>
+          <option value="demo" data-text="demoKind">Demo sintética</option>
+        </select>
+        <div id="records"></div>
+        <div class="actions export">
+          <button type="button" id="export" class="primary" data-text="export">Exportar JSON</button>
+          <button type="button" id="full-export" data-text="fullExport">Exportar con datos sensibles</button>
+        </div>
+        <p class="hint" data-text="exportHelp">La exportación predeterminada excluye el identificador y las coordenadas. Se aplica el filtro de origen.</p>
+      </section>
+    </div>
+    <p id="status" role="status"></p>
+  </main>
+</body>
+</html>
