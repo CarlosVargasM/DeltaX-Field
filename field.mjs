@@ -3,6 +3,8 @@ const form = document.querySelector('form');
 const table = document.querySelector('table');
 const status = document.querySelector('output');
 const download = field('download');
+const geoExport = field('geo-export');
+const country = field('country');
 const submit = form.querySelector('button');
 const key = 'deltax-field-v1';
 let records = [];
@@ -26,6 +28,7 @@ function refresh() {
     }
     table.hidden = !records.length;
     download.disabled = !records.length;
+    updateGeoExport();
     status.textContent = records.length + ' observaciones en este navegador';
 }
 
@@ -52,6 +55,7 @@ form.addEventListener('submit', async event => {
             lat: field('lat').valueAsNumber, lon: field('lon').valueAsNumber, note: field('note').value.trim(),
         };
         if (!record.site || !record.crop || !record.note) throw new Error('Completa el código, cultivo y observación.');
+        if (/^[=+@-]/.test(record.site)) throw new Error('El código de sitio no puede comenzar con =, +, @ o -.');
         record.photo = await readPhoto(field('photo').files[0]);
         const latest = JSON.parse(localStorage.getItem(key) ?? '[]');
         localStorage.setItem(key, JSON.stringify([...latest, record]));
@@ -65,14 +69,36 @@ form.addEventListener('submit', async event => {
     }
 });
 
-download.addEventListener('click', () => {
-    const blob = new Blob([JSON.stringify(records, null, 2)], { type: 'application/json' });
+function saveFile(content, mimeType, filename) {
+    const blob = new Blob([content], { type: mimeType });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'DeltaX-Field.json';
+    link.download = filename;
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function updateGeoExport() {
+    geoExport.disabled = !records.some(record => record.country === country.value);
+}
+
+function csvField(value) {
+    let text = String(value);
+    if (typeof value === 'string' && /^[=+@-]/.test(text)) text = "'" + text;
+    return '"' + text.replaceAll('"', '""') + '"';
+}
+
+country.addEventListener('change', updateGeoExport);
+download.addEventListener('click', () => {
+    saveFile(JSON.stringify(records, null, 2), 'application/json', 'DeltaX-Field.json');
+});
+geoExport.addEventListener('click', () => {
+    const rows = records.flatMap((record, index) => record.country === country.value ?
+        [[record.site, 'Field / ' + record.time + ' / ' + (index + 1), record.lon, record.lat]
+            .map(csvField).join(',')] : []);
+    saveFile(['parcela,evidencia,longitud,latitud', ...rows].join('\r\n'),
+        'text/csv;charset=utf-8', 'DeltaX-Field-GeoVerify.csv');
 });
 
 const header = table.tHead.insertRow();
