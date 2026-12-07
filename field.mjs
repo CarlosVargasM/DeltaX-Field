@@ -7,7 +7,7 @@ const backupFile = field('backup-file');
 const restore = field('restore');
 const geoExport = field('geo-export');
 const country = field('country');
-const submit = form.querySelector('button');
+const submit = form.querySelector('button[type="submit"]');
 const key = 'deltax-field-v1';
 const countries = new Set(Array.from(country.options, option => option.value));
 let records = [];
@@ -82,6 +82,7 @@ function readPhoto(photo) {
 
 form.addEventListener('submit', async event => {
     event.preventDefault();
+    if(submit.disabled)return;
     submit.disabled = true;
     try {
         const record = {
