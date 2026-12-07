@@ -1,4 +1,4 @@
-const cacheName = 'deltax-field-app-v2';
+const cacheName = 'deltax-field-app-v3';
 const shell = ['./', './index.html', './style.css', './field.mjs', './torogoz.png'];
 
 self.addEventListener('install', event => {
@@ -6,7 +6,7 @@ self.addEventListener('install', event => {
 });
 self.addEventListener('activate', event => {
     event.waitUntil((async () => {
-        await caches.delete('deltax-field-app-v1');
+        await Promise.all(['deltax-field-app-v1','deltax-field-app-v2'].map(name=>caches.delete(name)));
         await self.clients.claim();
     })());
 });
