@@ -25,6 +25,11 @@
 <output aria-live="polite">Cargando registros locales…</output>
 <div class="scroll"><table hidden><thead></thead><tbody></tbody></table></div>
 <p><button id="download" disabled>Exportar respaldo JSON</button> <button id="geo-export" disabled>Exportar evidencias para GeoVerify</button></p>
+<div class="controls">
+<label>Respaldo de DeltaX Field <input id="backup-file" type="file" accept=".json,application/json"></label>
+<button id="restore" type="button" disabled>Importar observaciones</button>
+</div>
+<p>Las observaciones del respaldo se incorporan al cuaderno local sin reemplazar las existentes.</p>
 </section>
 </main>
 </body>

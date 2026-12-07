@@ -1,11 +1,14 @@
-const cacheName = 'deltax-field-app-v1';
+const cacheName = 'deltax-field-app-v2';
 const shell = ['./', './index.html', './style.css', './field.mjs', './torogoz.png'];
 
 self.addEventListener('install', event => {
     event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(shell)));
 });
 self.addEventListener('activate', event => {
-    event.waitUntil(self.clients.claim());
+    event.waitUntil((async () => {
+        await caches.delete('deltax-field-app-v1');
+        await self.clients.claim();
+    })());
 });
 self.addEventListener('fetch', event => {
     const url = new URL(event.request.url);
