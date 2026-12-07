@@ -11,6 +11,23 @@ const submit = form.querySelector('button');
 const key = 'deltax-field-v1';
 const countries = new Set(Array.from(country.options, option => option.value));
 let records = [];
+let gpsFix = null, gpsGeneration = 0;
+const gpsButton = field('gps-capture');
+const gpsStatus = field('gps-status');
+function clearGps(){gpsGeneration++;gpsFix=null;gpsStatus.textContent='Coordenadas manuales; precisión desconocida.';}
+for(const id of ['lat','lon'])field(id).addEventListener('input',clearGps);
+gpsButton.addEventListener('click',()=>{
+ if(!navigator.geolocation){gpsStatus.textContent='Geolocalización no disponible.';return;}
+ const token=++gpsGeneration;gpsFix=null;gpsStatus.textContent='Solicitando ubicación con permiso…';
+ navigator.geolocation.getCurrentPosition(position=>{
+  if(token!==gpsGeneration)return;
+  const {latitude,longitude,accuracy}=position.coords;
+  if(![latitude,longitude,accuracy].every(Number.isFinite)||accuracy<0){gpsStatus.textContent='Ubicación inválida.';return;}
+  field('lat').value=latitude;field('lon').value=longitude;
+  gpsFix={accuracy_m:accuracy,captured_at:new Date(position.timestamp).toISOString()};
+  gpsStatus.textContent='Precisión estimada por dispositivo: '+accuracy.toFixed(1)+' m. No verifica la ubicación de una fotografía.';
+ },error=>{if(token===gpsGeneration)gpsStatus.textContent='No se pudo obtener GPS: '+error.message;},{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+});
 
 function readRecords() {
     const stored = JSON.parse(localStorage.getItem(key) ?? '[]');
@@ -33,7 +50,7 @@ function refresh() {
     table.tBodies[0].replaceChildren();
     for (const record of records.slice().reverse()) {
         const row = table.tBodies[0].insertRow();
-        for (const value of [record.time, record.country, record.site, record.crop, record.lat, record.lon, record.note]) {
+        for (const value of [record.time, record.country, record.site, record.crop, record.lat, record.lon, record.note, record.gps?.accuracy_m??'Sin dato']) {
             row.insertCell().textContent = value;
         }
         const cell = row.insertCell();
@@ -74,9 +91,12 @@ form.addEventListener('submit', async event => {
         };
         if (!record.site || !record.crop || !record.note) throw new Error('Completa el código, cultivo y observación.');
         if (/^[=+@-]/.test(record.site)) throw new Error('El código de sitio no puede comenzar con =, +, @ o -.');
+        record.gps = gpsFix ? {...gpsFix} : null;
+        if(!Number.isFinite(record.lat)||!Number.isFinite(record.lon)||Math.abs(record.lat)>90||Math.abs(record.lon)>180)throw Error('Coordenadas inválidas.');
         record.photo = await readPhoto(field('photo').files[0]);
         await updateRecords(() => [record]);
         form.reset();
+        clearGps();
         field('country').value = record.country;
         refresh();
     } catch (error) {
@@ -112,9 +132,9 @@ download.addEventListener('click', () => {
 });
 geoExport.addEventListener('click', () => {
     const rows = records.flatMap((record, index) => record.country === country.value ?
-        [[record.site, 'Field / ' + record.time + ' / ' + (index + 1), record.lon, record.lat]
+        [[record.site, 'Field / ' + record.time + ' / ' + (index + 1), record.lon, record.lat, record.gps?.accuracy_m??'', record.gps?.captured_at??'']
             .map(csvField).join(',')] : []);
-    saveFile(['parcela,evidencia,longitud,latitud', ...rows].join('\r\n'),
+    saveFile(['parcela,evidencia,longitud,latitud,precision_m,gps_fecha_utc', ...rows].join('\r\n'),
         'text/csv;charset=utf-8', 'DeltaX-Field-GeoVerify.csv');
 });
 
@@ -122,7 +142,7 @@ function parseBackup(text) {
     const input = JSON.parse(text);
     if (!Array.isArray(input)) throw new Error('El respaldo debe contener una lista de observaciones.');
     return input.map((record, index) => {
-        const { time, country: countryName, site, crop, lat, lon, note, photo = null } = record ?? {};
+        const { time, country: countryName, site, crop, lat, lon, note, photo = null, gps = null } = record ?? {};
         const validText = (value, max) => typeof value === 'string' && value.trim() && value.length <= max;
         const timestamp = typeof time === 'string' ? Date.parse(time) : NaN;
         const photoPattern = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/;
@@ -134,13 +154,14 @@ function parseBackup(text) {
             !Number.isFinite(lat) || Math.abs(lat) > 90 || !Number.isFinite(lon) || Math.abs(lon) > 180) {
             throw new Error('Observación inválida en la posición ' + (index + 1) + '.');
         }
-        return { time, country: countryName, site, crop, lat, lon, note, photo };
+        if(gps!==null&&(!Number.isFinite(gps?.accuracy_m)||gps.accuracy_m<0||typeof gps.captured_at!=='string'||!Number.isFinite(Date.parse(gps.captured_at))))throw Error('Metadatos GPS inválidos en la posición '+(index+1));
+        return { time, country: countryName, site, crop, lat, lon, note, photo, gps:gps===null?null:{accuracy_m:gps.accuracy_m,captured_at:gps.captured_at} };
     });
 }
 
 function recordKey(record) {
     return JSON.stringify([record.time, record.country, record.site, record.crop,
-        record.lat, record.lon, record.note, record.photo ?? null]);
+        record.lat, record.lon, record.note, record.photo ?? null,record.gps?.accuracy_m??null,record.gps?.captured_at??null]);
 }
 
 backupFile.addEventListener('change', () => {
@@ -175,7 +196,7 @@ restore.addEventListener('click', async () => {
 });
 
 const header = table.tHead.insertRow();
-for (const name of ['Fecha UTC', 'País', 'Sitio', 'Cultivo', 'Latitud', 'Longitud', 'Observación', 'Foto']) {
+for (const name of ['Fecha UTC', 'País', 'Sitio', 'Cultivo', 'Latitud', 'Longitud', 'Observación', 'Precisión GPS (m)', 'Foto']) {
     const cell = document.createElement('th');
     cell.scope = 'col';
     cell.textContent = name;
