@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeltaX | Cuaderno de campo</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="field.mjs"></script>
+</head>
+<body data-project="Field">
+<main>
+<header><img class="torogoz" src="torogoz.png" alt="Torogoz DeltaX"><div class="brand">Delta<span>X</span></div><h1>Cuaderno de campo</h1></header>
+<form>
+<div class="controls"><label>País<select id="country"><option>El Salvador</option><option>República Dominicana</option><option>Perú</option></select></label></div>
+<p>Registra observaciones localmente. El código de sitio permite trabajar sin ingresar nombres de personas.</p>
+<div class="controls"><label>Código de sitio<input id="site" required maxlength="120"></label>
+<label>Cultivo<input id="crop" required maxlength="120"></label>
+<label>Latitud<input id="lat" type="number" min="-90" max="90" step="any" required></label>
+<label>Longitud<input id="lon" type="number" min="-180" max="180" step="any" required></label>
+<label>Observación<textarea id="note" required maxlength="4000"></textarea></label>
+<label>Fotografía opcional<input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<button>Guardar observación</button></div>
+</form>
+<section aria-label="Resultados">
+<output aria-live="polite">Cargando registros locales…</output>
+<div class="scroll"><table hidden><thead></thead><tbody></tbody></table></div>
+<p><button id="download" disabled>Exportar respaldo JSON</button></p>
+</section>
+</main>
+</body>
+</html>
