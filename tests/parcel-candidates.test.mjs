@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readCandidates,matches,associate,extent} from '../docs/parcel-candidates.mjs';
+const f={type:'Feature',geometry:{type:'Polygon',coordinates:[[[0,0],[4,0],[4,4],[0,4],[0,0]],[[1,1],[2,1],[2,2],[1,2],[1,1]]]},properties:{candidate_id:'A',year:2025,status:'candidate_not_validated'}};
+const d={type:'FeatureCollection',metadata:{source:'FTW 2e',year:2025},features:[f]};
+test('coordinates, holes and extent',()=>{assert.equal(matches(readCandidates(d),3,3).length,1);assert.equal(matches(d,1.5,1.5).length,0);assert.deepEqual(extent([d]),[0,0,4,4])});
+test('only explicit association to local observation inside selected candidate',()=>{const e={kind:'local',observation:{producer_id:'P',longitude:3,latitude:3,observed_at:'2025-01-01T00:00:00Z'}};assert.equal(associate(f,e,'PAN').candidate_id,'A');assert.throws(()=>associate(f,{...e,kind:'demo'},'PAN'));assert.throws(()=>associate(f,{...e,observation:{...e.observation,longitude:8}},'PAN'))});
