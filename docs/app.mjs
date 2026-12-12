@@ -2,45 +2,49 @@ import { exportObservations, validateObservation } from './engine.mjs';
 
 const copy = {
   es: {
-    title: 'Observaciones de campo', intro: 'Registra y exporta observaciones desde este dispositivo.',
+    territories:'TERRITORIOS', territoryTitle:'Referencia territorial declarada',region:'Región',municipality:'Municipio',district:'Distrito',canton:'Cantón',community:'Comunidad',parcel:'Parcela',nativeId:'Código oficial (si consta)',territoryHelp:'Referencia opcional, sin verificación de límites; solo en exportación sensible.',title: 'Observaciones de campo', intro: 'Registra y exporta observaciones desde este dispositivo.',
     privacy: 'Los registros se mantienen en esta pestaña. Exporta antes de cerrarla.',
     capture: 'Nueva observación', producer: 'Identificador del productor', crop: 'Cultivo',
     latitude: 'Latitud', longitude: 'Longitud', date: 'Fecha y hora de observación',
     dateHelp: 'Incluye segundos y zona horaria (Z o ±HH:MM).', save: 'Agregar observación', demo: 'Agregar demo',
     records: 'Registros de esta sesión', filter: 'Origen', all: 'Todos', local: 'Captura local',
     demoKind: 'Demo sintética', export: 'Exportar JSON', fullExport: 'Exportar con datos sensibles',
-    exportHelp: 'La exportación predeterminada excluye el identificador y las coordenadas. Se aplica el filtro de origen.',
+    exportHelp: 'La exportación predeterminada excluye el identificador, las coordenadas y las referencias territoriales. Se aplica el filtro de origen.',
     empty: 'No hay observaciones para este filtro.', count: n => `${n} registros visibles`,
     saved: 'Observación agregada.', invalid: 'Revisa los campos marcados.', required: 'Completa este campo.',
     invalidField: 'Introduce un valor válido para este campo.',
     hidden: 'Identificador y coordenadas ocultos.', manual: 'Método: ingreso manual. Confianza: no evaluada.',
     synthetic: 'Método: datos sintéticos. Confianza: no aplica.',
-    confirm: 'El archivo incluirá identificadores y coordenadas. ¿Descargarlo en este dispositivo?',
+    confirm: 'El archivo incluirá identificadores, coordenadas y referencias territoriales. ¿Descargarlo en este dispositivo?',
     exported: 'Exportación generada.',
   },
   en: {
-    title: 'Field observations', intro: 'Record and export observations from this device.',
+    territories:'TERRITORIES',territoryTitle:'Declared territorial reference',region:'Region',municipality:'Municipality',district:'District',canton:'Canton',community:'Community',parcel:'Parcel',nativeId:'Official code (if known)',territoryHelp:'Optional reference, boundaries not verified; included only in sensitive export.',title: 'Field observations', intro: 'Record and export observations from this device.',
     privacy: 'Records stay in this tab. Export before closing it.',
     capture: 'New observation', producer: 'Producer ID', crop: 'Crop', latitude: 'Latitude', longitude: 'Longitude',
     date: 'Observation date and time', dateHelp: 'Include seconds and a time zone (Z or ±HH:MM).',
     save: 'Add observation', demo: 'Add demo', records: 'Session records', filter: 'Source', all: 'All',
     local: 'Local capture', demoKind: 'Synthetic demo', export: 'Export JSON',
     fullExport: 'Export with sensitive data',
-    exportHelp: 'The default export excludes producer IDs and coordinates. The source filter applies.',
+    exportHelp: 'The default export excludes producer IDs, coordinates and territorial references. The source filter applies.',
     empty: 'No observations match this filter.', count: n => `${n} visible records`,
     saved: 'Observation added.', invalid: 'Review the marked fields.', required: 'Enter a value.',
     invalidField: 'Enter a valid value for this field.',
     hidden: 'Producer ID and coordinates hidden.', manual: 'Method: manual entry. Confidence: not assessed.',
     synthetic: 'Method: synthetic data. Confidence: not applicable.',
-    confirm: 'This file will include producer IDs and coordinates. Download it to this device?',
+    confirm: 'This file will include producer IDs, coordinates and territorial references. Download it to this device?',
     exported: 'Export ready.',
   },
 };
 
 const $ = id => document.getElementById(id);
 const form = $('capture');
+const territoryFields=['country_iso3','region','municipality','district','canton','community','parcel','native_id'];
 const fields = ['producer_id', 'crop', 'latitude', 'longitude', 'observed_at'];
 const entries = [];
+const names={SLV:'El Salvador',PER:'Perú',DOM:'República Dominicana',PAN:'Panamá'};
+function countryButtons(){for(const [iso,name] of Object.entries(names)){const b=document.createElement('button');b.type='button';b.textContent=name;b.dataset.iso=iso;b.setAttribute('aria-pressed','false');b.onclick=()=>{$('country_iso3').value=iso;for(const x of $('country-buttons').children)x.setAttribute('aria-pressed',String(x===b))};$('country-buttons').append(b)}}
+countryButtons();
 let language = 'es';
 let errors = {};
 let status = '';
@@ -104,15 +108,17 @@ form.addEventListener('submit', event => {
   const observation = Object.fromEntries(fields.map(field => [field, $(field).value.trim()]));
   observation.latitude = decimal(observation.latitude);
   observation.longitude = decimal(observation.longitude);
+  const territorial=Object.fromEntries(territoryFields.map(k=>[k,$(k).value.trim()]).filter(([,v])=>v));if(Object.keys(territorial).length)observation.territory={...territorial,status:'declared_unverified'};
   errors = validateObservation(observation);
   const firstError = fields.find(field => errors[field]);
+  if(errors.territory){status='invalid';render();$('country-buttons').firstElementChild.focus();return;}
   if (firstError) {
     status = 'invalid';
     render();
     $(firstError).focus();
     return;
   }
-  form.reset();
+  form.reset();for(const b of $('country-buttons').children)b.setAttribute('aria-pressed','false');
   add('local', observation);
 });
 

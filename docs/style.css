@@ -56,3 +56,5 @@ article p { margin: .25rem 0; }
   .workspace { grid-template-columns: 1fr; }
   main { margin-top: 1.5rem; }
 }
+
+.territorial{border:1px solid #46534e;padding:8px;margin:0 0 10px}.territorial legend{font-weight:bold}.country-buttons{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:7px}.country-buttons button[aria-pressed=true]{outline:2px solid #eec54a}.territorial input[type=hidden]{display:none}.mast>a:not(.brand){margin-left:auto;color:inherit}

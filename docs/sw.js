@@ -1,4 +1,4 @@
-const CACHE = 'deltax-field-shell-v1';
+const CACHE = 'deltax-field-shell-v2';
 const ASSETS = [
   './', './index.html', './style.css', './app.mjs', './engine.mjs',
   './manifest.webmanifest', './icon-192.png', './icon-512.png',

@@ -38,6 +38,7 @@ export function validateObservation(record) {
     validateField(errors, record, field, (value) => Number.isFinite(value) && Math.abs(value) <= limit);
   }
   validateField(errors, record, "observed_at", isValidTimestamp);
+  if(record.territory!==undefined){const t=record.territory,allowed=['country_iso3','region','municipality','district','canton','community','parcel','native_id','status'];if(!isObject(t)||!['SLV','PER','DOM','PAN'].includes(t.country_iso3)||t.status!=='declared_unverified'||Object.entries(t).some(([k,v])=>!allowed.includes(k)||typeof v!=='string'||!v.trim()||v.length>100))errors.territory='invalid';}
   return errors;
 }
 
@@ -54,6 +55,7 @@ export function exportObservations(entries, { includeSensitive = false } = {}) {
     const observation = { crop, observed_at };
     if (includeSensitive === true) {
       Object.assign(observation, { producer_id, latitude, longitude });
+      if(entry.observation.territory)observation.territory={...entry.observation.territory};
     }
     return { kind: entry.kind, observation };
   });

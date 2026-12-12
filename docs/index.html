@@ -14,7 +14,7 @@
 <body>
   <header class="mast">
     <a class="brand" href="./">Delta<span>X</span> Field</a>
-    <button id="language" type="button" lang="en">English</button>
+    <a href="https://carlosvargasm.github.io/DeltaX-AgroEconomy/territories/?app=Field" rel="noreferrer" data-text="territories">TERRITORIOS</a><button id="language" type="button" lang="en">English</button>
   </header>
   <main>
     <div class="intro">
@@ -28,7 +28,7 @@
       <section class="panel">
         <h2 data-text="capture">Nueva observación</h2>
         <form id="capture" novalidate autocomplete="off">
-          <label for="producer_id" data-text="producer">Identificador del productor</label>
+          <fieldset class="territorial"><legend data-text="territoryTitle">Referencia territorial declarada</legend><div id="country-buttons" class="country-buttons"></div><input id="country_iso3" name="country_iso3" type="hidden"><label for="region" data-text="region">Región</label><input id="region" name="region" maxlength="100"><label for="municipality" data-text="municipality">Municipio</label><input id="municipality" name="municipality" maxlength="100"><label for="district" data-text="district">Distrito</label><input id="district" name="district" maxlength="100"><label for="canton" data-text="canton">Cantón</label><input id="canton" name="canton" maxlength="100"><label for="community" data-text="community">Comunidad</label><input id="community" name="community" maxlength="100"><label for="parcel" data-text="parcel">Parcela</label><input id="parcel" name="parcel" maxlength="100"><label for="native_id" data-text="nativeId">Código oficial (si consta)</label><input id="native_id" name="native_id" maxlength="100"><p class="hint" data-text="territoryHelp">Referencia opcional, sin verificación de límites; solo en exportación sensible.</p></fieldset><label for="producer_id" data-text="producer">Identificador del productor</label>
           <input id="producer_id" name="producer_id" required aria-describedby="producer_id-error">
           <small id="producer_id-error"></small>
           <label for="crop" data-text="crop">Cultivo</label>
@@ -70,7 +70,7 @@
           <button type="button" id="export" class="primary" data-text="export">Exportar JSON</button>
           <button type="button" id="full-export" data-text="fullExport">Exportar con datos sensibles</button>
         </div>
-        <p class="hint" data-text="exportHelp">La exportación predeterminada excluye el identificador y las coordenadas. Se aplica el filtro de origen.</p>
+        <p class="hint" data-text="exportHelp">La exportación predeterminada excluye identificador, coordenadas y referencias territoriales. Se aplica el filtro de origen.</p>
       </section>
     </div>
     <p id="status" role="status"></p>
