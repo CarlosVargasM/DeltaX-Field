@@ -1,6 +1,7 @@
-const CACHE = 'deltax-field-shell-v2';
+const CACHE = 'deltax-field-shell-v3';
 const ASSETS = [
   './', './index.html', './style.css', './app.mjs', './engine.mjs',
+  './parcels.html', './parcels.css', './parcel-candidates.mjs', './parcels-ui.mjs',
   './manifest.webmanifest', './icon-192.png', './icon-512.png',
 ];
 const urls = new Set(ASSETS.map(path => new URL(path, self.registration.scope).href));
