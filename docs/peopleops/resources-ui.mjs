@@ -1,0 +1,16 @@
+import {inventoryStart,deliver,restoreInventory} from './resources.mjs';
+const q=id=>document.getElementById(id),key='deltax-peopleops-demo-resources-v1';
+let state=inventoryStart(),error='',storageOk=true;
+try{const raw=localStorage.getItem(key);if(raw)state=restoreInventory(JSON.parse(raw))}catch{storageOk=false}
+function save(){try{localStorage.setItem(key,JSON.stringify(state.deliveries));storageOk=true}catch{storageOk=false}}
+const T={es:{title:'Recursos y entregas',notice:'Inventario sintético. La entrega de recursos no equivale a confirmar familias atendidas ni cierra automáticamente una solicitud.',cols:['Recurso','Disponible','Unidad'],water:'Agua',food:'Alimentos',shelter:'Refugio',agriculture:'Insumos agrícolas',medical:'Suministros sanitarios',request:'Solicitud de agua',label:'Cantidad a entregar (litros)',deliver:'Registrar entrega',reset:'Reiniciar inventario',error:'Entrega rechazada: cantidad inválida o superior al saldo.',history:'Entregas registradas',saved:'Historial local de demostración.',unsaved:'No se pudo guardar localmente.'},en:{title:'Resources and deliveries',notice:'Synthetic inventory. Resource delivery does not establish household coverage or automatically close a request.',cols:['Resource','Available','Unit'],water:'Water',food:'Food',shelter:'Shelter',agriculture:'Agricultural supplies',medical:'Medical supplies',request:'Water request',label:'Delivery quantity (litres)',deliver:'Record delivery',reset:'Reset inventory',error:'Delivery rejected: invalid quantity or insufficient balance.',history:'Recorded deliveries',saved:'Local demo history.',unsaved:'Local storage unavailable.'}};
+function render(){const t=T[document.documentElement.lang==='es'?'es':'en'];for(const [id,k] of [['resource-title','title'],['resource-notice','notice'],['delivery-label','label'],['deliver','deliver'],['reset-resources','reset']])q(id).textContent=t[k];
+ q('resource-columns').replaceChildren();for(const label of t.cols){const th=document.createElement('th');th.textContent=label;q('resource-columns').append(th)}
+ q('resource-rows').replaceChildren();for(const [k,v] of Object.entries(state.items)){const tr=document.createElement('tr');for(const value of [t[k],v.stock,v.unit]){const td=document.createElement('td');td.textContent=value;tr.append(td)}q('resource-rows').append(tr)}
+ const r=state.requests['DEMO-R1'];q('delivery-summary').textContent=t.request+': '+r.delivered+' / '+r.requested+' L';
+ q('deliver').disabled=r.delivered>=r.requested;q('delivery-quantity').max=String(Math.min(state.items.water.stock,r.requested-r.delivered));
+ q('delivery-status').textContent=error?t.error:storageOk?t.saved:t.unsaved;
+ q('delivery-history').replaceChildren();const h=document.createElement('h3');h.textContent=t.history;q('delivery-history').append(h);for(const d of state.deliveries){const p=document.createElement('p');p.textContent=d.id+' · '+d.quantity+' '+d.unit;q('delivery-history').append(p)}
+}
+q('deliver').onclick=()=>{try{state=deliver(state,{id:'DEMO-D'+(state.deliveries.length+1),requestId:'DEMO-R1',kind:'water',quantity:q('delivery-quantity').valueAsNumber});error='';save()}catch{error='invalid'}render()};
+q('reset-resources').onclick=()=>{state=inventoryStart();error='';save();render()};document.addEventListener('peopleops-language',render);render();

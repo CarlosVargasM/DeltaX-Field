@@ -1,0 +1,5 @@
+# Recursos y entregas
+
+Inventario sintético para agua (L), alimentos (kg), refugio, insumos agrícolas y suministros sanitarios (kits). El ejemplo realiza entregas parciales de agua contra una solicitud sintética de 40 L, con IDs únicos, control de unidad y saldo, y reconstrucción de historial local. Los demás recursos se muestran como inventario inicial; no existe todavía interfaz de alta de solicitudes para ellos. Las cantidades no representan recursos reales ni recomendaciones de asistencia. La asignación de voluntarios y el cierre de la solicitud son independientes del saldo de entrega; no inferir hogares atendidos. No incluye medicamentos específicos, datos personales, servidor, autenticación ni sincronización. Las cifras no constituyen una evaluación humanitaria real.
+
+Pruebas: node tests/peopleops-resources.test.mjs. 13 aserciones ejecutadas en JavaScript aislado; pendiente CI y navegador. El service worker incluye los nuevos módulos. El inventario usa almacenamiento local sin cifrado, solo para la demo.

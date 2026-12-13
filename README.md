@@ -46,4 +46,6 @@ No se utilizará OpenStreetMap. No se publicarán datos personales sensibles en 
 
 ## Estado
 
-Identidad actualizada y esquemas originales TAK importados. Motor inicial de coordinación disponible en docs/peopleops/coordination.mjs. 11 aserciones JavaScript verificadas en entorno aislado; pendiente Node/CI, interfaz e integración TAK real. [Arquitectura inicial](research/architecture.md). La aplicación anterior sigue en su lugar hasta verificar el destino de la fusión. No se declara publicación de la nueva aplicación.
+Diez esquemas TAK originales importados. Motores de coordinación, gestión comunitaria, exportación XML CoT, cartografía esquemática, historial local y recursos/entregas sintéticos en docs/peopleops/. 50 comprobaciones de lógica ejecutadas en JavaScript aislado; el workflow Checks del commit a63fcf5 concluyó correctamente, pero su navegador prueba la aplicación heredada y no la nueva interfaz. El módulo de recursos queda pendiente de CI y prueba de navegador. No hay conexión TAK Server, cartografía satelital georreferenciada, sincronización ni publicación verificada de la nueva aplicación. La limpieza de archivos heredados espera comprobar el destino de la fusión. No se declara conformidad WFP/AFCIA.
+
+Documentación: [arquitectura](research/architecture.md), [demo comunitaria](research/community-demo.md), [operación desconectada](research/offline-geo.md), [recursos](research/resources.md).
