@@ -42,8 +42,8 @@ Experimental platform for situational awareness, human protection and coordinati
 - [ATAK-CIV](https://github.com/TAK-Product-Center/atak-civ)
 - [TAK Server](https://github.com/TAK-Product-Center/Server)
 
-No se utilizará OpenStreetMap. No se publicarán datos personales sensibles en GitHub. Cualquier reutilización de código conservará los avisos y cumplirá las licencias aplicables. El código fuente original de ATAK todavía no se ha incorporado.
+No se utilizará OpenStreetMap. No se publicarán datos personales sensibles en GitHub. Cualquier reutilización de código conservará los avisos y cumplirá las licencias aplicables. Se incorporaron diez esquemas originales TAK en vendor/atak-civ/takproto, con licencia y revisión de origen.
 
 ## Estado
 
-Inicio de desarrollo. Identidad actualizada; el inventario de archivos heredados está en revisión. No se ha confirmado el traslado de todos los archivos de DeltaX-Field a su repositorio de destino y no se han eliminado archivos heredados. La aplicación anterior no representa todavía las funcionalidades de PeopleOps. No se declara implementación, pruebas ni publicación de la nueva aplicación.
+Identidad actualizada y esquemas originales TAK importados. Motor inicial de coordinación disponible en docs/peopleops/coordination.mjs. 11 aserciones JavaScript verificadas en entorno aislado; pendiente Node/CI, interfaz e integración TAK real. [Arquitectura inicial](research/architecture.md). La aplicación anterior sigue en su lugar hasta verificar el destino de la fusión. No se declara publicación de la nueva aplicación.
