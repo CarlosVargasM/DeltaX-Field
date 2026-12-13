@@ -46,7 +46,7 @@ OpenStreetMap queda autorizado exclusivamente para la demostración de Panamá (
 
 ## Demostración de Panamá
 
-En docs/peopleops/ se incluye un mapa de Ciudad de Panamá mediante el visor oficial de OpenStreetMap, que se activa a solicitud del usuario. Requiere Internet; no incorpora datos personales ni capas de otras comunidades. [Documentación](research/panama-demo.md).
+En docs/peopleops/ se incluye un mapa de Ciudad de Panamá mediante MapLibre GL y cinco estilos vectoriales de VersaTiles basados en OpenStreetMap (estilo operacional oscuro predeterminado), que se activa a solicitud del usuario. Requiere Internet; no incorpora datos personales ni capas de otras comunidades. [Documentación](research/panama-demo.md).
 
 ## Estado
 
