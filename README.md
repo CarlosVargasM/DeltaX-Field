@@ -42,7 +42,11 @@ Experimental platform for situational awareness, human protection and coordinati
 - [ATAK-CIV](https://github.com/TAK-Product-Center/atak-civ)
 - [TAK Server](https://github.com/TAK-Product-Center/Server)
 
-No se utilizará OpenStreetMap. No se publicarán datos personales sensibles en GitHub. Cualquier reutilización de código conservará los avisos y cumplirá las licencias aplicables. Se incorporaron diez esquemas originales TAK en vendor/atak-civ/takproto, con licencia y revisión de origen.
+OpenStreetMap queda autorizado exclusivamente para la demostración de Panamá (13 de diciembre de 2026). No se utiliza como fuente para los demás países ni se descargan teselas para uso offline. No se publicarán datos personales sensibles en GitHub. Cualquier reutilización de código conservará los avisos y cumplirá las licencias aplicables. Se incorporaron diez esquemas originales TAK en vendor/atak-civ/takproto, con licencia y revisión de origen.
+
+## Demostración de Panamá
+
+En docs/peopleops/ se incluye un mapa de Ciudad de Panamá mediante el visor oficial de OpenStreetMap, que se activa a solicitud del usuario. Requiere Internet; no incorpora datos personales ni capas de otras comunidades. [Documentación](research/panama-demo.md).
 
 ## Estado
 
