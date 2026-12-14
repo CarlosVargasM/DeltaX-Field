@@ -89,3 +89,5 @@ Documentación: [arquitectura](research/architecture.md), [demo comunitaria](res
 ## Fase 11 · Gaussian Splatting
 
 Visor orbital local PLY binario, aproximación SH0. Prueba Colab Tesla T4 completada: MSE reducido 95,70%; evidencia y validación SHA-256 en `research/colab-gaussian-validation.json`. No implica reconstrucción real ni render fotorrealista. Sin infraestructura pagada.
+
+Fase 12: perspectiva, covarianza proyectada y SH direccional hasta grado 3; modo ortográfico comparativo. Visor local aproximado, no fotorrealismo certificado.
