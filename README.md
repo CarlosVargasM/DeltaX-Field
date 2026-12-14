@@ -60,8 +60,12 @@ Simulación de incidentes con registro, recepción, atención y cierre. [Documen
 
 Importación local de las mediciones CSV de DeltaX CO₂, estadísticas y gráfico temporal. No se duplican controladores ni se modifica el repositorio del sensor. [Documentación](research/sensors.md).
 
+## Servidor propio DeltaX-PeopleOps
+
+Objetivo confirmado el 14 de diciembre de 2026: infraestructura propia, sin depender de un servicio administrado por TAK. Primera API local de demostración en server/, con intercambio de eventos sintéticos autenticado. [Arquitectura y alcance](research/peopleops-server.md). Pendientes conexión con interfaz, interoperabilidad TAK y despliegue seguro.
+
 ## Estado
 
-Diez esquemas TAK originales importados. Motores de coordinación, gestión comunitaria, exportación XML CoT, cartografía esquemática, historial local y recursos/entregas sintéticos en docs/peopleops/. 92 comprobaciones de lógica acumuladas ejecutadas en JavaScript aislado. GitHub Actions 49186325892 aprobó validación y navegador móvil de la versión anterior, incluidos controles nocturnos locales, emergencias, recursos y offline. Pendiente resultado CI de la incorporación de sensores. No hay conexión TAK Server, cartografía satelital georreferenciada, sincronización ni publicación verificada de la nueva aplicación. La limpieza de archivos heredados espera comprobar el destino de la fusión. No se declara conformidad WFP/AFCIA.
+Diez esquemas TAK originales importados. Motores de coordinación, gestión comunitaria, exportación XML CoT, cartografía esquemática, historial local y recursos/entregas sintéticos en docs/peopleops/. 106 comprobaciones de lógica acumuladas ejecutadas en JavaScript aislado. GitHub Actions 49186325892 aprobó validación y navegador móvil de la versión anterior, incluidos controles nocturnos locales, emergencias, recursos y offline. GitHub Actions 49261566025 confirmó la validación de sensores. No hay conexión TAK Server, cartografía satelital georreferenciada, sincronización ni publicación verificada de la nueva aplicación. La limpieza de archivos heredados espera comprobar el destino de la fusión. No se declara conformidad WFP/AFCIA.
 
 Documentación: [arquitectura](research/architecture.md), [demo comunitaria](research/community-demo.md), [operación desconectada](research/offline-geo.md), [recursos](research/resources.md).
