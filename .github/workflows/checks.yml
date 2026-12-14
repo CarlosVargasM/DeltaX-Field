@@ -33,7 +33,10 @@ jobs:
           trap 'kill "$!"' EXIT
           curl --retry 5 --retry-connrefused --fail http://127.0.0.1:8765/ -o /dev/null
           SCREENSHOT_PATH=deltax-field-mobile.png node tests/browser.cjs http://127.0.0.1:8765/
+          node tests/peopleops-browser.cjs http://127.0.0.1:8765/peopleops/
       - uses: actions/upload-artifact@v4
         with:
           name: deltax-field-mobile-sintetico
-          path: deltax-field-mobile.png
+          path: |
+            deltax-field-mobile.png
+            peopleops-mobile.png
