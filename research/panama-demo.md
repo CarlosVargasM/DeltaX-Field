@@ -9,3 +9,5 @@ Fuentes técnicas:
 - https://www.openstreetmap.org/copyright
 
 La biblioteca, estilos y teselas se cargan del servidor público de demostración de VersaTiles solo al abrir el mapa. No se cachean teselas para operación offline; no se envían registros de personas ni se superponen las capas sintéticas de El Salvador. El resto de países no cambia. El proveedor no garantiza disponibilidad; sus dependencias alojadas pueden cambiar. Pendiente comprobar en navegador los cinco estilos, conectividad y WebGL. No es todavía un mapa integrado con TAK ni una capa satelital.
+
+Se añadieron controles de visualización nocturna compartidos con el visor local; véase night-visibility.md.
