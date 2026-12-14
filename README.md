@@ -56,8 +56,12 @@ Modos operacional oscuro, nocturno de alto contraste y nocturno rojo; intensidad
 
 Simulación de incidentes con registro, recepción, atención y cierre. [Documentación](research/incidents.md). No envía alertas reales.
 
+## Sensores ambientales
+
+Importación local de las mediciones CSV de DeltaX CO₂, estadísticas y gráfico temporal. No se duplican controladores ni se modifica el repositorio del sensor. [Documentación](research/sensors.md).
+
 ## Estado
 
-Diez esquemas TAK originales importados. Motores de coordinación, gestión comunitaria, exportación XML CoT, cartografía esquemática, historial local y recursos/entregas sintéticos en docs/peopleops/. 78 comprobaciones de lógica ejecutadas en JavaScript aislado; el workflow Checks del commit a63fcf5 concluyó correctamente, pero su navegador prueba la aplicación heredada y no la nueva interfaz. El módulo de recursos queda pendiente de CI y prueba de navegador. No hay conexión TAK Server, cartografía satelital georreferenciada, sincronización ni publicación verificada de la nueva aplicación. La limpieza de archivos heredados espera comprobar el destino de la fusión. No se declara conformidad WFP/AFCIA.
+Diez esquemas TAK originales importados. Motores de coordinación, gestión comunitaria, exportación XML CoT, cartografía esquemática, historial local y recursos/entregas sintéticos en docs/peopleops/. 92 comprobaciones de lógica acumuladas ejecutadas en JavaScript aislado. GitHub Actions 49186325892 aprobó validación y navegador móvil de la versión anterior, incluidos controles nocturnos locales, emergencias, recursos y offline. Pendiente resultado CI de la incorporación de sensores. No hay conexión TAK Server, cartografía satelital georreferenciada, sincronización ni publicación verificada de la nueva aplicación. La limpieza de archivos heredados espera comprobar el destino de la fusión. No se declara conformidad WFP/AFCIA.
 
 Documentación: [arquitectura](research/architecture.md), [demo comunitaria](research/community-demo.md), [operación desconectada](research/offline-geo.md), [recursos](research/resources.md).
