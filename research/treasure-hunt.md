@@ -19,3 +19,7 @@ Generación local con qrcode-generator 2.0.4 (MIT), distribución original vendo
 ## Visor 3D sobre QR
 
 Superposición de un objeto tridimensional (cubo giratorio con perspectiva y paleta temática) en las coordenadas de imagen de un QR reconocido mediante jsQR. Se calcula centro, escala y ángulo a partir de las cuatro esquinas del marcador. Cuatro paletas para las estaciones virtuales y una para estaciones de terreno de la misión activa. El visor reconoce el código y muestra el dato educativo; no acredita ni modifica el progreso del juego. Cámara opcional con permiso explícito, imagen alternativa, todo en memoria local; se libera al cerrar o abandonar la vista. El visor no utiliza geolocalización, no estima pose 6DoF, no detecta superficies y no realiza seguimiento espacial o anclaje geográfico real. Recursos propios sin servicios externos, precacheados. 14 comprobaciones de geometría, proyección y selección de estación ejecutadas en entorno JavaScript aislado. Prueba de navegador con imagen de QR reconocida, también offline, añadida a CI; pendiente de confirmación. Cámara física, WebXR/AR espacial, brújula y sincronización multijugador siguen pendientes.
+
+## Reconocimiento espacial
+
+Visor WebXR experimental incorporado en DeltaX Spatial Engine. Ver [alcance y limitaciones](spatial-engine.md).
