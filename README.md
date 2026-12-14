@@ -74,7 +74,7 @@ Modo WebXR inmersivo experimental para detección de superficies mediante hit-te
 
 ## Fotogrametría
 
-Ejecutor experimental de reconstrucción dispersa calibrada de dos vistas y multivista de 3–20 imágenes, con OpenCV, salida PLY y correspondencias para el visor semántico. Validación geométrica sintética local realizada; fotografías reales y calibración pendientes. Exporta poses, observaciones y colores de cámara a formato COLMAP local con verificación SHA-256 de fotografías; pruebas de exportación en CI pendientes. [Documentación](research/spatial-engine.md).
+Ejecutor experimental de reconstrucción dispersa calibrada de dos vistas y multivista de 3–20 imágenes, con OpenCV, salida PLY y correspondencias para el visor semántico. Validación geométrica sintética local realizada; fotografías reales y calibración pendientes. Exporta poses, observaciones y colores de cámara a formato COLMAP local con verificación SHA-256 de fotografías; pruebas de exportación aprobadas (49379862456). Adaptador local a gsplat incorporado; entrenamiento GPU y visualización Gaussian pendientes. [Documentación](research/spatial-engine.md).
 
 ## Estado
 
