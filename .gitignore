@@ -33,3 +33,12 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# PeopleOps local databases and credentials
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+.env
+.env.*
+server/private/
