@@ -14,10 +14,12 @@ await page.click('#hunt-start');await page.click('[data-station=forest]');assert
 await page.fill('#hunt-code','DX-AGUA');await page.click('#hunt-claim');assert.match(await page.locator('#hunt-status').textContent(),/incorrecto/);
 for(const code of ['DX-BOSQUE','DX-AGUA','DX-VIDA','DX-SUELO']){await page.fill('#hunt-code',code);await page.click('#hunt-claim')}
 assert.match(await page.locator('#hunt-progress').textContent(),/Tesoro encontrado/);assert.match(await page.locator('#hunt-rank').textContent(),/Equipo A/);
+await context.grantPermissions(['geolocation']);await context.setGeolocation({latitude:0,longitude:0,accuracy:5});
+await page.locator('#field-hunt summary').click();await page.fill('#fh-name','TEST');await page.check('#fh-authorized');await page.fill('#fh-lat','0');await page.fill('#fh-lon','0');await page.fill('#fh-hint','Pista de prueba');await page.fill('#fh-code','DX-TEST');await page.click('#fh-add');await page.click('#fh-load');await page.click('#fh-gps');await page.locator('#fh-distance').filter({hasText:'Dentro del radio'}).waitFor();await page.fill('#fh-visit-code','DX-TEST');await page.click('#fh-verify');assert.match(await page.locator('#fh-clue').textContent(),/Tesoro encontrado/);
 await page.click('#language');assert.equal(await page.locator('#night-title').textContent(),'Field visibility');assert.equal(await page.locator('#incident-title').textContent(),'Emergencies and assistance');
 await page.reload();await page.locator('#incident-list').filter({hasText:'Cerrado'}).waitFor();assert.match(await page.locator('#delivery-summary').textContent(),/10 \/ 40/);
 await page.evaluate(async()=>{await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(Error('service worker not ready')),15000))])});
 await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
 await context.setOffline(true);await page.reload();await page.locator('#incident-list').filter({hasText:'Cerrado'}).waitFor();
-assert.match(await page.locator('#hunt-progress').textContent(),/Tesoro encontrado/);assert.deepEqual(errors,[]);await page.screenshot({path:'peopleops-mobile.png',fullPage:true});console.log('PeopleOps mobile/offline browser checks passed');
+assert.match(await page.locator('#hunt-progress').textContent(),/Tesoro encontrado/);assert.match(await page.locator('#fh-clue').textContent(),/Tesoro encontrado/);assert.deepEqual(errors,[]);await page.screenshot({path:'peopleops-mobile.png',fullPage:true});console.log('PeopleOps mobile/offline browser checks passed');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
