@@ -1,0 +1,18 @@
+const {chromium}=require('playwright');const assert=require('node:assert/strict');
+(async()=>{const browser=await chromium.launch({headless:true});try{const context=await browser.newContext({viewport:{width:390,height:844},acceptDownloads:true});const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(String(e)));
+await page.goto(process.argv[2]||'http://127.0.0.1:8765/peopleops/');
+await page.locator('#incident-report').filter({hasText:'Registrar simulación'}).waitFor();
+await page.locator('#night-title').filter({hasText:'Visualización de campo'}).waitFor();
+await page.selectOption('#panama-style','night-red');assert.equal(await page.locator('html').getAttribute('data-night'),'night-red');
+await page.locator('#night-roads').uncheck();assert.equal(await page.locator('#map polyline').count(),0);
+await page.locator('#night-roads').check();assert.equal(await page.locator('#map polyline').count(),1);
+await page.locator('#night-intensity').evaluate(e=>{e.value='35';e.dispatchEvent(new Event('input',{bubbles:true}))});assert.equal(await page.locator('#night-intensity-value').textContent(),'35%');
+await page.click('#incident-report');await page.click('[data-incident-action=acknowledge]');await page.click('[data-incident-action=respond]');await page.click('[data-incident-action=resolve]');assert.match(await page.locator('#incident-list').textContent(),/Cerrado/);
+await page.click('#deliver');assert.match(await page.locator('#delivery-summary').textContent(),/10 \/ 40/);
+await page.click('#language');assert.equal(await page.locator('#night-title').textContent(),'Field visibility');assert.equal(await page.locator('#incident-title').textContent(),'Emergencies and assistance');
+await page.reload();await page.locator('#incident-list').filter({hasText:'Cerrado'}).waitFor();assert.match(await page.locator('#delivery-summary').textContent(),/10 \/ 40/);
+await page.evaluate(async()=>{await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(Error('service worker not ready')),15000))])});
+await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+await context.setOffline(true);await page.reload();await page.locator('#incident-list').filter({hasText:'Cerrado'}).waitFor();
+assert.deepEqual(errors,[]);await page.screenshot({path:'peopleops-mobile.png',fullPage:true});console.log('PeopleOps mobile/offline browser checks passed');
+}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
