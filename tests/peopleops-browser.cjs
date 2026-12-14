@@ -10,10 +10,14 @@ await page.locator('#night-intensity').evaluate(e=>{e.value='35';e.dispatchEvent
 await page.click('#incident-report');await page.click('[data-incident-action=acknowledge]');await page.click('[data-incident-action=respond]');await page.click('[data-incident-action=resolve]');assert.match(await page.locator('#incident-list').textContent(),/Cerrado/);
 await page.click('#deliver');assert.match(await page.locator('#delivery-summary').textContent(),/10 \/ 40/);
 await page.locator('#sensor-file').setInputFiles({name:'DeltaX_mediciones.csv',mimeType:'text/csv',buffer:Buffer.from('timestamp,co2_ppm,co2_mass_kg,source,cooperative_id\n2026-12-14T10:00:00.000Z,800,,UART 0x86,DEMO')});await page.locator('#sensor-stats').filter({hasText:'800 ppm'}).waitFor();await page.click('#sensor-clear');assert.equal(await page.locator('#sensor-stats .stat').count(),0);
+await page.click('#hunt-start');await page.click('[data-station=forest]');assert.match(await page.locator('#hunt-discovery').textContent(),/DX-BOSQUE/);
+await page.fill('#hunt-code','DX-AGUA');await page.click('#hunt-claim');assert.match(await page.locator('#hunt-status').textContent(),/incorrecto/);
+for(const code of ['DX-BOSQUE','DX-AGUA','DX-VIDA','DX-SUELO']){await page.fill('#hunt-code',code);await page.click('#hunt-claim')}
+assert.match(await page.locator('#hunt-progress').textContent(),/Tesoro encontrado/);assert.match(await page.locator('#hunt-rank').textContent(),/Equipo A/);
 await page.click('#language');assert.equal(await page.locator('#night-title').textContent(),'Field visibility');assert.equal(await page.locator('#incident-title').textContent(),'Emergencies and assistance');
 await page.reload();await page.locator('#incident-list').filter({hasText:'Cerrado'}).waitFor();assert.match(await page.locator('#delivery-summary').textContent(),/10 \/ 40/);
 await page.evaluate(async()=>{await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(Error('service worker not ready')),15000))])});
 await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
 await context.setOffline(true);await page.reload();await page.locator('#incident-list').filter({hasText:'Cerrado'}).waitFor();
-assert.deepEqual(errors,[]);await page.screenshot({path:'peopleops-mobile.png',fullPage:true});console.log('PeopleOps mobile/offline browser checks passed');
+assert.match(await page.locator('#hunt-progress').textContent(),/Tesoro encontrado/);assert.deepEqual(errors,[]);await page.screenshot({path:'peopleops-mobile.png',fullPage:true});console.log('PeopleOps mobile/offline browser checks passed');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
