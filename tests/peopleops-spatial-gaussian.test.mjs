@@ -1,0 +1,12 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {FIELDS,parseGaussian,projectSplat,sceneBounds,sampleSplats} from '../docs/peopleops/spatial-gaussian.mjs';
+const row=[1,2,3,0,0,0,0,Math.log(.1),Math.log(.2),Math.log(.3),1,0,0,0];
+function ply(rows=[row],fields=FIELDS,format='binary_little_endian 1.0'){const h=Buffer.from('ply\nformat '+format+'\nelement vertex '+rows.length+'\n'+fields.map(f=>'property float '+f+'\n').join('')+'end_header\n');const body=Buffer.alloc(rows.length*fields.length*4);rows.flat().forEach((v,i)=>body.writeFloatLE(v,i*4));const all=Buffer.concat([h,body]);return all.buffer.slice(all.byteOffset,all.byteOffset+all.byteLength)}
+test('binary PLY color opacity scale quaternion',()=>{const p=parseGaussian(ply());assert.equal(p.count,1);assert.deepEqual(p.splats[0].color,[128,128,128]);assert.equal(p.splats[0].opacity,.5);assert.ok(Math.abs(p.splats[0].scales[2]-.3)<1e-6);assert.deepEqual(p.splats[0].q,[1,0,0,0])});
+test('reordered fields and higher SH accepted',()=>{const p=parseGaussian(ply([[...row].reverse().concat(0)],[...FIELDS].reverse().concat('f_rest_0')));assert.equal(p.splats[0].x,1);assert.equal(p.shHigher,true)});
+test('ASCII and truncated binary rejected',()=>{assert.throws(()=>parseGaussian(ply([row],FIELDS,'ascii 1.0')));assert.throws(()=>parseGaussian(ply().slice(0,-1)))});
+test('missing fields rejected',()=>assert.throws(()=>parseGaussian(ply([row.slice(0,-1)],FIELDS.slice(0,-1)))));
+test('nonfinite and zero quaternion rejected',()=>{assert.throws(()=>parseGaussian(ply([[NaN,...row.slice(1)]])));assert.throws(()=>parseGaussian(ply([[...row.slice(0,10),0,0,0,0]])))});
+test('duplicate field rejected',()=>assert.throws(()=>parseGaussian(ply([[...row,0]],[...FIELDS,'x']))));
+test('project anisotropic ellipse and center',()=>{const s=parseGaussian(ply()).splats[0];const p=projectSplat(s,{x:1,y:2,z:3},0,0,100,640,400);assert.equal(p.x,320);assert.equal(p.y,200);assert.ok(Math.abs(p.rx-60)<.001);assert.ok(Math.abs(p.ry-30)<.001)});
+test('rotated covariance changes projected major radius',()=>{const s=parseGaussian(ply()).splats[0];const p=projectSplat(s,{x:1,y:2,z:3},Math.PI/2,0,100,640,400);assert.ok(Math.abs(p.rx-90)<.001)});
+test('deterministic sample and bounds',()=>{assert.deepEqual(sampleSplats([0,1,2,3,4,5],3),[0,2,4]);const b=sceneBounds([{x:0,y:0,z:0,scales:[.1,.1,.1]},{x:2,y:0,z:0,scales:[.1,.1,.1]}]);assert.equal(b.center.x,1);assert.equal(b.span,2)});

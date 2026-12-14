@@ -1,0 +1,20 @@
+{
+  "source": "synthetic-test",
+  "gsplat": "1.5.3",
+  "gpu": "Tesla T4",
+  "initial_mse": 0.0034585224930197,
+  "final_mse": 0.00014882108371239156,
+  "heldout_mse": 0.00015431114297825843,
+  "iterations": 80,
+  "gaussians": 96,
+  "ply_sha256": "a91ce4a38de8ecec117c996e86ae1d67ef579020bae3a0370fe63014194b4341",
+  "validation": {
+    "sha256_matches": true,
+    "bytes": 5787,
+    "vertex_count": 96,
+    "finite_values": true,
+    "error_reduction_percent": 95.69697510966733,
+    "source": "user-provided Colab output, independently inspected",
+    "real_scene": false
+  }
+}

@@ -23,3 +23,5 @@
 #vision-engine{border:1px solid #54776c;padding:16px;margin-top:24px}#vision-canvas{display:block;width:100%;height:auto;background:#0b1519}
 
 #semantic-canvas{width:100%;height:auto;display:block;background:#0b1519}
+
+#gaussian-canvas{display:block;width:100%;height:auto;max-width:640px;background:#0b1519;border:1px solid #304650;box-sizing:border-box} #gaussian-engine input[type=range]{width:100%;max-width:640px}

@@ -85,3 +85,7 @@ Documentación: [arquitectura](research/architecture.md), [demo comunitaria](res
 ## Prueba gratuita en Colab
 
 [Cuaderno de prueba GPU Gaussian Splatting](https://colab.research.google.com/github/CarlosVargasM/DeltaX-PeopleOps/blob/main/photogrammetry/DeltaX_Gaussian_Colab.ipynb). Solo nivel gratuito; escena sintética, sin datos privados. Ejecución GPU pendiente.
+
+## Fase 11 · Gaussian Splatting
+
+Visor orbital local PLY binario, aproximación SH0. Prueba Colab Tesla T4 completada: MSE reducido 95,70%; evidencia y validación SHA-256 en `research/colab-gaussian-validation.json`. No implica reconstrucción real ni render fotorrealista. Sin infraestructura pagada.
