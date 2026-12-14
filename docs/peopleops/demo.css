@@ -19,3 +19,5 @@
 #spatial-cloud-summary,#spatial-depth,#spatial-planes,#spatial-capture-count{font-size:.9rem;margin:5px 0}
 
 #spatial-orbit{display:block;width:100%;height:auto;border:1px solid #46616d}#spatial-engine input[type=range]{width:min(90%,340px);accent-color:#ffb44c}
+
+#vision-engine{border:1px solid #54776c;padding:16px;margin-top:24px}#vision-canvas{display:block;width:100%;height:auto;background:#0b1519}
