@@ -53,3 +53,7 @@ Prueba gratuita en Colab ejecutada por el usuario en Tesla T4, gsplat 1.5.3, 96 
 ## Fase 12 · perspectiva y apariencia direccional
 
 Modo perspectiva por defecto con cámara orbital, Jacobiano de proyección de covarianza, recorte de plano cercano y fuera de pantalla, orden por profundidad y SH real grado 0–3 según coeficientes PLY completos en disposición por canal. Dirección cámara→gaussiana en coordenadas de escena. Modo ortográfico SH0 de comparación. Sigue siendo aproximación Canvas 2D con 6000 gaussianas visibles, no rasterizador CUDA/WebGL de referencia, sin validación fotográfica ni métrica. El archivo sintético Colab es SH0: no permite comprobar apariencia direccional real. Cinco pruebas unitarias nuevas y comprobación del selector en navegador. CI fase 11 aprobada 49390507199.
+
+## Validación de fases 5 y 6 en Colab gratuito
+
+Cuaderno `vision/DeltaX_Vision_Colab.ipynb`: preflight de acceso Hugging Face, revisiones exactas, descarga safetensors autorizada, adaptador de inferencia existente fijado a 0344d8b44d8bb1595303ebfe8ed58a45eaa25994, foto pública de ejemplo SAM3, autoconsistencia DINOv3 con imagen idéntica y controles, asociación JS real de puntos UV sintéticos y ZIP sin pesos ni secretos. Transformers 5.2.0. Preparado, no ejecutado en GPU hasta que el usuario inicie Colab y confirme el acceso. No representa calibración física.

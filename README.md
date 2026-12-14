@@ -91,3 +91,5 @@ Documentación: [arquitectura](research/architecture.md), [demo comunitaria](res
 Visor orbital local PLY binario, aproximación SH0. Prueba Colab Tesla T4 completada: MSE reducido 95,70%; evidencia y validación SHA-256 en `research/colab-gaussian-validation.json`. No implica reconstrucción real ni render fotorrealista. Sin infraestructura pagada.
 
 Fase 12: perspectiva, covarianza proyectada y SH direccional hasta grado 3; modo ortográfico comparativo. Visor local aproximado, no fotorrealismo certificado.
+
+[Prueba gratuita de SAM 3, DINOv3 y semántica 3D (fases 5–6)](https://colab.research.google.com/github/CarlosVargasM/DeltaX-PeopleOps/blob/main/vision/DeltaX_Vision_Colab.ipynb). Requiere acceso aprobado a los pesos y GPU gratuita; inferencia real, geometría sintética.
