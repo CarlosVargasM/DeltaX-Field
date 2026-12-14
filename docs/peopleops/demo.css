@@ -15,3 +15,5 @@
 #treasure-ar{border:1px solid #54776c;padding:16px;margin-top:24px}#ar-dialog{box-sizing:border-box;width:min(94vw,640px);max-height:90vh;overflow:auto;border:1px solid #54776c;border-radius:8px;background:#17232d;color:#e4eef3;padding:16px}#ar-dialog::backdrop{background:#000a}#ar-canvas{display:block;width:100%;max-height:48vh;object-fit:contain;background:#0b1519}#ar-file{max-width:100%}#ar-status{color:#b5e5e0}
 
 #spatial-engine{border:1px solid #54776c;padding:16px;margin-top:24px}#spatial-overlay[hidden]{display:none!important}#spatial-overlay{position:fixed;inset:0;pointer-events:none;color:#fff;background:transparent}#spatial-hud{position:absolute;left:8px;right:8px;bottom:16px;padding:12px;background:#101820dd;border:1px solid #81b0bc;border-radius:8px;pointer-events:auto}#spatial-hud h3{margin:0;color:#ffb44c}#spatial-hud button{font-size:.85rem}#spatial-crosshair{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:24px;color:#fff;text-shadow:0 1px 4px #000}
+
+#spatial-cloud-summary,#spatial-depth,#spatial-planes,#spatial-capture-count{font-size:.9rem;margin:5px 0}
