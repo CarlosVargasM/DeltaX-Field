@@ -93,6 +93,7 @@ public final class MainActivity extends Activity {
         send=button(t("Enviar por Bluetooth","Send via Bluetooth"),this::enqueue);chatPanel.addView(send);
         setContentView(root);rebuildRecipients();refresh();
     }
+    List<MapMarker> treasurePlaces(){return fieldMap.localPins();}
     private void savedPlaces(){
         List<MapMarker> places=fieldMap.localPins();if(places.isEmpty()){toast(t("Aún no tienes lugares guardados. Usa Marcar.","No saved places yet. Use Mark."));return;}
         String[] names=places.stream().map(MapMarker::label).toArray(String[]::new);new AlertDialog.Builder(this).setTitle(t("Mis lugares","My places")).setItems(names,(d,i)->fieldMap.centerMarker(places.get(i))).setNegativeButton(t("Cerrar","Close"),null).show();
