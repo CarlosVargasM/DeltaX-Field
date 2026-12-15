@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {validateCFD,vectors} from '../docs/peopleops/spatial-cfd.mjs';
+const hash='a'.repeat(64),frame={time_s:0,frame_sha256:hash,air_total:1,water_total:1,air:[[1,2,3,4,0,3,290]],water:[[1,2,3,3,4,1]]},d={schema:'deltax-cfd-preview-v1',run_id:'test',scenario_id:'test',scenario_kind:'controlled',source_revision:'test',frame:'local-cartesian-unregistered',grid:[2,2,3,1,1],numerical_acceptance:true,physical_validation:false,manifest_sha256:hash,frames:[frame,{...frame,time_s:1}]};
+test('valid CFD preview',()=>assert.equal(validateCFD(d).frames.length,2));
+test('unregistered and nonvalidated provenance mandatory',()=>{assert.throws(()=>validateCFD({...d,frame:'WGS84'}));assert.throws(()=>validateCFD({...d,physical_validation:true}));assert.throws(()=>validateCFD({...d,numerical_acceptance:false}))});
+test('strict time ordering and finite fields',()=>{assert.throws(()=>validateCFD({...d,frames:[frame,frame]}));assert.throws(()=>validateCFD({...d,frames:[{...frame,air:[[1,2,3,4,0,3,NaN]]},d.frames[1]]}))});
+test('wind, water and temperature units',()=>{assert.deepEqual(vectors(frame,'wind')[0],{p:{x:1,y:3,z:-2},v:[4,3,-0],value:5});assert.equal(vectors(frame,'water')[0].value,5);assert.equal(vectors(frame,'temperature')[0].value,290)});

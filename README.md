@@ -103,3 +103,5 @@ Fase 14: georreferenciación por controles 3D, WGS84 elipsoidal, RMSE ajuste/che
 Fase 15: superposición de índices MRV y capas numéricas normalizadas sobre puntos georreferenciados, fecha/cobertura/calidad y procedencia, visor orbital y GeoJSON. Sin imágenes ni extrapolación; conectores CFD y datos ambientales reales pendientes.
 
 Fase 16: AR territorial WebXR con alineación manual por controles, capa ambiental de puntos y calidad; sin GPS automático, sin certificación ni prueba física todavía.
+
+Fase 17 (parte 1): adaptador de resultados CFD numéricos y visor temporal local, sin duplicar el motor; [pauta de pruebas físicas 19–20 diciembre](research/physical-test-2026-12-19.md). Conexiones directas pendientes.
