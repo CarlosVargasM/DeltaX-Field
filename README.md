@@ -97,3 +97,5 @@ Fase 12: perspectiva, covarianza proyectada y SH direccional hasta grado 3; modo
 Validación Colab fases 5–6: inferencia real SAM3/DINOv3 y asociación de 1208/4096 puntos UV sintéticos comprobadas. Evidencia numérica en `research/colab-vision-validation.json`. Registro físico y almacenamiento persistente de pesos pendientes.
 
 Fase 13: ficha de gemelo digital local con SHA-256, reutilización de visores Gaussian/geométrico/semántico y enlace por país a Territory3D; maestros MRV referenciados, no duplicados. Marcos locales sin registro mutuo.
+
+Fase 14: georreferenciación por controles 3D, WGS84 elipsoidal, RMSE ajuste/chequeo y GeoJSON por archivo SHA-256; no certificada, controles reales pendientes.
