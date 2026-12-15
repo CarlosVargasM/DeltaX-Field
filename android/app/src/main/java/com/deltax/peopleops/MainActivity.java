@@ -29,7 +29,7 @@ public final class MainActivity extends Activity {
     private TextView status,contacts,history,notice;private EditText composer;private Spinner recipient;private ScrollView scroll;
     private Button start,stop,choose,send;private final ArrayList<String> addresses=new ArrayList<>();
     private String lastHistory="";private boolean foreground=false;
-    private FieldTorch torch;private Button torchButton;private FieldMap fieldMap;private LinearLayout chatPanel;private Button pinButton,chatButton;private TextView mapStatus;private LocationManager locationManager;private LocationListener locationListener;
+    private TreasurePanel treasure;private FieldTorch torch;private boolean sosWaiting=false;private int sosGeneration=0;private final Set<String> seenSOS=new HashSet<>();private Button torchButton;private FieldMap fieldMap;private LinearLayout chatPanel;private Button pinButton,chatButton;private TextView mapStatus;private LocationManager locationManager;private LocationListener locationListener;
     private boolean es(){return WelcomeActivity.language(this).equals("es");}
     private String t(String s,String e){return es()?s:e;}
     private TextView text(String s,int size){TextView v=new TextView(this);v.setText(s);v.setTextSize(size);v.setTextColor(Color.rgb(223,232,220));v.setPadding(8,6,8,6);return v;}
@@ -43,13 +43,13 @@ public final class MainActivity extends Activity {
     private LinearLayout.LayoutParams toolSize(){LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,dp(50),1);lp.setMargins(dp(2),dp(2),dp(2),dp(2));return lp;}
     private void help(){new AlertDialog.Builder(this).setTitle(t("Cómo usar PeopleOps","How to use PeopleOps")).setMessage(t("1. GPS: ubica tu posición. Buscar: elige un lugar o escribe coordenadas. Desliza y pellizca el mapa.\n\n2. Marcar: toca un punto del mapa para guardarlo. Compartir: envía una marca autorizada.\n\n3. Chat: empareja y autoriza los teléfonos, activa Bluetooth y envía mensajes sin Internet.\n\n4. Linterna: ilumina el terreno. Mapa: activa o desactiva cartografía en línea. Noche: cambia el contraste.\n\nLa cartografía en línea requiere Internet; las herramientas locales y Bluetooth no.","1. GPS: locate yourself. Search: choose a place or enter coordinates. Pan and pinch.\n\n2. Mark: tap the map to save a point. Share: send an authorized marker.\n\n3. Chat: pair and authorize phones, start Bluetooth and message without Internet.\n\n4. Torch: illuminate the field. Map: toggle online cartography. Night: switch contrast.\n\nOnline maps need Internet; local tools and Bluetooth do not.")).setPositiveButton(t("Entendido","Got it"),null).show();}
     private void searchPlace(){
-        EditText query=new EditText(this);query.setSingleLine(true);query.setHint(t("Lugar o latitud, longitud","Place or latitude, longitude"));
-        new AlertDialog.Builder(this).setTitle(t("Ir a un lugar","Go to a place")).setMessage(t("Puedes escribir una ciudad, parque o coordenadas. La búsqueda por nombre utiliza el servicio de ubicación disponible en Android.","Enter a city, park or coordinates. Name search uses the available Android location service.")).setView(query).setNegativeButton(t("Cancelar","Cancel"),null).setPositiveButton(t("Buscar","Search"),(d,i)->{
+        EditText query=new EditText(this);query.setSingleLine(true);query.setHint(t("Nombre del lugar o dirección","Place name or address"));
+        new AlertDialog.Builder(this).setTitle(t("Ir a un lugar","Go to a place")).setMessage(t("Escribe una ciudad, parque, dirección o lugar conocido. También puedes abrir tus lugares guardados.","Enter a city, park, address or known place. You can also open your saved places.")).setView(query).setNeutralButton(t("Mis lugares","My places"),(d,i)->savedPlaces()).setNegativeButton(t("Cancelar","Cancel"),null).setPositiveButton(t("Buscar","Search"),(d,i)->{
             String q=query.getText().toString().trim();if(q.isEmpty())return;
             try{String[] parts=q.split(",");if(parts.length==2){double la=Double.parseDouble(parts[0].trim()),lo=Double.parseDouble(parts[1].trim());fieldMap.goTo(la,lo);return;}}catch(NumberFormatException ignored){}catch(IllegalArgumentException ex){toast(t("Coordenadas inválidas","Invalid coordinates"));return;}
-            if(!Geocoder.isPresent()){toast(t("Búsqueda por nombre no disponible; usa coordenadas","Name search unavailable; enter coordinates"));return;}
+            if(!Geocoder.isPresent()){toast(t("Sin búsqueda en línea. Puedes usar GPS, mapa o lugares guardados.","Online search unavailable. Use GPS, the map or saved places."));return;}
             toast(t("Buscando lugar…","Searching place…"));
-            new Thread(()->{try{List<Address> found=new Geocoder(this,Locale.forLanguageTag(WelcomeActivity.language(this))).getFromLocationName(q,5);ui.post(()->{if(!foreground||isFinishing())return;if(found==null||found.isEmpty()){toast(t("No se encontró; prueba coordenadas","Not found; try coordinates"));return;}String[] labels=found.stream().map(a->a.getMaxAddressLineIndex()>=0?a.getAddressLine(0):String.format(Locale.US,"%.5f, %.5f",a.getLatitude(),a.getLongitude())).toArray(String[]::new);new AlertDialog.Builder(this).setTitle(t("Seleccionar lugar","Select place")).setItems(labels,(x,j)->{Address a=found.get(j);try{fieldMap.goTo(a.getLatitude(),a.getLongitude());}catch(Exception e){toast(t("Ubicación no válida","Invalid location"));}}).setNegativeButton(t("Cancelar","Cancel"),null).show();});}catch(Exception ex){ui.post(()->toast(t("Búsqueda no disponible; usa coordenadas","Search unavailable; enter coordinates")));}}).start();
+            new Thread(()->{try{List<Address> found=new Geocoder(this,Locale.forLanguageTag(WelcomeActivity.language(this))).getFromLocationName(q,5);ui.post(()->{if(!foreground||isFinishing())return;if(found==null||found.isEmpty()){toast(t("No se encontró. Intenta otro nombre o elige en el mapa.","Not found. Try another name or choose on the map."));return;}String[] labels=found.stream().map(a->a.getMaxAddressLineIndex()>=0?a.getAddressLine(0):String.format(Locale.US,"%.5f, %.5f",a.getLatitude(),a.getLongitude())).toArray(String[]::new);new AlertDialog.Builder(this).setTitle(t("Seleccionar lugar","Select place")).setItems(labels,(x,j)->{Address a=found.get(j);try{fieldMap.goTo(a.getLatitude(),a.getLongitude());}catch(Exception e){toast(t("Ubicación no válida","Invalid location"));}}).setNegativeButton(t("Cancelar","Cancel"),null).show();});}catch(Exception ex){ui.post(()->toast(t("Búsqueda no disponible. Usa el mapa o tus lugares.","Search unavailable. Use the map or saved places.")));}}).start();
         }).show();
     }
     @Override public void onCreate(Bundle b){
@@ -72,11 +72,13 @@ public final class MainActivity extends Activity {
         Button theme=fieldButton("night",t("Noche","Night"),()->{});styleButton(theme,true);theme.setOnClickListener(v->{boolean night=fieldMap.toggleTheme();styleButton(theme,night);theme.setText(night?t("Noche","Night"):t("Día","Day"));});mapTools.addView(theme,fieldSize());
         Button base=fieldButton("map",t("Mapa activo","Map on"),()->{});styleButton(base,true);base.setOnClickListener(v->{boolean on=fieldMap.toggleBasemap();styleButton(base,on);base.setText(on?t("Mapa activo","Map on"):t("Mapa apagado","Map off"));});mapTools.addView(base,fieldSize());
         mapTools.addView(fieldButton("clear",t("Borrar marcas","Clear marks"),()->new AlertDialog.Builder(this).setMessage(t("¿Borrar marcas locales?","Clear local markers?")).setPositiveButton(t("Borrar","Clear"),(d,i)->{try{fieldMap.clearPins();}catch(Exception ex){toast(t("No se pudo borrar","Could not clear"));}}).setNegativeButton(t("Cancelar","Cancel"),null).show()),fieldSize());root.addView(mapTools);
-        LinearLayout mainTools=new LinearLayout(this);pinButton=fieldButton("mark",t("Marcar","Mark"),fieldMap::togglePin);mainTools.addView(pinButton,fieldSize());
+        LinearLayout mainTools=new LinearLayout(this);pinButton=fieldButton("mark",t("Marcar","Mark"),this::markPlace);mainTools.addView(pinButton,fieldSize());
         mainTools.addView(fieldButton("share",t("Compartir","Share"),this::shareMarker),fieldSize());
         chatButton=fieldButton("chat",t("Chat","Chat"),this::toggleChat);mainTools.addView(chatButton,fieldSize());
         torchButton=fieldButton("torch",t("Linterna","Torch"),this::toggleTorch);mainTools.addView(torchButton,fieldSize());root.addView(mainTools);
-        torch=new FieldTorch(this,()->{if(torchButton!=null){boolean on=torch!=null&&torch.on();torchButton.setText(on?t("Apagar","Light off"):t("Linterna","Torch"));styleButton(torchButton,on);}});
+        LinearLayout special=new LinearLayout(this);Button hunt=fieldButton("treasure",t("Buscar tesoros","Treasure Hunt"),()->{if(torch!=null)torch.cancelSignal();treasure.open();});special.addView(hunt,fieldSize());Button sos=fieldButton("sos",t("Emergencia SOS","Emergency SOS"),this::emergency);sos.setBackground(new RippleDrawable(ColorStateList.valueOf(0x44FFFFFF),shape(0xFF8A262A,0xFFFF8585),null));special.addView(sos,fieldSize());root.addView(special);
+        treasure=new TreasurePanel(this,es());
+        torch=new FieldTorch(this,()->{if(torchButton!=null){boolean signal=torch!=null&&torch.signaling(),on=torch!=null&&torch.on();torchButton.setText(signal?t("Morse activo","Morse active"):on?t("Luz encendida","Light on"):t("Linterna","Torch"));styleButton(torchButton,on||signal);}});
         chatPanel=new LinearLayout(this);chatPanel.setOrientation(LinearLayout.VERTICAL);root.addView(chatPanel,new LinearLayout.LayoutParams(-1,0,2));chatPanel.setVisibility(View.GONE);
         notice=text(t("Bluetooth directo · solo equipos emparejados y autorizados. Sin Internet. Prototipo de campo; mantenlo abierto en ambos celulares.","Direct Bluetooth · paired, authorized devices only. No Internet. Field prototype; keep open on both phones."),13);chatPanel.addView(notice);
         LinearLayout tools=new LinearLayout(this);
@@ -91,7 +93,61 @@ public final class MainActivity extends Activity {
         send=button(t("Enviar por Bluetooth","Send via Bluetooth"),this::enqueue);chatPanel.addView(send);
         setContentView(root);rebuildRecipients();refresh();
     }
-    private void toggleTorch(){if(checkSelfPermission(Manifest.permission.CAMERA)!=PackageManager.PERMISSION_GRANTED){requestPermissions(new String[]{Manifest.permission.CAMERA},43);return;}if(!torch.toggle())toast(t("Linterna no disponible","Torch unavailable"));}
+    private void savedPlaces(){
+        List<MapMarker> places=fieldMap.localPins();if(places.isEmpty()){toast(t("Aún no tienes lugares guardados. Usa Marcar.","No saved places yet. Use Mark."));return;}
+        String[] names=places.stream().map(MapMarker::label).toArray(String[]::new);new AlertDialog.Builder(this).setTitle(t("Mis lugares","My places")).setItems(names,(d,i)->fieldMap.centerMarker(places.get(i))).setNegativeButton(t("Cerrar","Close"),null).show();
+    }
+    private void markPlace(){
+        if(fieldMap.placing()){fieldMap.togglePin();return;}
+        String[] choices={t("Elegir punto en el mapa","Choose a point on the map"),t("Guardar mi ubicación actual","Save my current location"),t("Mis lugares guardados","My saved places")};
+        new AlertDialog.Builder(this).setTitle(t("Marcar lugar","Mark place")).setItems(choices,(d,i)->{if(i==0)fieldMap.togglePin();else if(i==1){if(!fieldMap.saveCurrent()){toast(t("Activa Mi ubicación y vuelve a guardar","Get My location, then save"));locate();}}else savedPlaces();}).setNegativeButton(t("Cancelar","Cancel"),null).show();
+    }
+    private void toggleTorch(){
+        if(checkSelfPermission(Manifest.permission.CAMERA)!=PackageManager.PERMISSION_GRANTED){requestPermissions(new String[]{Manifest.permission.CAMERA},43);return;}
+        String[] choices={torch.on()&&!torch.signaling()?t("Apagar luz continua","Turn continuous light off"):t("Encender luz continua","Turn continuous light on"),t("Enviar código Morse","Send Morse code"),t("SOS luminoso","Light SOS"),t("Detener señal / apagar","Stop signal / turn off")};
+        new AlertDialog.Builder(this).setTitle(t("Linterna y código Morse","Flashlight and Morse code")).setItems(choices,(d,i)->{
+            if(i==0){if(torch.signaling())torch.cancelSignal();if(!torch.toggle())toast(t("Linterna no disponible","Torch unavailable"));}
+            else if(i==1){EditText input=new EditText(this);input.setSingleLine(true);input.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(40)});input.setHint(t("Mensaje (letras y números)","Message (letters and numbers)"));new AlertDialog.Builder(this).setTitle(t("Mensaje Morse","Morse message")).setView(input).setNegativeButton(t("Cancelar","Cancel"),null).setPositiveButton(t("Continuar","Continue"),(x,y)->confirmSignal(input.getText().toString())).show();}
+            else if(i==2)confirmSignal("SOS");else torch.cancelSignal();
+        }).setNegativeButton(t("Cerrar","Close"),null).show();
+    }
+    private void confirmSignal(String message){
+        try{String code=MorseCode.encode(message);new AlertDialog.Builder(this).setTitle(t("Señal luminosa","Light signal")).setMessage(code+"\n\n"+t("Luz intermitente. No apuntes a ojos ni a personas sensibles a destellos. No envía mensajes Bluetooth.","Flashing light. Do not aim at eyes or people sensitive to flashes. Does not send Bluetooth messages.")).setNegativeButton(t("Cancelar","Cancel"),null).setPositiveButton(t("Emitir","Signal"),(d,i)->{if(!torch.signal(message,250))toast(t("Linterna no disponible","Torch unavailable"));}).show();}catch(IllegalArgumentException e){toast(t("Usa letras y números, máximo 40 caracteres","Use letters and numbers, maximum 40 characters"));}
+    }
+    void organizerBroadcast(){
+        if(selected.isEmpty()){toast(t("Autoriza a los participantes en Chat primero","Authorize participants in Chat first"));return;}
+        EditText input=new EditText(this);input.setHint(t("Aviso general","General announcement"));input.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(900)});
+        new AlertDialog.Builder(this).setTitle(t("Aviso a todos los contactos","Announcement to all contacts")).setMessage(t("Envío directo, sin importar el equipo. El rol de organizador aún no está verificado por el sistema.","Direct send regardless of team. The organizer role is not yet verified by the system.")).setView(input).setNegativeButton(t("Cancelar","Cancel"),null).setPositiveButton(t("Enviar aviso","Send notice"),(d,i)->{String msg=input.getText().toString().trim();if(msg.isEmpty())return;try{store.enqueue(new ArrayList<>(selected.keySet()),"[AVISO / NOTICE] "+msg);if(session==null&&allowed()&&adapter!=null&&adapter.isEnabled())activate();toast(t("Aviso en cola; revisa recibos en Chat","Notice queued; check receipts in Chat"));refresh();}catch(Exception ex){toast(t("No se pudo guardar aviso","Could not queue notice"));}}).show();
+    }
+    void emergency(){
+        if(sosWaiting){toast(t("Buscando ubicación para SOS","Finding location for SOS"));return;}
+        if(selected.isEmpty()){toast(t("Sin contactos autorizados. No se puede enviar SOS; usa servicios de emergencia si corresponde.","No authorized contacts. Cannot send SOS; use emergency services if needed."));return;}
+        new AlertDialog.Builder(this).setTitle(t("Enviar emergencia SOS","Send emergency SOS")).setMessage(t("Se enviará un aviso y tu ubicación actual a todos los contactos autorizados. No contacta servicios públicos de emergencia.","An alert and your current location will be sent to all authorized contacts. Does not contact public emergency services.")).setNegativeButton(t("Cancelar","Cancel"),null).setPositiveButton(t("Enviar SOS","Send SOS"),(d,i)->beginSOS()).show();
+    }
+    private void beginSOS(){
+        if(checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)!=PackageManager.PERMISSION_GRANTED&&checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION)!=PackageManager.PERMISSION_GRANTED){requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_COARSE_LOCATION},75);return;}
+        stopLocation();sosWaiting=true;int ticket=++sosGeneration;locationManager=getSystemService(LocationManager.class);
+        try{String provider=locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)&&checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED?LocationManager.GPS_PROVIDER:LocationManager.NETWORK_PROVIDER;
+            if(!locationManager.isProviderEnabled(provider)){finishSOS(ticket,null);return;}
+            locationListener=new LocationListener(){public void onLocationChanged(Location l){finishSOS(ticket,l);}public void onStatusChanged(String p,int st,Bundle b){}public void onProviderEnabled(String p){}public void onProviderDisabled(String p){finishSOS(ticket,null);}};
+            locationManager.requestLocationUpdates(provider,500,0,locationListener,Looper.getMainLooper());ui.postDelayed(()->finishSOS(ticket,null),12000);
+            toast(t("Obteniendo GPS para SOS…","Obtaining SOS location…"));
+        }catch(Exception ex){finishSOS(ticket,null);}
+    }
+    private void finishSOS(int ticket,Location l){
+        if(!sosWaiting||ticket!=sosGeneration)return;sosWaiting=false;stopLocation();sendSOS(l);
+    }
+    private void sendSOS(Location l){
+        try{EmergencyAlert alert=l!=null&&l.hasAccuracy()?new EmergencyAlert(System.currentTimeMillis(),l.getLatitude(),l.getLongitude(),(double)l.getAccuracy()):new EmergencyAlert(System.currentTimeMillis(),null,null,null);
+            store.enqueueSOS(new ArrayList<>(selected.keySet()),alert);if(session==null&&allowed()&&adapter!=null&&adapter.isEnabled())activate();
+            toast(alert.lat()==null?t("SOS en cola SIN ubicación; GPS no disponible. Revisa recibos en Chat.","SOS queued WITHOUT location; GPS unavailable. Check receipts in Chat."):t("SOS con ubicación en cola. Revisa recibos en Chat.","SOS with location queued. Check receipts in Chat."));refresh();
+        }catch(Exception ex){toast(t("No se pudo guardar el SOS","Could not queue SOS"));}
+    }
+    private String messageBody(ChatStore.Row r){
+        if(r.type()==Wire.MARKER)return t("Lugar: ","Place: ")+r.body();
+        if(r.type()==Wire.SOS){EmergencyAlert e=EmergencyAlert.decode(r.body());return "SOS · "+new java.util.Date(e.time())+" · "+(e.lat()==null?t("Sin ubicación","No location"):String.format(Locale.US,"%.5f, %.5f ± %.0f m",e.lat(),e.lon(),e.accuracy()));}
+        return r.body();
+    }
     private void shareMarker(){
         List<MapMarker> pins=fieldMap.localPins();if(pins.isEmpty()||selected.isEmpty()){toast(t("Crea una marca y autoriza contactos primero","Create a marker and authorize contacts first"));return;}
         String[] items=pins.stream().map(p->p.label()+" · "+p.encode()).toArray(String[]::new);
@@ -122,7 +178,7 @@ public final class MainActivity extends Activity {
         if(!adapter.isEnabled()){toast(t("Activa Bluetooth en Ajustes","Enable Bluetooth in Settings"));startActivity(new Intent(Settings.ACTION_BLUETOOTH_SETTINGS));return false;}
         return true;
     }
-    @Override public void onRequestPermissionsResult(int req,String[] p,int[] g){super.onRequestPermissionsResult(req,p,g);if(req==41&&allowed())choosePeers();else if(req==43&&checkSelfPermission(Manifest.permission.CAMERA)==PackageManager.PERMISSION_GRANTED){torch.stop();torch.start();toggleTorch();}else if(req==42&&g.length>0&&(checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED||checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION)==PackageManager.PERMISSION_GRANTED))locate();else refresh();}
+    @Override public void onRequestPermissionsResult(int req,String[] p,int[] g){super.onRequestPermissionsResult(req,p,g);if(treasure!=null&&treasure.permissions(req))return;if(req==75){if(checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED||checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION)==PackageManager.PERMISSION_GRANTED)beginSOS();else sendSOS(null);return;}if(req==41&&allowed())choosePeers();else if(req==43&&checkSelfPermission(Manifest.permission.CAMERA)==PackageManager.PERMISSION_GRANTED){torch.stop();torch.start();toggleTorch();}else if(req==42&&g.length>0&&(checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED||checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION)==PackageManager.PERMISSION_GRANTED))locate();else refresh();}
     private String name(BluetoothDevice d){try{String n=d.getName();return (n==null||n.trim().isEmpty()?"Bluetooth":n)+" · "+d.getAddress().substring(12);}catch(Exception e){return "Bluetooth";}}
     private void choosePeers(){
         if(session!=null||!ensureBluetooth())return;
@@ -152,7 +208,7 @@ public final class MainActivity extends Activity {
         if(history==null||store==null)return;StringBuilder b=new StringBuilder();
         try{for(ChatStore.Row r:store.history(activePeer())){
             String who=selected.containsKey(r.peer())?name(selected.get(r.peer())):r.peer().substring(Math.max(0,r.peer().length()-5));
-            b.append(r.outbound()?t("Yo → ","Me → "):"← ").append(who).append("  ·  ").append(DateFormat.getTimeInstance(DateFormat.SHORT,Locale.forLanguageTag(WelcomeActivity.language(this))).format(new Date(r.time()))).append('\n').append(r.type()==Wire.MARKER?t("Marca: ","Marker: ")+r.body():r.body());
+            b.append(r.outbound()?t("Yo → ","Me → "):"← ").append(who).append("  ·  ").append(DateFormat.getTimeInstance(DateFormat.SHORT,Locale.forLanguageTag(WelcomeActivity.language(this))).format(new Date(r.time()))).append('\n').append(messageBody(r));
             if(r.outbound())b.append(r.delivered()?t("  ✓ Recibido","  ✓ Received"):t("  · Pendiente","  · Pending"));b.append("\n\n");
         }}catch(Exception e){b.append(t("Historial no disponible","History unavailable"));}
         String next=b.toString();if(!next.equals(lastHistory)){lastHistory=next;history.setText(next);scroll.post(()->scroll.fullScroll(View.FOCUS_DOWN));}
@@ -165,7 +221,8 @@ public final class MainActivity extends Activity {
     }
     private void toast(String s){Toast.makeText(this,s,Toast.LENGTH_LONG).show();}
     private final Runnable pulse=new Runnable(){public void run(){if(foreground){refresh();ui.postDelayed(this,2000);}}};
-    @Override protected void onStart(){super.onStart();foreground=true;if(fieldMap!=null)fieldMap.mapActive(true);if(torch!=null)torch.start();ui.post(pulse);}
-    @Override protected void onStop(){foreground=false;if(fieldMap!=null)fieldMap.mapActive(false);if(torch!=null)torch.stop();ui.removeCallbacks(pulse);stopLocation();fieldMap.clearPosition();deactivate();super.onStop();}
-    @Override protected void onDestroy(){ui.removeCallbacksAndMessages(null);if(fieldMap!=null)fieldMap.close();super.onDestroy();}
+    @Override protected void onActivityResult(int req,int result,Intent data){super.onActivityResult(req,result,data);if(treasure!=null)treasure.result(req,result,data);}
+    @Override protected void onStart(){super.onStart();foreground=true;if(treasure!=null)treasure.resume();if(fieldMap!=null)fieldMap.mapActive(true);if(torch!=null)torch.start();ui.post(pulse);}
+    @Override protected void onStop(){foreground=false;if(sosWaiting){sosWaiting=false;sosGeneration++;sendSOS(null);}if(treasure!=null)treasure.pause();if(fieldMap!=null)fieldMap.mapActive(false);if(torch!=null)torch.stop();ui.removeCallbacks(pulse);stopLocation();fieldMap.clearPosition();deactivate();super.onStop();}
+    @Override protected void onDestroy(){ui.removeCallbacksAndMessages(null);if(treasure!=null)treasure.close();if(fieldMap!=null)fieldMap.close();super.onDestroy();}
 }
