@@ -95,3 +95,5 @@ Fase 12: perspectiva, covarianza proyectada y SH direccional hasta grado 3; modo
 [Prueba gratuita de SAM 3, DINOv3 y semántica 3D (fases 5–6)](https://colab.research.google.com/github/CarlosVargasM/DeltaX-PeopleOps/blob/main/vision/DeltaX_Vision_Colab.ipynb). Requiere acceso aprobado a los pesos y GPU gratuita; inferencia real, geometría sintética.
 
 Validación Colab fases 5–6: inferencia real SAM3/DINOv3 y asociación de 1208/4096 puntos UV sintéticos comprobadas. Evidencia numérica en `research/colab-vision-validation.json`. Registro físico y almacenamiento persistente de pesos pendientes.
+
+Fase 13: ficha de gemelo digital local con SHA-256, reutilización de visores Gaussian/geométrico/semántico y enlace por país a Territory3D; maestros MRV referenciados, no duplicados. Marcos locales sin registro mutuo.
