@@ -101,3 +101,5 @@ Fase 13: ficha de gemelo digital local con SHA-256, reutilización de visores Ga
 Fase 14: georreferenciación por controles 3D, WGS84 elipsoidal, RMSE ajuste/chequeo y GeoJSON por archivo SHA-256; no certificada, controles reales pendientes.
 
 Fase 15: superposición de índices MRV y capas numéricas normalizadas sobre puntos georreferenciados, fecha/cobertura/calidad y procedencia, visor orbital y GeoJSON. Sin imágenes ni extrapolación; conectores CFD y datos ambientales reales pendientes.
+
+Fase 16: AR territorial WebXR con alineación manual por controles, capa ambiental de puntos y calidad; sin GPS automático, sin certificación ni prueba física todavía.
