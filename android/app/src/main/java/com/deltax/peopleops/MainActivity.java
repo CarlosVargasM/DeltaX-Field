@@ -53,7 +53,7 @@ public final class MainActivity extends Activity {
         return true;
     }
     @Override public void onRequestPermissionsResult(int req,String[] p,int[] g){super.onRequestPermissionsResult(req,p,g);if(req==41&&allowed())choosePeers();else refresh();}
-    private String name(BluetoothDevice d){try{String n=d.getName();return (n==null||n.isBlank()?"Bluetooth":n)+" · "+d.getAddress().substring(12);}catch(Exception e){return "Bluetooth";}}
+    private String name(BluetoothDevice d){try{String n=d.getName();return (n==null||n.trim().isEmpty()?"Bluetooth":n)+" · "+d.getAddress().substring(12);}catch(Exception e){return "Bluetooth";}}
     private void choosePeers(){
         if(session!=null||!ensureBluetooth())return;
         List<BluetoothDevice> devices=new ArrayList<>(adapter.getBondedDevices());devices.sort(Comparator.comparing(BluetoothDevice::getAddress));
@@ -66,7 +66,7 @@ public final class MainActivity extends Activity {
     private void rebuildRecipients(){
         addresses.clear();ArrayList<String> names=new ArrayList<>();addresses.add("");names.add(t("Todos los autorizados (envíos individuales)","All authorized (individual sends)"));
         for(var e:selected.entrySet()){addresses.add(e.getKey());names.add(name(e.getValue()));}
-        ArrayAdapter<String> items=new ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,names);recipient.setAdapter(items);
+        ArrayAdapter<String> items=new ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,names);recipient.setAdapter(items);if(addresses.size()>1)recipient.setSelection(1);
     }
     private void activate(){
         if(session!=null||!ensureBluetooth())return;if(selected.isEmpty()){choosePeers();return;}
@@ -76,7 +76,7 @@ public final class MainActivity extends Activity {
     private String activePeer(){int i=recipient.getSelectedItemPosition();return i>0&&i<addresses.size()?addresses.get(i):null;}
     private void enqueue(){
         if(selected.isEmpty())return;String body=composer.getText().toString().trim();if(!Wire.validText(body)){toast(t("Escribe un mensaje válido","Enter a valid message"));return;}
-        String peer=activePeer();try{store.enqueue(peer==null?selected.keySet():List.of(peer),body);composer.setText("");refresh();}catch(Exception e){toast(t("No se pudo guardar el mensaje","Message could not be saved"));}
+        String peer=activePeer();try{store.enqueue(peer==null?selected.keySet():Collections.singletonList(peer),body);composer.setText("");refresh();}catch(Exception e){toast(t("No se pudo guardar el mensaje","Message could not be saved"));}
     }
     private void refreshHistory(){
         if(history==null||store==null)return;StringBuilder b=new StringBuilder();

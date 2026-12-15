@@ -20,7 +20,7 @@ final class BluetoothChat implements AutoCloseable {
     private final Thread receiver;private volatile boolean listening;
     BluetoothChat(BluetoothAdapter a,ChatStore s,Map<String,BluetoothDevice> allowed,Runnable cb){
         if(allowed.isEmpty()||allowed.size()>8)throw new IllegalArgumentException("contacts");
-        adapter=a;store=s;peers=Map.copyOf(allowed);onChange=cb;
+        adapter=a;store=s;peers=Collections.unmodifiableMap(new LinkedHashMap<>(allowed));onChange=cb;
         receiver=new Thread(this::listen,"peopleops-rfcomm-listener");receiver.start();
         sender.scheduleWithFixedDelay(this::tick,1,3,TimeUnit.SECONDS);
     }
