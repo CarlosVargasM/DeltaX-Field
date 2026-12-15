@@ -1,0 +1,60 @@
+{
+  "source": "public-photo-real-inference-synthetic-geometry",
+  "gpu": "Tesla T4",
+  "transformers": "5.2.0",
+  "models": {
+    "sam": "facebook/sam3",
+    "dino": "facebook/dinov3-vits16-pretrain-lvd1689m"
+  },
+  "revisions": {
+    "sam": "3c879f39826c281e95690f02c7821c4de09afae7",
+    "dino": "114c1379950215c8b35dfcd4e90a5c251dde0d32"
+  },
+  "adapter_revision": "0344d8b44d8bb1595303ebfe8ed58a45eaa25994",
+  "image_source": "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/model_doc/sam-car.png",
+  "phase5": {
+    "segments": 1,
+    "matches": [
+      {
+        "label": "same",
+        "similarity": 0.9999999999999999
+      },
+      {
+        "label": "mirror",
+        "similarity": 0.9614555637806176
+      },
+      {
+        "label": "uniform",
+        "similarity": 0.022107810206078625
+      }
+    ]
+  },
+  "phase6": {
+    "source": "synthetic-test",
+    "points": 4096,
+    "counts": [
+      {
+        "prompt": "car",
+        "count": 1208
+      }
+    ],
+    "ambiguous": 0,
+    "unmatched": 2888
+  },
+  "metric_geometry_validated": false,
+  "validation": {
+    "source": "user-provided Colab ZIP; report and files cross-checked locally",
+    "zip_sha256": "d74ffaaad4b82f506ecec5a5182289e1a2f09036c6986842de594cadf9387425",
+    "image_sha256": "ba4ce72767541fafc9274fc2fa099f956d71530b95495c2e692ea8a67cbc104b",
+    "image_hash_matches_both_json": true,
+    "image_width": 1000,
+    "image_height": 667,
+    "segment_score": 0.8789997696876526,
+    "mask_positive_cells": 1208,
+    "independently_recounted_points": 4096,
+    "independently_recounted_associated": 1208,
+    "independently_recounted_unmatched": 2888,
+    "independently_recounted_ambiguous": 0,
+    "weights_persistent_storage_verified": false
+  }
+}

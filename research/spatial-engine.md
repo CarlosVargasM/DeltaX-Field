@@ -57,3 +57,7 @@ Modo perspectiva por defecto con cámara orbital, Jacobiano de proyección de co
 ## Validación de fases 5 y 6 en Colab gratuito
 
 Cuaderno `vision/DeltaX_Vision_Colab.ipynb`: preflight de acceso Hugging Face, revisiones exactas, descarga safetensors autorizada, adaptador de inferencia existente fijado a 0344d8b44d8bb1595303ebfe8ed58a45eaa25994, foto pública de ejemplo SAM3, autoconsistencia DINOv3 con imagen idéntica y controles, asociación JS real de puntos UV sintéticos y ZIP sin pesos ni secretos. Transformers 5.2.0. Preparado, no ejecutado en GPU hasta que el usuario inicie Colab y confirme el acceso. No representa calibración física.
+
+## Resultado de Colab: fases 5 y 6 (15-12-2026)
+
+ZIP entregado por el usuario, comprobado localmente: fotografía SHA-256 coincidente con ambos JSON; SAM3 real, 1 segmento car, confianza 0.87899977; DINOv3 real, similitud imagen idéntica 1, reflejada 0.96145556, uniforme 0.02210781; 4096 correspondencias UV sintéticas, 1208 asociadas, 2888 no asociadas, 0 ambiguas. Recuento independiente de máscaras y puntos coincide con reporte. Tesla T4 y Transformers 5.2.0 según reporte. Revisiones exactas y huellas en `research/colab-vision-validation.json`. Prueba técnica de inferencia y asociación superada; no equivale a precisión general, geometría calibrada, inferencia móvil ni conservación persistente de pesos. No se publican foto, ZIP, tokens ni pesos. Permanece pendiente la validación territorial física y almacenamiento autorizado de pesos de issue #3.
