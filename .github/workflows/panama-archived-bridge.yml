@@ -1,52 +1,72 @@
-name: Archived Panama CFD bridge verification
+name: Integrate accepted original Panama CFD viewers
 on:
   workflow_dispatch:
+    inputs:
+      source_run:
+        description: "Completed EarthEngine 10 m CFD workflow run ID"
+        required: true
+        type: string
   push:
     branches: [main]
-    paths: ['.github/workflows/panama-archived-bridge.yml']
+    paths:
+      - '.github/workflows/panama-archived-bridge.yml'
+      - 'integrations/cfd/publish_native.py'
 permissions:
-  contents: read
+  contents: write
   actions: read
+  pages: write
+concurrency:
+  group: panama-native-view-promotion
+  cancel-in-progress: false
 jobs:
-  archived:
+  accepted:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        territory: [PA-BIOMUSEO-01, PA-PNM-01, PA-ANCON-01]
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_RUN: ${{ inputs.source_run || '49631103809' }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python -m pip install numpy
-      - name: Read existing numeric artifact only
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TERRITORY: ${{ matrix.territory }}
+      - name: Require completed successful upstream run
         run: |
-          gh run download 49564719013 --repo CarlosVargasM/DeltaX-EarthEngine --name "CFD-numeric-$TERRITORY" --dir archived
+          set -euo pipefail
+          [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]]
+          gh run view "$SOURCE_RUN" --repo CarlosVargasM/DeltaX-EarthEngine --json status,conclusion,workflowName > source-run.json
           python - <<'PY'
-          import os,json,subprocess,sys
-          from pathlib import Path
-          roots=list(Path("archived").rglob("manifest.json"))
-          assert len(roots)==1,roots
-          m=json.loads(roots[0].read_text())
-          assert m["scenario_id"]==os.environ["TERRITORY"] and m["scenario_kind"]=="territorial_input"
-          subprocess.run([sys.executable,"integrations/cfd/export_preview.py",str(roots[0].parent),"preview.json"],check=True)
-          p=json.loads(Path("preview.json").read_text())
-          assert p["scenario_id"]==os.environ["TERRITORY"] and len(p["frames"])==5
-          print("ARCHIVED_CFD_VERIFIED",p["scenario_id"],len(p["frames"]))
+          import json
+          r=json.load(open("source-run.json"))
+          if r["status"]!="completed" or r["conclusion"]!="success" or r["workflowName"]!="Panama CFD integrated three territories":
+              raise SystemExit("No accepted upstream three-territory run; nothing will be promoted")
           PY
+      - name: Recover original accepted viewers, not preview JSON
+        run: |
+          set -euo pipefail
+          for site in PA-BIOMUSEO-01 PA-PNM-01 PA-ANCON-01; do
+            gh run download "$SOURCE_RUN" --repo CarlosVargasM/DeltaX-EarthEngine --name "CFD-3D-$site" --dir "archived/$site"
+          done
+          python integrations/cfd/publish_native.py archived docs/peopleops/accepted-panama "$SOURCE_RUN"
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node --input-type=module -e "import fs from 'node:fs';import {validateCFD} from './docs/peopleops/spatial-cfd.mjs';const d=validateCFD(JSON.parse(fs.readFileSync('preview.json')));console.log(d.scenario_id,d.frames.length)"
-      - uses: actions/upload-artifact@v4
+      - name: Verify unchanged viewers in Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.62.1
+          npx playwright install --with-deps chromium
+          node tests/accepted-panama-browser.cjs
+      - name: Retain validated originals
+        uses: actions/upload-artifact@v4
         with:
-          name: PeopleOps-CFD-preview-${{ matrix.territory }}
-          path: preview.json
-          retention-days: 30
+          name: Panama-original-native-viewers
+          path: docs/peopleops/accepted-panama/
+          retention-days: 90
+      - name: Promote accepted original viewers atomically
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/peopleops/accepted-panama
+          if git diff --cached --quiet; then echo "Already integrated"; exit 0; fi
+          git commit -m "Integrate accepted native Panama CFD from EarthEngine $SOURCE_RUN"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

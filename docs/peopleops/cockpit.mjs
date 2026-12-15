@@ -37,4 +37,5 @@ if(location.hash!=='#lab'){
  }
  document.addEventListener('peopleops-open-view',e=>{const key=lookup[e.detail]||e.detail;openView(key)});
  document.addEventListener('peopleops-language',label);label();openView(active);
+ import('./panama-accepted-ui.mjs').then(m=>m.activateAcceptedPanama()).catch(e=>console.warn('Accepted Panama viewer unavailable',e.message));
 }

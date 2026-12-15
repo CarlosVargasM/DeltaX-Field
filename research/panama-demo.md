@@ -19,3 +19,7 @@ Panel selector de tres IDs canónicos del piloto EarthEngine: PA-BIOMUSEO-01, PA
 ## Corrección de interfaz: una pantalla
 
 La URL principal ahora monta un único panel de altura de pantalla, selector y archivos de sitio a la izquierda, visualización activa central, procedencia y estados a la derecha. Navegación dentro del mismo documento sin recarga ni enlaces entre módulos; escritorio/móvil, sin desplazamiento del documento. Móvil conserva selector y accesos y muestra archivos bajo control. Formularios extensos tienen desplazamiento interno. Se reutilizan nodos y motores existentes; no se duplican datos. Vista lineal original solo para regresión diagnóstica con #lab, no en la interfaz predeterminada. Pruebas nuevas a 1440x900 y 390x844; CI pendiente. Los resultados de campo todavía no están precargados.
+
+## Instrucción de ejecución 15 dic 2026: integración original, 10 m
+
+EarthEngine run 49631103809: Biomuseo rejected vertical convergence after 15, 7.5, 3.75 m (water velocity 62.356%, rain column 46.698%, wind 10 m 9.916% relative RMS; threshold 5%). No fallback to archived 60 m. Native CFD promotion requires all three original full HTML viewers, 10 m horizontal mesh, converged vertical screening, numeric acceptance, original terrain provenance, exact SHA and browser checks before publication. The accepted-viewer loader activates only after a complete manifest exists. This is partial integration code, not validation of the physical simulations or the 19 steps. Existing laboratory functionality preserved. No satellite re-download.
