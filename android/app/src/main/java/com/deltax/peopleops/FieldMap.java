@@ -82,7 +82,7 @@ final class FieldMap extends View {
     void position(Location l){if(l==null||!Double.isFinite(l.getLatitude())||!Double.isFinite(l.getLongitude()))return;fix=new Location(l);lon=l.getLongitude();lat=l.getLatitude();metresPerPixel=3;invalidate();}
     void clearPosition(){fix=null;invalidate();}
     @Override public boolean onTouchEvent(MotionEvent e){pinch.onTouchEvent(e);if(!pinch.isInProgress())gesture.onTouchEvent(e);return true;}
-    private void drawMarker(Canvas c,MapMarker p,boolean remote){float px=x(p.lon()),py=y(p.lat());color(remote?0xFF65D9EB:0xFFFFC04D,Paint.Style.FILL);c.drawCircle(px,py,9,paint);paint.setTextSize(24);c.drawText((remote?"RX ":"")+p.label(),px+12,py,paint);}
+    private void drawMarker(Canvas c,MapMarker p,boolean remote){float px=x(p.lon()),py=y(p.lat());color(p.label().equals("SOS")?0xFFFF5151:remote?0xFF65D9EB:0xFFFFC04D,Paint.Style.FILL);c.drawCircle(px,py,9,paint);paint.setTextSize(24);c.drawText((remote?"RX ":"")+p.label(),px+12,py,paint);}
     private void color(int c,Paint.Style style){paint.setColor(c);paint.setStyle(style);}
     @Override protected void onDraw(Canvas c){
         super.onDraw(c);c.drawColor(Color.rgb(22,36,33));
