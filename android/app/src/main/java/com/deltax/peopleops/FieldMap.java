@@ -47,7 +47,7 @@ final class FieldMap extends View {
             }
             public boolean onSingleTapConfirmed(android.view.MotionEvent e){
                 if(placing&&pins.size()<100){double size=OsmTiles.size(lat,metresPerPixel),x=OsmTiles.longitude(OsmTiles.worldX(lon)+(e.getX()-getWidth()/2.0)/size),y=OsmTiles.latitude(OsmTiles.worldY(lat)+(e.getY()-getHeight()/2.0)/size);
-                    try{store.savePin(new MapMarker(x,y,"M"+(pins.size()+1)));refreshPins();}catch(Exception ex){android.widget.Toast.makeText(getContext(),es?"No se pudo guardar":"Could not save",android.widget.Toast.LENGTH_SHORT).show();}placing=false;changed.run();invalidate();}
+                    placing=false;changed.run();invalidate();namePlace(y,x);}
                 return true;
             }
         });
@@ -75,6 +75,8 @@ final class FieldMap extends View {
     void close(){tiles.close();}
     boolean placing(){return placing;}
     void togglePin(){placing=!placing;changed.run();invalidate();}
+    void namePlace(double latitude,double longitude){android.widget.EditText name=new android.widget.EditText(getContext());name.setSingleLine(true);name.setHint(es?"Casa, bodega, campo…":"Home, warehouse, field…");name.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(40)});new android.app.AlertDialog.Builder(getContext()).setTitle(es?"Guardar lugar":"Save place").setView(name).setNegativeButton(es?"Cancelar":"Cancel",null).setPositiveButton(es?"Guardar":"Save",(d,i)->{try{String label=name.getText().toString().trim();store.savePin(new MapMarker(longitude,latitude,label));refreshPins();changed.run();}catch(Exception ex){android.widget.Toast.makeText(getContext(),es?"Nombre no válido o límite de lugares":"Invalid name or place limit",android.widget.Toast.LENGTH_LONG).show();}}).show();}
+    boolean saveCurrent(){if(fix==null)return false;namePlace(fix.getLatitude(),fix.getLongitude());return true;}
     void clearPins(){store.clearPins();refreshPins();placing=false;changed.run();invalidate();}
     void refreshPins(){try{List<MapMarker> a=store.localPins(),b=store.receivedPins();pins.clear();pins.addAll(a);received.clear();received.addAll(b);invalidate();}catch(Exception ignored){}}
     List<MapMarker> localPins(){return new ArrayList<>(pins);}
