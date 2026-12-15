@@ -6,8 +6,8 @@ android {
         applicationId 'com.deltax.peopleops'
         minSdk 26
         targetSdk 34
-        versionCode 6
-        versionName '0.6-field-brand'
+        versionCode 7
+        versionName '0.7-treasure'
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
@@ -50,3 +50,64 @@ def brandTask = tasks.register("generateDeltaXBrand") {
 }
 android.sourceSets.main.res.srcDir(brandRes)
 tasks.named("preBuild").configure { dependsOn(brandTask) }
+
+// Package the existing web game verbatim; extract only its own UI sections.
+def huntSource = rootProject.layout.projectDirectory.dir("../docs/peopleops")
+def huntAssets = layout.buildDirectory.dir("generated/assets/treasure")
+def huntNames = ["treasure.mjs","treasure-ui.mjs","field-hunt.mjs","field-hunt-ui.mjs",
+    "qr.mjs","qr-ui.mjs","qr-print.mjs","qr-print-ui.mjs","treasure-ar.mjs","treasure-ar-ui.mjs",
+    "demo.css","vendor/jsqr/jsQR.js","vendor/jsqr/LICENSE","vendor/jsqr/UPSTREAM.md",
+    "vendor/qrcode-generator/qrcode.js","vendor/qrcode-generator/LICENSE","vendor/qrcode-generator/UPSTREAM.md"]
+def huntTask = tasks.register("packageTreasureHunt") {
+    inputs.files(huntNames.collect { huntSource.file(it) } + [huntSource.file("index.html")])
+    outputs.dir(huntAssets)
+    doLast {
+        def target = new File(huntAssets.get().asFile,"treasure")
+        target.mkdirs()
+        huntNames.each { name ->
+            def source = huntSource.file(name).asFile
+            if (!source.isFile()) throw new GradleException("Missing Treasure Hunt source: " + name)
+            def dest = new File(target,name)
+            dest.parentFile.mkdirs()
+            dest.bytes = source.bytes
+        }
+        def page = huntSource.file("index.html").asFile.getText("UTF-8")
+        def extract = { tag,id ->
+            def start = page.indexOf("<" + tag + " id=\"" + id + "\"")
+            def endTag = "</" + tag + ">"
+            def end = page.indexOf(endTag,start)
+            if (start < 0 || end < 0) throw new GradleException("Missing Treasure Hunt UI: " + id)
+            page.substring(start,end + endTag.length())
+        }
+        def sections = ["treasure","field-hunt","qr-print-section","treasure-ar"].collect { extract("section",it) }.join("\n")
+        def scanner = extract("dialog","qr-dialog")
+        def shell = '''<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>DeltaX Treasure Hunt</title><link rel="stylesheet" href="demo.css"><script src="android-hunt-shell.js"></script></head><body><main>'''
+        def scripts = '''<script src="vendor/jsqr/jsQR.js"></script><script src="vendor/qrcode-generator/qrcode.js"></script>
+<script type="module" src="treasure-ui.mjs"></script><script type="module" src="field-hunt-ui.mjs"></script>
+<script type="module" src="qr-ui.mjs"></script><script type="module" src="qr-print-ui.mjs"></script><script type="module" src="treasure-ar-ui.mjs"></script>'''
+        new File(target,"index.html").setText(shell + sections + scanner + scripts + "</main></body></html>","UTF-8")
+        new File(target,"android-hunt-shell.js").setText('''
+document.documentElement.lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "es";
+window.print = () => { if (window.DeltaXHunt) window.DeltaXHunt.printCards(); };
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("a[download]");
+  if (!a || !a.href.startsWith("blob:") || !window.DeltaXHunt) return;
+  e.preventDefault();
+  fetch(a.href).then(r => r.blob()).then(b => {
+    if (b.size > 262144) return;
+    const reader = new FileReader();
+    reader.onload = () => window.DeltaXHunt.saveCard(a.download, String(reader.result).split(",")[1] || "");
+    reader.readAsDataURL(b);
+  }).catch(() => {});
+}, true);
+'''.replace("connect-src 'none'","connect-src 'self' blob:"),"UTF-8")
+        // Blob fetch is local; the Android host denies all network requests.
+        def html = new File(target,"index.html")
+        html.setText(html.getText("UTF-8").replace("connect-src 'none'","connect-src 'self' blob:"),"UTF-8")
+    }
+}
+android.sourceSets.main.assets.srcDir(huntAssets)
+tasks.named("preBuild").configure { dependsOn(huntTask) }
