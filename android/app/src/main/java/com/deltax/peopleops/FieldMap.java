@@ -12,7 +12,8 @@ final class FieldMap extends View {
     private static final double RAD=Math.PI/180;
     private final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG);
     private final ArrayList<Area> areas=new ArrayList<>();
-    private final ArrayList<Pin> pins=new ArrayList<>();
+    private final ArrayList<MapMarker> pins=new ArrayList<>(),received=new ArrayList<>();
+    private final ChatStore store;
     private final ScaleGestureDetector pinch;
     private final GestureDetector gesture;
     private double lon=-79.54,lat=8.96,metresPerPixel=22;
@@ -22,9 +23,8 @@ final class FieldMap extends View {
     private final Runnable changed;
     private String error="";
     record Area(String id,String label,List<List<double[]>> rings){}
-    record Pin(double lon,double lat,String name){}
-    FieldMap(Context context,boolean spanish,Runnable cb){
-        super(context);es=spanish;changed=cb;setContentDescription(es?"Mapa local interactivo de Panamá":"Interactive local Panama map");
+    FieldMap(Context context,boolean spanish,ChatStore database,Runnable cb){
+        super(context);es=spanish;store=database;changed=cb;refreshPins();setContentDescription(es?"Mapa local interactivo de Panamá":"Interactive local Panama map");
         try(InputStream in=context.getAssets().open("panama-demo.geojson")){
             ByteArrayOutputStream b=new ByteArrayOutputStream();byte[] buf=new byte[4096];int n;
             while((n=in.read(buf))!=-1){b.write(buf,0,n);if(b.size()>200000)throw new IOException("asset size");}
@@ -46,7 +46,7 @@ final class FieldMap extends View {
             }
             public boolean onSingleTapConfirmed(android.view.MotionEvent e){
                 if(placing&&pins.size()<100){double x=clamp(lon+(e.getX()-getWidth()/2.0)*metresPerPixel/lonScale(),-180,180),y=clamp(lat-(e.getY()-getHeight()/2.0)*metresPerPixel/111320,-85,85);
-                    pins.add(new Pin(x,y,"M"+(pins.size()+1)));placing=false;changed.run();invalidate();}
+                    try{store.savePin(new MapMarker(x,y,"M"+(pins.size()+1)));refreshPins();}catch(Exception ex){android.widget.Toast.makeText(getContext(),es?"No se pudo guardar":"Could not save",android.widget.Toast.LENGTH_SHORT).show();}placing=false;changed.run();invalidate();}
                 return true;
             }
         });
@@ -70,10 +70,14 @@ final class FieldMap extends View {
     void reset(){lon=-79.54;lat=8.96;metresPerPixel=22;invalidate();}
     boolean placing(){return placing;}
     void togglePin(){placing=!placing;changed.run();invalidate();}
-    void clearPins(){pins.clear();placing=false;changed.run();invalidate();}
+    void clearPins(){store.clearPins();refreshPins();placing=false;changed.run();invalidate();}
+    void refreshPins(){try{List<MapMarker> a=store.localPins(),b=store.receivedPins();pins.clear();pins.addAll(a);received.clear();received.addAll(b);invalidate();}catch(Exception ignored){}}
+    List<MapMarker> localPins(){return new ArrayList<>(pins);}
+    void centerMarker(MapMarker p){lon=p.lon();lat=p.lat();metresPerPixel=3;invalidate();}
     void position(Location l){if(l==null||!Double.isFinite(l.getLatitude())||!Double.isFinite(l.getLongitude()))return;fix=new Location(l);lon=l.getLongitude();lat=l.getLatitude();metresPerPixel=3;invalidate();}
     void clearPosition(){fix=null;invalidate();}
     @Override public boolean onTouchEvent(MotionEvent e){pinch.onTouchEvent(e);if(!pinch.isInProgress())gesture.onTouchEvent(e);return true;}
+    private void drawMarker(Canvas c,MapMarker p,boolean remote){float px=x(p.lon()),py=y(p.lat());color(remote?0xFF65D9EB:0xFFFFC04D,Paint.Style.FILL);c.drawCircle(px,py,9,paint);paint.setTextSize(24);c.drawText((remote?"RX ":"")+p.label(),px+12,py,paint);}
     private void color(int c,Paint.Style style){paint.setColor(c);paint.setStyle(style);}
     @Override protected void onDraw(Canvas c){
         super.onDraw(c);c.drawColor(Color.rgb(22,36,33));
@@ -87,7 +91,8 @@ final class FieldMap extends View {
             color(0xFF93C69B,Paint.Style.STROKE);paint.setStrokeWidth(2);c.drawPath(path,paint);
             if(n>0&&sx/n>=0&&sx/n<getWidth()&&sy/n>=0&&sy/n<getHeight()){color(0xFFE4ECD9,Paint.Style.FILL);paint.setTextSize(23);c.drawText(a.id(),(float)sx/n,(float)sy/n,paint);}
         }
-        for(Pin p:pins){float px=x(p.lon()),py=y(p.lat());color(0xFFFFC04D,Paint.Style.FILL);c.drawCircle(px,py,9,paint);paint.setTextSize(24);c.drawText(p.name(),px+12,py,paint);}
+        for(MapMarker p:pins)drawMarker(c,p,false);
+        for(MapMarker p:received)drawMarker(c,p,true);
         if(fix!=null){float px=x(fix.getLongitude()),py=y(fix.getLatitude());color(0x444BBDFF,Paint.Style.FILL);if(fix.hasAccuracy())c.drawCircle(px,py,(float)(fix.getAccuracy()/metresPerPixel),paint);color(0xFF60CBFF,Paint.Style.FILL);c.drawCircle(px,py,11,paint);}
         color(0xFFDFE8DC,Paint.Style.FILL);paint.setTextSize(25);c.drawText("N ↑",12,30,paint);
         paint.setTextSize(20);c.drawText(String.format(Locale.US,"%.5f  %.5f",lat,lon),12,getHeight()-34,paint);

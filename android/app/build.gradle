@@ -6,8 +6,8 @@ android {
         applicationId 'com.deltax.peopleops'
         minSdk 26
         targetSdk 34
-        versionCode 2
-        versionName '0.2-map-chat'
+        versionCode 3
+        versionName '0.3-field'
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }

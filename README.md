@@ -117,3 +117,5 @@ Prototipo nativo de chat RFCOMM seguro, contactos emparejados autorizados, SQLit
 Fase 18: panel demostración Panamá para los tres IDs del piloto, importación de CFD por sitio y capa numérica, reproducción temporal y acceso a gemelo/AR. Archivos reales deben importarse; pruebas físicas pendientes.
 
 Android 0.2: mapa vectorial de perímetros demo Panamá, herramientas de zoom, marcadores locales, GPS consentido y chat Bluetooth en la misma pantalla. [Alcance](research/android-operational-map.md). Sin mapa base, ni ubicación compartida, ni validación física todavía.
+
+Android 0.3: linterna nativa, marcas persistentes y envío explícito de marcas por Bluetooth con recibos. [Alcance](research/android-field-tools.md). Pruebas físicas pendientes.

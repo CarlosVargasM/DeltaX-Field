@@ -18,3 +18,6 @@ Dos celulares emparejados, autorizar ambos contactos, activar y desactivar Wi-Fi
 
 ### Mapa operacional Android
 Verificar apertura de mapa local Panamá, desplazamiento/zoom, centrar, marcar/borrar y mostrar ubicación propia solo al autorizar GPS. Abrir/cerrar chat sin perder cola. Comprobar rechazo de permiso y ausencia de transmisión de ubicación. Marcadores temporales; no mapa base ni sincronización aún.
+
+### Android 0.3
+Probar linterna con permiso y apagado al salir, crear marca local, reiniciar y recuperar, compartir marca pública autorizada con contacto de prueba y verificar recibo y marca RX sin duplicados; rechazar permisos y probar sin Internet. Ambos APK de misma versión.

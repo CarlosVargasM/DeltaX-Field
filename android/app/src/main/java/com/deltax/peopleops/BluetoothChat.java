@@ -44,7 +44,7 @@ final class BluetoothChat implements AutoCloseable {
                     if(!authorized(s.getRemoteDevice()))continue;
                     timer=deadline(s);String peer=s.getRemoteDevice().getAddress();Wire.Frame f=Wire.read(s.getInputStream());
                     if(!running.get())continue;
-                    if(f.type()==Wire.MESSAGE)store.receive(peer,f);
+                    if(f.type()==Wire.MESSAGE||f.type()==Wire.MARKER)store.receive(peer,f);
                     else if(f.type()!=Wire.PING)continue;
                     // Durable insert (or identical duplicate) completed before receipt.
                     Wire.write(s.getOutputStream(),new Wire.Frame(Wire.ACK,f.id(),""));mark(peer);
@@ -61,7 +61,7 @@ final class BluetoothChat implements AutoCloseable {
         try{
             timer=deadline(s);s.connect();Wire.write(s.getOutputStream(),f);
             Wire.verifyAck(f,Wire.read(s.getInputStream()));
-            if(f.type()==Wire.MESSAGE)store.delivered(device.getAddress(),f.id());mark(device.getAddress());
+            if(f.type()==Wire.MESSAGE||f.type()==Wire.MARKER)store.delivered(device.getAddress(),f.id());mark(device.getAddress());
         }finally{if(timer!=null)timer.cancel(false);detach(s);}
     }
     private void tick(){
@@ -74,7 +74,7 @@ final class BluetoothChat implements AutoCloseable {
                     if(!recentlySeen(d.getAddress()))exchange(d,new Wire.Frame(Wire.PING,Wire.newId(),""));
                 }else for(ChatStore.Row r:pending){
                     if(!running.get())return;
-                    exchange(d,new Wire.Frame(Wire.MESSAGE,r.id(),r.body()));
+                    exchange(d,new Wire.Frame(r.type(),r.id(),r.body()));
                 }
             }catch(Exception ignored){}
         }
