@@ -113,3 +113,5 @@ Fase 17 parte 2: puente SQLite numérico EarthEngine (solo lectura) para tres si
 ## Núcleo Android · chat Bluetooth
 
 Prototipo nativo de chat RFCOMM seguro, contactos emparejados autorizados, SQLite, recibos y reintentos en primer plano. [Alcance y prueba física](research/android-bluetooth-chat.md). APK de depuración y pruebas JVM en CI; sin integración mapa ni datos móviles todavía. Interfaz operacional inspirada en ATAK, no Bloomberg.
+
+Fase 18: panel demostración Panamá para los tres IDs del piloto, importación de CFD por sitio y capa numérica, reproducción temporal y acceso a gemelo/AR. Archivos reales deben importarse; pruebas físicas pendientes.

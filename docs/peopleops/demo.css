@@ -35,3 +35,5 @@
 #territorial-ar-engine{border:1px solid #54776c;padding:16px;margin-top:24px}#territorial-ar-hud[hidden]{display:none}#spatial-hud{max-height:44vh;overflow:auto}#territorial-ar-live{font-size:.85rem;overflow-wrap:anywhere;color:#b5e5e0}
 
 #cfd-canvas{display:block;width:100%;height:auto;max-width:640px;border:1px solid #304650}#cfd-engine input,#cfd-engine select{max-width:100%}
+
+#pa-demo{border:1px solid #54776c;padding:16px;margin:16px 0}#pa-demo h2{color:#ffb44c;margin-top:0}#pa-demo input,#pa-demo select{max-width:100%;box-sizing:border-box}#pa-demo-checks,#pa-demo-source{overflow-wrap:anywhere;font-size:.85rem}
