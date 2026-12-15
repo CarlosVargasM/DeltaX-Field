@@ -17,7 +17,7 @@ final class FieldMap extends View {
     private final OsmTiles tiles;
     private final ScaleGestureDetector pinch;
     private final GestureDetector gesture;
-    private double lon=-79.54,lat=8.96,metresPerPixel=22;
+    private double lon=0,lat=0,metresPerPixel=90000;
     private Location fix;
     private boolean placing=false;
     private final boolean es;
@@ -67,7 +67,7 @@ final class FieldMap extends View {
     private float x(double v){return (float)(getWidth()/2.0+OsmTiles.wrap(OsmTiles.worldX(v)-OsmTiles.worldX(lon))*OsmTiles.size(lat,metresPerPixel));}
     private float y(double v){return (float)(getHeight()/2.0+(OsmTiles.worldY(v)-OsmTiles.worldY(lat))*OsmTiles.size(lat,metresPerPixel));}
     void zoom(double factor){metresPerPixel=clamp(metresPerPixel/factor,0.4,100000);invalidate();}
-    void reset(){if(fix!=null){position(fix);return;}lon=0;lat=0;metresPerPixel=90000;invalidate();}
+    void reset(){lon=0;lat=0;metresPerPixel=90000;invalidate();}
     void goTo(double latitude,double longitude){if(!Double.isFinite(latitude)||!Double.isFinite(longitude)||Math.abs(latitude)>85.05112878||Math.abs(longitude)>180)throw new IllegalArgumentException();lat=latitude;lon=longitude;metresPerPixel=5;invalidate();}
     boolean toggleTheme(){return tiles.toggleTheme();}
     boolean toggleBasemap(){return tiles.toggle();}
@@ -90,6 +90,7 @@ final class FieldMap extends View {
         boolean hasMap=tiles.draw(c,lon,lat,metresPerPixel);
         if(!hasMap){for(int i=0;i<getWidth();i+=80)c.drawLine(i,0,i,getHeight(),paint);for(int i=0;i<getHeight();i+=80)c.drawLine(0,i,getWidth(),i,paint);}
         for(Area a:areas){
+            if(Math.abs(OsmTiles.wrap(OsmTiles.worldX(-79.54)-OsmTiles.worldX(lon)))>.25)continue;
             Path path=new Path();path.setFillType(Path.FillType.EVEN_ODD);double sx=0,sy=0;int n=0;
             for(List<double[]> r:a.rings()){boolean first=true;for(double[] q:r){float xx=x(q[0]),yy=y(q[1]);if(first){path.moveTo(xx,yy);first=false;}else path.lineTo(xx,yy);sx+=xx;sy+=yy;n++;}path.close();}
             color(0x6658A56F,Paint.Style.FILL);c.drawPath(path,paint);
