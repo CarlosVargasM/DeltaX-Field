@@ -91,6 +91,26 @@ def huntTask = tasks.register("packageTreasureHunt") {
         new File(target,"index.html").setText(shell + sections + scanner + scripts + "</main></body></html>","UTF-8")
         new File(target,"android-hunt-shell.js").setText('''
 document.documentElement.lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "es";
+window.setTreasurePlace = (lat,lon) => {
+  document.getElementById("fh-lat").value = lat;
+  document.getElementById("fh-lon").value = lon;
+  const label = document.getElementById("android-place-status");
+  if (label) label.textContent = document.documentElement.lang === "es" ? "Lugar seleccionado" : "Place selected";
+};
+document.addEventListener("DOMContentLoaded", () => {
+  const es = document.documentElement.lang === "es";
+  const lat = document.getElementById("fh-lat"), lon = document.getElementById("fh-lon");
+  if (!lat || !lon) return;
+  for (const el of [lat,lon,document.getElementById("fh-lat-label"),document.getElementById("fh-lon-label")]) if(el) el.hidden = true;
+  const row = document.createElement("div");
+  const saved = document.createElement("button"); saved.type = "button"; saved.textContent = es ? "Elegir lugar guardado" : "Choose saved place";
+  saved.onclick = () => window.DeltaXHunt && window.DeltaXHunt.savedPlaces();
+  const gps = document.createElement("button"); gps.type = "button"; gps.textContent = es ? "Usar mi ubicación" : "Use my location";
+  const status = document.createElement("p"); status.id = "android-place-status"; status.setAttribute("role","status");
+  gps.onclick = () => {status.textContent = es ? "Buscando ubicación…" : "Finding location…"; navigator.geolocation.getCurrentPosition(p => window.setTreasurePlace(p.coords.latitude,p.coords.longitude), () => { status.textContent = es ? "Ubicación no disponible" : "Location unavailable"; }, {enableHighAccuracy:true,maximumAge:0,timeout:15000});};
+  row.append(saved,gps,status);lat.before(row);
+  document.getElementById("fh-station-form").addEventListener("submit", () => {status.textContent = "";});
+});
 window.print = () => { if (window.DeltaXHunt) window.DeltaXHunt.printCards(); };
 document.addEventListener("click", e => {
   const a = e.target.closest && e.target.closest("a[download]");
