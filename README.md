@@ -109,3 +109,7 @@ Fase 17 (parte 1): adaptador de resultados CFD numéricos y visor temporal local
 Fase 17: adaptador de SQLite numérico EarthEngine para tres áreas de Panamá, soportes nativos con máscara y SHA-256, GeoJSON compatible con Environmental Overlay. CFD existente validado por CI; prueba con archivos territoriales reales pendiente.
 
 Fase 17 parte 2: puente SQLite numérico EarthEngine (solo lectura) para tres sitios Panamá y comprobación de archivos CFD archivados mediante GitHub Actions. Sin solicitudes nuevas a EarthEngine ni imágenes.
+
+## Núcleo Android · chat Bluetooth
+
+Prototipo nativo de chat RFCOMM seguro, contactos emparejados autorizados, SQLite, recibos y reintentos en primer plano. [Alcance y prueba física](research/android-bluetooth-chat.md). APK de depuración y pruebas JVM en CI; sin integración mapa ni datos móviles todavía. Interfaz operacional inspirada en ATAK, no Bloomberg.

@@ -12,3 +12,6 @@ Objetivo: validar en dispositivo real las funciones ya implementadas. No es una 
 | CO2 | Si el sensor está disponible y conexión verificada, importar CSV real | CSV, origen UART/manual, concentración ppm |
 | LiDAR D500 | Diferido hasta recepción del equipo y prueba de conexión al celular | No simular éxito |
 Para cada ensayo registrar aprobado/fallido/no disponible, fecha, dispositivo y evidencia. No usar coordenadas de referencia de maestros como puntos de control. No registrar personas sin autorización. No caminar mirando la pantalla. No subir fotografías, tokens ni pesos a repositorios públicos. No se exige ejecutar Colab para las pruebas locales. Si se necesita inferencia o reconstrucción, usar Colab gratuito sujeto a disponibilidad.
+
+## Chat Bluetooth Android (prioridad operacional)
+Dos celulares emparejados, autorizar ambos contactos, activar y desactivar Wi-Fi/datos móviles. Enviar en ambos sentidos, verificar recibos, desconectar receptor y reenviar al reactivar, comprobar historial tras reinicio, probar grupo si hay tres equipos y rechazo de no autorizados. [Protocolo detallado](android-bluetooth-chat.md). No usar información sensible.
