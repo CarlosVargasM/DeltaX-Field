@@ -107,3 +107,5 @@ Fase 16: AR territorial WebXR con alineación manual por controles, capa ambient
 Fase 17 (parte 1): adaptador de resultados CFD numéricos y visor temporal local, sin duplicar el motor; [pauta de pruebas físicas 19–20 diciembre](research/physical-test-2026-12-19.md). Conexiones directas pendientes.
 
 Fase 17: adaptador de SQLite numérico EarthEngine para tres áreas de Panamá, soportes nativos con máscara y SHA-256, GeoJSON compatible con Environmental Overlay. CFD existente validado por CI; prueba con archivos territoriales reales pendiente.
+
+Fase 17 parte 2: puente SQLite numérico EarthEngine (solo lectura) para tres sitios Panamá y comprobación de archivos CFD archivados mediante GitHub Actions. Sin solicitudes nuevas a EarthEngine ni imágenes.

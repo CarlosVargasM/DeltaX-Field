@@ -1,0 +1,52 @@
+name: Archived Panama CFD bridge verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/panama-archived-bridge.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  archived:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        territory: [PA-BIOMUSEO-01, PA-PNM-01, PA-ANCON-01]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy
+      - name: Read existing numeric artifact only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TERRITORY: ${{ matrix.territory }}
+        run: |
+          gh run download 49564719013 --repo CarlosVargasM/DeltaX-EarthEngine --name "CFD-numeric-$TERRITORY" --dir archived
+          python - <<'PY'
+          import os,json,subprocess,sys
+          from pathlib import Path
+          roots=list(Path("archived").rglob("manifest.json"))
+          assert len(roots)==1,roots
+          m=json.loads(roots[0].read_text())
+          assert m["scenario_id"]==os.environ["TERRITORY"] and m["scenario_kind"]=="territorial_input"
+          subprocess.run([sys.executable,"integrations/cfd/export_preview.py",str(roots[0].parent),"preview.json"],check=True)
+          p=json.loads(Path("preview.json").read_text())
+          assert p["scenario_id"]==os.environ["TERRITORY"] and len(p["frames"])==5
+          print("ARCHIVED_CFD_VERIFIED",p["scenario_id"],len(p["frames"]))
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --input-type=module -e "import fs from 'node:fs';import {validateCFD} from './docs/peopleops/spatial-cfd.mjs';const d=validateCFD(JSON.parse(fs.readFileSync('preview.json')));console.log(d.scenario_id,d.frames.length)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PeopleOps-CFD-preview-${{ matrix.territory }}
+          path: preview.json
+          retention-days: 30
