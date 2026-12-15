@@ -19,6 +19,8 @@ final class ToolGlyph extends Drawable {
             case "night":Path moon=new Path();moon.moveTo(15,3);moon.cubicTo(3,0,0,17,12,21);moon.cubicTo(18,23,22,17,21,13);moon.cubicTo(13,17,8,8,15,3);c.drawPath(moon,p);break;
             case "map":path(c,3,5,9,3,15,5,21,3,21,19,15,21,9,19,3,21,3,5);line(c,9,3,9,19);line(c,15,5,15,21);break;
             case "clear":path(c,4,6,20,6);path(c,9,6,9,3,15,3,15,6);path(c,6,6,7,21,17,21,18,6);line(c,10,10,10,17);line(c,14,10,14,17);break;
+            case "treasure":path(c,3,10,3,20,21,20,21,10);path(c,3,10,6,5,18,5,21,10,3,10);path(c,10,10,10,15,14,15,14,10);break;
+            case "sos":path(c,12,3,22,21,2,21,12,3);line(c,12,9,12,14);c.drawCircle(12,17,0.7f,p);break;
             case "plus":line(c,12,5,12,19);line(c,5,12,19,12);break;
             case "minus":line(c,5,12,19,12);break;
         }c.restoreToCount(s);
