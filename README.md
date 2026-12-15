@@ -119,3 +119,5 @@ Fase 18: panel demostración Panamá para los tres IDs del piloto, importación 
 Android 0.2: mapa vectorial de perímetros demo Panamá, herramientas de zoom, marcadores locales, GPS consentido y chat Bluetooth en la misma pantalla. [Alcance](research/android-operational-map.md). Sin mapa base, ni ubicación compartida, ni validación física todavía.
 
 Android 0.3: linterna nativa, marcas persistentes y envío explícito de marcas por Bluetooth con recibos. [Alcance](research/android-field-tools.md). Pruebas físicas pendientes.
+
+Android 0.4 (rama de desarrollo): mapa mundial OSM visible en línea, proyección Web Mercator compartida por GPS y marcadores, navegación por coordenadas y búsqueda por nombre mediante Geocoder de Android cuando disponible, tema oscuro/claro, botones etiquetados y guía de uso. Se amplía la autorización OSM al mapa Android mundial por instrucción del 15 de diciembre. No se modifica el alcance de fuentes científicas ni se implementa descarga offline de teselas públicas. Chat Bluetooth y marcas locales independientes de Internet. Compilación y pruebas físicas pendientes de verificación.
