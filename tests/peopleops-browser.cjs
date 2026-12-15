@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');const assert=require('node:assert/strict');
 (async()=>{const browser=await chromium.launch({headless:true});try{const context=await browser.newContext({viewport:{width:390,height:844},acceptDownloads:true});const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(String(e)));
-await page.goto(process.argv[2]||'http://127.0.0.1:8765/peopleops/');
+await page.goto((process.argv[2]||'http://127.0.0.1:8765/peopleops/')+'#lab');
 await page.locator('#incident-report').filter({hasText:'Registrar simulación'}).waitFor();
 await page.locator('#night-title').filter({hasText:'Visualización de campo'}).waitFor();
 await page.selectOption('#panama-style','night-red');assert.equal(await page.locator('html').getAttribute('data-night'),'night-red');

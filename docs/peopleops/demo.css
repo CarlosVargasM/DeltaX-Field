@@ -37,3 +37,45 @@
 #cfd-canvas{display:block;width:100%;height:auto;max-width:640px;border:1px solid #304650}#cfd-engine input,#cfd-engine select{max-width:100%}
 
 #pa-demo{border:1px solid #54776c;padding:16px;margin:16px 0}#pa-demo h2{color:#ffb44c;margin-top:0}#pa-demo input,#pa-demo select{max-width:100%;box-sizing:border-box}#pa-demo-checks,#pa-demo-source{overflow-wrap:anywhere;font-size:.85rem}
+
+/* Single-screen operational workspace. No document scroll; large modules have internal scroll. */
+body.cockpit{height:100vh;height:100dvh;overflow:hidden;background:#0c141c;color:#e4eef3;font-size:13px}
+.cockpit main{box-sizing:border-box;width:100%;max-width:none;height:100%;padding:8px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.cockpit main>header{flex:none;min-height:34px;border-bottom:1px solid #34485a}
+.cockpit main>header h1{font-size:18px;margin:0;letter-spacing:.04em}
+.cockpit main>header button{padding:4px 10px;margin:0}
+#cockpit-shell{flex:1;min-height:0;display:grid;grid-template-columns:minmax(210px,245px) minmax(0,1fr) minmax(180px,220px);gap:6px}
+#cockpit-left,#cockpit-info,#cockpit-center{min-width:0;min-height:0;background:#111e28;border:1px solid #34485a;box-sizing:border-box}
+#cockpit-left,#cockpit-info{padding:10px;overflow:auto}
+#cockpit-left h2,#cockpit-info h2{font-size:13px;color:#ffb44c;margin:0 0 8px}
+#cockpit-info p{margin:8px 0;overflow-wrap:anywhere;font-size:12px}#cockpit-info a{color:#8edce6}
+#cockpit-site label,#cockpit-files label{margin:8px 0 3px;font-size:12px;color:#b5c5d0}
+#cockpit-site select,#cockpit-files input{width:100%;max-width:100%;box-sizing:border-box}
+#cockpit-files button{display:block;width:100%;margin:5px 0;text-align:left}
+#cockpit-center{display:flex;flex-direction:column;overflow:hidden}
+#cockpit-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:3px;border-bottom:1px solid #34485a;flex:none}
+#cockpit-nav button{font-size:11px;padding:6px 3px;margin:0;border-color:#34485a;border-radius:0;min-width:0;white-space:normal;line-height:1.1}
+#cockpit-nav button[aria-pressed=true]{color:#101820;background:#ffb44c;border-color:#ffb44c;font-weight:700}
+#cockpit-workspace{flex:1;min-height:0;overflow:hidden;position:relative}
+.cockpit-pane{height:100%;overflow:auto;box-sizing:border-box;padding:8px}
+.cockpit-pane[hidden]{display:none!important}
+.cockpit-pane section,.cockpit-pane fieldset{margin:0 0 8px;padding:8px;min-width:0;box-sizing:border-box}
+.cockpit-pane h2{font-size:14px;margin:0 0 6px;color:#ffb44c}
+.cockpit-pane input,.cockpit-pane select{max-width:100%;box-sizing:border-box}
+.cockpit-pane p{margin:5px 0}
+.cockpit #cockpit-cfd,.cockpit #cockpit-environment{overflow:hidden}
+.cockpit-visual-section{height:100%;display:flex;flex-direction:column;gap:4px;overflow:hidden}
+.cockpit-visual{min-height:100px;flex:1;display:flex;align-items:center;justify-content:center;background:#0b1519;overflow:hidden;border:1px solid #304650}
+.cockpit .cockpit-visual canvas{width:100%!important;height:100%!important;max-width:none!important;max-height:none;object-fit:contain;border:0!important}
+.cockpit-visual-meta{flex:none;max-height:72px;overflow:auto;color:#9de8eb;font-size:12px}
+.cockpit-visual-meta pre{padding:4px;margin:0;font-size:11px}
+.cockpit-controls{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:4px;max-height:36%;overflow:auto}
+.cockpit-controls label{margin:0;font-size:11px}.cockpit-controls input,.cockpit-controls select{width:100%;min-width:0}.cockpit-controls button{margin:0;padding:5px;font-size:11px}
+.cockpit-controls>p{grid-column:1/-1;color:#a6bac8;font-size:10px;margin:1px 0}
+.cockpit #panama-map{height:min(50vh,420px)}#cockpit-drawer{display:none}
+@media(max-width:1050px){#cockpit-shell{grid-template-columns:200px minmax(0,1fr)}#cockpit-info{grid-column:1/-1;max-height:62px;display:flex;gap:10px;align-items:center;overflow:auto;white-space:nowrap;padding:4px 8px}#cockpit-info p{margin:0;max-width:320px;white-space:normal}#cockpit-info h2,#cockpit-info #pa-demo-note,#cockpit-note{display:none}#cockpit-shell{grid-template-rows:minmax(0,1fr) auto}}
+@media(max-width:650px){.cockpit main{padding:4px;gap:3px}#cockpit-shell{display:flex;flex-direction:column;gap:3px;position:relative}#cockpit-left{flex:none;padding:4px;overflow:visible}#cockpit-left h2{display:none}#cockpit-site{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px}#cockpit-site label{margin:0;font-size:10px}#cockpit-site select{font-size:11px;padding:4px}#cockpit-drawer{display:block;font-size:10px;margin:0;padding:5px}
+#cockpit-files{display:none;position:absolute;top:35px;left:0;right:0;z-index:10;background:#17232d;border:1px solid #81b0bc;padding:10px;max-height:60vh;overflow:auto}#cockpit-left.files-open #cockpit-files{display:block}
+#cockpit-center{flex:1}#cockpit-info{flex:none;max-height:46px;font-size:10px}#cockpit-info p{font-size:10px}#cockpit-info #pa-demo-source,#cockpit-info #pa-demo-archive{display:none}#cockpit-nav button{font-size:9px;padding:5px 2px}
+.cockpit-pane{padding:3px}.cockpit-pane section{padding:4px}.cockpit-pane h2{font-size:12px}.cockpit-controls{grid-template-columns:repeat(2,minmax(0,1fr));max-height:43%}.cockpit-controls>p{font-size:10px}.cockpit-visual-meta{max-height:44px;font-size:10px}.cockpit-visual{min-height:100px}}
+@media print{body.cockpit{height:auto;overflow:visible}.cockpit main{height:auto;overflow:visible}body.cockpit.print-qr #cockpit-shell{display:block}body.cockpit.print-qr #cockpit-left,body.cockpit.print-qr #cockpit-info,body.cockpit.print-qr #cockpit-nav{display:none}body.cockpit.print-qr #cockpit-center,body.cockpit.print-qr #cockpit-workspace,body.cockpit.print-qr #cockpit-operations{display:block;overflow:visible;height:auto}body.cockpit.print-qr #cockpit-operations>:not(#qr-print-section){display:none!important}}
