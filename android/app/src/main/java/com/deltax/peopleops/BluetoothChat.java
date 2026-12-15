@@ -44,7 +44,7 @@ final class BluetoothChat implements AutoCloseable {
                     if(!authorized(s.getRemoteDevice()))continue;
                     timer=deadline(s);String peer=s.getRemoteDevice().getAddress();Wire.Frame f=Wire.read(s.getInputStream());
                     if(!running.get())continue;
-                    if(f.type()==Wire.MESSAGE||f.type()==Wire.MARKER)store.receive(peer,f);
+                    if(f.type()==Wire.MESSAGE||f.type()==Wire.MARKER||f.type()==Wire.SOS)store.receive(peer,f);
                     else if(f.type()!=Wire.PING)continue;
                     // Durable insert (or identical duplicate) completed before receipt.
                     Wire.write(s.getOutputStream(),new Wire.Frame(Wire.ACK,f.id(),""));mark(peer);
