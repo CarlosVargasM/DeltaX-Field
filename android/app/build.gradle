@@ -6,8 +6,8 @@ android {
         applicationId 'com.deltax.peopleops'
         minSdk 26
         targetSdk 34
-        versionCode 5
-        versionName '0.5-field-experience'
+        versionCode 6
+        versionName '0.6-field-brand'
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
@@ -17,3 +17,36 @@ dependencies {
     androidTestImplementation 'androidx.test.ext:junit:1.2.1'
     androidTestImplementation 'androidx.test:runner:1.6.2'
 }
+
+// Generate Android resources from the official corporate image, without redrawing it.
+def logoInput = layout.projectDirectory.file("branding/deltax-official-logo.jpg.base64")
+def brandRes = layout.buildDirectory.dir("generated/res/deltaxBrand")
+def brandTask = tasks.register("generateDeltaXBrand") {
+    inputs.file(logoInput)
+    outputs.dir(brandRes)
+    doLast {
+        byte[] bytes = java.util.Base64.getMimeDecoder().decode(logoInput.asFile.getText("UTF-8"))
+        def original = javax.imageio.ImageIO.read(new java.io.ByteArrayInputStream(bytes))
+        if (original == null || original.width != 240 || original.height != 110) {
+            throw new GradleException("Invalid official DeltaX image")
+        }
+        def folder = new File(brandRes.get().asFile, "drawable-nodpi")
+        folder.mkdirs()
+        new File(folder, "deltax_logo.jpg").bytes = bytes
+        // Icon uses the original X/leaf symbol, cropped without stretching or recoloring.
+        def mark = original.getSubimage(163, 0, 77, 89)
+        def icon = new java.awt.image.BufferedImage(192, 192, java.awt.image.BufferedImage.TYPE_INT_RGB)
+        def g = icon.createGraphics()
+        try {
+            g.color = new java.awt.Color(original.getRGB(0, 0))
+            g.fillRect(0, 0, 192, 192)
+            g.setRenderingHint(java.awt.RenderingHints.KEY_INTERPOLATION, java.awt.RenderingHints.VALUE_INTERPOLATION_BICUBIC)
+            int height = 140
+            int width = Math.round(mark.width * height / (float)mark.height)
+            g.drawImage(mark, (192-width).intdiv(2), (192-height).intdiv(2), width, height, null)
+        } finally { g.dispose() }
+        javax.imageio.ImageIO.write(icon, "png", new File(folder, "deltax_icon.png"))
+    }
+}
+android.sourceSets.main.res.srcDir(brandRes)
+tasks.named("preBuild").configure { dependsOn(brandTask) }
