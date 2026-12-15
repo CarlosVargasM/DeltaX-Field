@@ -27,6 +27,7 @@ final class TreasurePanel {
         dialog=new Dialog(a,android.R.style.Theme_Material_NoActionBar);
         LinearLayout root=new LinearLayout(a);root.setOrientation(LinearLayout.VERTICAL);
         Button back=new Button(a);back.setAllCaps(false);back.setText(t("Volver al mapa","Back to map"));back.setOnClickListener(v->close());root.addView(back);
+        LinearLayout actions=new LinearLayout(a);Button notice=new Button(a);notice.setAllCaps(false);notice.setText(t("Aviso general","General announcement"));notice.setOnClickListener(v->a.organizerBroadcast());actions.addView(notice,new LinearLayout.LayoutParams(0,-2,1));Button sos=new Button(a);sos.setAllCaps(false);sos.setText(t("Emergencia SOS","Emergency SOS"));sos.setTextColor(0xFFFF6666);sos.setOnClickListener(v->a.emergency());actions.addView(sos,new LinearLayout.LayoutParams(0,-2,1));root.addView(actions);
         web=new WebView(a);root.addView(web,new LinearLayout.LayoutParams(-1,0,1));
         WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setGeolocationEnabled(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);s.setMediaPlaybackRequiresUserGesture(true);
         web.addJavascriptInterface(new LocalActions(),"DeltaXHunt");
@@ -68,6 +69,8 @@ final class TreasurePanel {
         if(req==SAVE){byte[] b=card;card=null;if(result==Activity.RESULT_OK&&data!=null&&data.getData()!=null&&b!=null){try(OutputStream out=a.getContentResolver().openOutputStream(data.getData())){if(out==null)throw new IOException();out.write(b);toast(t("Tarjeta guardada","Card saved"));}catch(IOException e){toast(t("No se pudo guardar","Could not save"));}}return true;}return false;
     }
     public final class LocalActions {
+        @JavascriptInterface public void savedPlaces(){a.runOnUiThread(()->{if(web==null)return;List<MapMarker> places=a.treasurePlaces();if(places.isEmpty()){toast(t("Guarda primero un lugar desde el mapa","Save a place from the map first"));return;}String[] labels=places.stream().map(MapMarker::label).toArray(String[]::new);new AlertDialog.Builder(a).setTitle(t("Elegir lugar guardado","Choose saved place")).setItems(labels,(d,i)->{MapMarker p=places.get(i);if(web!=null)web.evaluateJavascript("window.setTreasurePlace("+p.lat()+","+p.lon()+")",null);}).setNegativeButton(t("Cancelar","Cancel"),null).show();});}
+
         @JavascriptInterface public void printCards(){a.runOnUiThread(()->{if(web==null)return;PrintManager pm=(PrintManager)a.getSystemService(Context.PRINT_SERVICE);if(pm!=null)pm.print("DeltaX Treasure Hunt",web.createPrintDocumentAdapter("DeltaX Treasure Hunt"),null);});}
         @JavascriptInterface public void saveCard(String name,String base64){if(name==null||!name.matches("DeltaX-[A-Za-z0-9_-]{1,40}\\.svg")||base64==null||base64.length()>350000)return;
             try{byte[] b=android.util.Base64.decode(base64,android.util.Base64.DEFAULT);if(b.length>262144)return;a.runOnUiThread(()->{if(web==null||card!=null)return;card=b;Intent i=new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("image/svg+xml").addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_TITLE,name);try{a.startActivityForResult(i,SAVE);}catch(Exception ex){card=null;}});}catch(Exception ignored){}
