@@ -2,7 +2,7 @@ name: PeopleOps Android chat APK
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, android-world-map-ui-04]
     paths: ['android/**', '.github/workflows/android-chat.yml']
 permissions:
   contents: read
