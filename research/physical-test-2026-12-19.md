@@ -21,3 +21,6 @@ Verificar apertura de mapa local Panamá, desplazamiento/zoom, centrar, marcar/b
 
 ### Android 0.3
 Probar linterna con permiso y apagado al salir, crear marca local, reiniciar y recuperar, compartir marca pública autorizada con contacto de prueba y verificar recibo y marca RX sin duplicados; rechazar permisos y probar sin Internet. Ambos APK de misma versión.
+
+### Android 0.5 · experiencia visual y mapa mundial
+Verificar bienvenida y cambio ES/EN completo con misma tipografía, botón texturado, retorno a mapa, búsqueda de lugares y coordenadas fuera de Panamá, desplazamiento, zoom, GPS, mapa en línea/oculto y tema nocturno/diurno. Validar legibilidad a sol y de noche, tamaños táctiles, orientación vertical/horizontal y textos sin recortes. Verificar Bluetooth, GPS y linterna sin Internet y distinguir falta de cartografía base de falta de conectividad Bluetooth. Registrar versión, capturas autorizadas y resultados.
