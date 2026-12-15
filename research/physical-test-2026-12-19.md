@@ -15,3 +15,6 @@ Para cada ensayo registrar aprobado/fallido/no disponible, fecha, dispositivo y 
 
 ## Chat Bluetooth Android (prioridad operacional)
 Dos celulares emparejados, autorizar ambos contactos, activar y desactivar Wi-Fi/datos móviles. Enviar en ambos sentidos, verificar recibos, desconectar receptor y reenviar al reactivar, comprobar historial tras reinicio, probar grupo si hay tres equipos y rechazo de no autorizados. [Protocolo detallado](android-bluetooth-chat.md). No usar información sensible.
+
+### Mapa operacional Android
+Verificar apertura de mapa local Panamá, desplazamiento/zoom, centrar, marcar/borrar y mostrar ubicación propia solo al autorizar GPS. Abrir/cerrar chat sin perder cola. Comprobar rechazo de permiso y ausencia de transmisión de ubicación. Marcadores temporales; no mapa base ni sincronización aún.

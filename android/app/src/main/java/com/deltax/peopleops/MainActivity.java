@@ -7,6 +7,7 @@ import android.bluetooth.*;
 import android.content.*;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
+import android.location.*;
 import android.os.*;
 import android.provider.Settings;
 import android.view.*;
@@ -14,7 +15,7 @@ import android.widget.*;
 import java.text.DateFormat;
 import java.util.*;
 
-/** Chat panel prototype; no simulated map or fake online state. */
+/** Map-first local Android prototype; chat remains in the same activity. */
 @SuppressLint("MissingPermission")
 public final class MainActivity extends Activity {
     private BluetoothAdapter adapter;private ChatStore store;private BluetoothChat session;
@@ -23,6 +24,7 @@ public final class MainActivity extends Activity {
     private TextView status,contacts,history,notice;private EditText composer;private Spinner recipient;private ScrollView scroll;
     private Button start,stop,choose,send;private final ArrayList<String> addresses=new ArrayList<>();
     private String lastHistory="";private boolean foreground=false;
+    private FieldMap fieldMap;private LinearLayout chatPanel;private Button pinButton,chatButton;private TextView mapStatus;private LocationManager locationManager;private LocationListener locationListener;
     private boolean es(){return !Locale.getDefault().getLanguage().equals("en");}
     private String t(String s,String e){return es()?s:e;}
     private TextView text(String s,int size){TextView v=new TextView(this);v.setText(s);v.setTextSize(size);v.setTextColor(Color.rgb(223,232,220));v.setPadding(8,6,8,6);return v;}
@@ -31,20 +33,46 @@ public final class MainActivity extends Activity {
         super.onCreate(b);getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE,WindowManager.LayoutParams.FLAG_SECURE);
         store=new ChatStore(getApplicationContext());BluetoothManager manager=getSystemService(BluetoothManager.class);adapter=manager==null?null:manager.getAdapter();
         LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);root.setPadding(12,8,12,12);root.setBackgroundColor(Color.rgb(21,28,26));
-        root.addView(text("DELTAX  /  PEOPLEOPS   ·   CHAT",19));
-        notice=text(t("Bluetooth directo · solo equipos emparejados y autorizados. Sin Internet. Prototipo de campo; mantenlo abierto en ambos celulares.","Direct Bluetooth · paired, authorized devices only. No Internet. Field prototype; keep open on both phones."),13);root.addView(notice);
+        root.addView(text("DELTAX / PEOPLEOPS",19));
+        fieldMap=new FieldMap(this,es(),this::mapControls);
+        root.addView(fieldMap,new LinearLayout.LayoutParams(-1,0,1));
+        mapStatus=text(t("Panamá · perímetros locales, sin mapa base · OSM/ODbL y archivos DeltaX","Panama · local boundaries, no basemap · OSM/ODbL and DeltaX files"),11);root.addView(mapStatus);
+        LinearLayout mapTools=new LinearLayout(this);
+        mapTools.addView(button("+",()->fieldMap.zoom(1.6)),new LinearLayout.LayoutParams(0,-2,1));
+        mapTools.addView(button("−",()->fieldMap.zoom(1/1.6)),new LinearLayout.LayoutParams(0,-2,1));
+        mapTools.addView(button(t("Centrar","Center"),fieldMap::reset),new LinearLayout.LayoutParams(0,-2,1));
+        mapTools.addView(button("GPS",this::locate),new LinearLayout.LayoutParams(0,-2,1));
+        root.addView(mapTools);
+        LinearLayout tools2=new LinearLayout(this);pinButton=button(t("Marcar","Mark"),fieldMap::togglePin);tools2.addView(pinButton,new LinearLayout.LayoutParams(0,-2,1));
+        tools2.addView(button(t("Borrar marcas","Clear marks"),fieldMap::clearPins),new LinearLayout.LayoutParams(0,-2,1));
+        chatButton=button(t("Chat","Chat"),this::toggleChat);tools2.addView(chatButton,new LinearLayout.LayoutParams(0,-2,1));root.addView(tools2);
+        chatPanel=new LinearLayout(this);chatPanel.setOrientation(LinearLayout.VERTICAL);root.addView(chatPanel,new LinearLayout.LayoutParams(-1,0,2));chatPanel.setVisibility(View.GONE);
+        notice=text(t("Bluetooth directo · solo equipos emparejados y autorizados. Sin Internet. Prototipo de campo; mantenlo abierto en ambos celulares.","Direct Bluetooth · paired, authorized devices only. No Internet. Field prototype; keep open on both phones."),13);chatPanel.addView(notice);
         LinearLayout tools=new LinearLayout(this);
         tools.addView(button(t("Emparejar","Pair"),()->startActivity(new Intent(Settings.ACTION_BLUETOOTH_SETTINGS))),new LinearLayout.LayoutParams(0,-2,1));
         choose=button(t("Contactos","Contacts"),this::choosePeers);tools.addView(choose,new LinearLayout.LayoutParams(0,-2,1));
         start=button(t("Activar","Start"),this::activate);tools.addView(start,new LinearLayout.LayoutParams(0,-2,1));
-        stop=button(t("Detener","Stop"),this::deactivate);tools.addView(stop,new LinearLayout.LayoutParams(0,-2,1));root.addView(tools);
-        status=text("",14);contacts=text("",13);root.addView(status);root.addView(contacts);
-        recipient=new Spinner(this);root.addView(recipient);recipient.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){public void onItemSelected(AdapterView<?> p,View v,int i,long id){refreshHistory();}public void onNothingSelected(AdapterView<?> p){}});
-        history=text("",15);history.setTextIsSelectable(true);scroll=new ScrollView(this);scroll.addView(history);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
-        composer=new EditText(this);composer.setHint(t("Escribir mensaje…","Write message…"));composer.setTextColor(Color.WHITE);composer.setHintTextColor(Color.LTGRAY);composer.setMinLines(1);composer.setMaxLines(3);composer.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(Wire.MAX_TEXT)});root.addView(composer);
-        send=button(t("Enviar por Bluetooth","Send via Bluetooth"),this::enqueue);root.addView(send);
+        stop=button(t("Detener","Stop"),this::deactivate);tools.addView(stop,new LinearLayout.LayoutParams(0,-2,1));chatPanel.addView(tools);
+        status=text("",14);contacts=text("",13);chatPanel.addView(status);chatPanel.addView(contacts);
+        recipient=new Spinner(this);chatPanel.addView(recipient);recipient.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){public void onItemSelected(AdapterView<?> p,View v,int i,long id){refreshHistory();}public void onNothingSelected(AdapterView<?> p){}});
+        history=text("",15);history.setTextIsSelectable(true);scroll=new ScrollView(this);scroll.addView(history);chatPanel.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
+        composer=new EditText(this);composer.setHint(t("Escribir mensaje…","Write message…"));composer.setTextColor(Color.WHITE);composer.setHintTextColor(Color.LTGRAY);composer.setMinLines(1);composer.setMaxLines(3);composer.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(Wire.MAX_TEXT)});chatPanel.addView(composer);
+        send=button(t("Enviar por Bluetooth","Send via Bluetooth"),this::enqueue);chatPanel.addView(send);
         setContentView(root);rebuildRecipients();refresh();
     }
+    private void toggleChat(){boolean open=chatPanel.getVisibility()!=View.VISIBLE;chatPanel.setVisibility(open?View.VISIBLE:View.GONE);chatButton.setText(open?t("Cerrar chat","Close chat"):"Chat");}
+    private void mapControls(){if(pinButton!=null)pinButton.setText(fieldMap.placing()?t("Toca mapa","Tap map"):t("Marcar","Mark"));}
+    private void locate(){
+        if(checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)!=PackageManager.PERMISSION_GRANTED&&checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION)!=PackageManager.PERMISSION_GRANTED){requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_COARSE_LOCATION},42);return;}
+        stopLocation();locationManager=getSystemService(LocationManager.class);if(locationManager==null)return;
+        try{String provider=locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)&&checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED?LocationManager.GPS_PROVIDER:LocationManager.NETWORK_PROVIDER;
+            if(!locationManager.isProviderEnabled(provider)){toast(t("Ubicación no disponible","Location unavailable"));return;}
+            locationListener=new LocationListener(){public void onLocationChanged(Location l){fieldMap.position(l);stopLocation();toast(t("GPS local · no compartido","Local location · not shared"));}public void onStatusChanged(String p,int s,Bundle b){}public void onProviderEnabled(String p){}public void onProviderDisabled(String p){stopLocation();}};
+            locationManager.requestLocationUpdates(provider,1000,0,locationListener,Looper.getMainLooper());toast(t("Buscando posición local…","Finding local position…"));
+            ui.postDelayed(()->{if(locationListener!=null){stopLocation();toast(t("Sin posición disponible","No location fix"));}},20000);
+        }catch(Exception ex){stopLocation();toast(t("Ubicación no disponible","Location unavailable"));}
+    }
+    private void stopLocation(){if(locationManager!=null&&locationListener!=null){try{locationManager.removeUpdates(locationListener);}catch(Exception ignored){}locationListener=null;}}
     private boolean allowed(){return Build.VERSION.SDK_INT<31||checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT)==PackageManager.PERMISSION_GRANTED;}
     private boolean ensureBluetooth(){
         if(adapter==null){toast(t("Bluetooth no disponible","Bluetooth unavailable"));return false;}
@@ -52,7 +80,7 @@ public final class MainActivity extends Activity {
         if(!adapter.isEnabled()){toast(t("Activa Bluetooth en Ajustes","Enable Bluetooth in Settings"));startActivity(new Intent(Settings.ACTION_BLUETOOTH_SETTINGS));return false;}
         return true;
     }
-    @Override public void onRequestPermissionsResult(int req,String[] p,int[] g){super.onRequestPermissionsResult(req,p,g);if(req==41&&allowed())choosePeers();else refresh();}
+    @Override public void onRequestPermissionsResult(int req,String[] p,int[] g){super.onRequestPermissionsResult(req,p,g);if(req==41&&allowed())choosePeers();else if(req==42&&g.length>0&&(checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED||checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION)==PackageManager.PERMISSION_GRANTED))locate();else refresh();}
     private String name(BluetoothDevice d){try{String n=d.getName();return (n==null||n.trim().isEmpty()?"Bluetooth":n)+" · "+d.getAddress().substring(12);}catch(Exception e){return "Bluetooth";}}
     private void choosePeers(){
         if(session!=null||!ensureBluetooth())return;
@@ -96,6 +124,6 @@ public final class MainActivity extends Activity {
     private void toast(String s){Toast.makeText(this,s,Toast.LENGTH_LONG).show();}
     private final Runnable pulse=new Runnable(){public void run(){if(foreground){refresh();ui.postDelayed(this,2000);}}};
     @Override protected void onStart(){super.onStart();foreground=true;ui.post(pulse);}
-    @Override protected void onStop(){foreground=false;ui.removeCallbacks(pulse);deactivate();super.onStop();}
+    @Override protected void onStop(){foreground=false;ui.removeCallbacks(pulse);stopLocation();fieldMap.clearPosition();deactivate();super.onStop();}
     @Override protected void onDestroy(){ui.removeCallbacksAndMessages(null);super.onDestroy();}
 }
