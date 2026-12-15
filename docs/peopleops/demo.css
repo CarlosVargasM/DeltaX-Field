@@ -29,3 +29,5 @@
 #twin-engine input,#twin-engine select{max-width:100%;box-sizing:border-box}#twin-summary{white-space:pre-wrap;overflow-wrap:anywhere}
 
 #georef-engine input,#georef-engine select{max-width:100%}#georef-summary{white-space:pre-wrap;overflow-wrap:anywhere}
+
+#env-canvas{display:block;width:100%;height:auto;max-width:640px;border:1px solid #304650}#env-engine input,#env-engine select{max-width:100%}#env-summary{white-space:pre-wrap;overflow-wrap:anywhere}

@@ -99,3 +99,5 @@ Validación Colab fases 5–6: inferencia real SAM3/DINOv3 y asociación de 1208
 Fase 13: ficha de gemelo digital local con SHA-256, reutilización de visores Gaussian/geométrico/semántico y enlace por país a Territory3D; maestros MRV referenciados, no duplicados. Marcos locales sin registro mutuo.
 
 Fase 14: georreferenciación por controles 3D, WGS84 elipsoidal, RMSE ajuste/chequeo y GeoJSON por archivo SHA-256; no certificada, controles reales pendientes.
+
+Fase 15: superposición de índices MRV y capas numéricas normalizadas sobre puntos georreferenciados, fecha/cobertura/calidad y procedencia, visor orbital y GeoJSON. Sin imágenes ni extrapolación; conectores CFD y datos ambientales reales pendientes.
