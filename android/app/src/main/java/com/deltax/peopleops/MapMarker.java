@@ -3,7 +3,7 @@ import java.util.Locale;
 /** Public-site marker selected explicitly by user; never a live GPS broadcast. */
 public record MapMarker(double lon,double lat,String label) {
     public MapMarker {
-        if(!Double.isFinite(lon)||!Double.isFinite(lat)||Math.abs(lon)>180||Math.abs(lat)>85||label==null||!label.matches("[A-Za-z0-9 -]{1,24}"))throw new IllegalArgumentException("marker");
+        if(!Double.isFinite(lon)||!Double.isFinite(lat)||Math.abs(lon)>180||Math.abs(lat)>85||label==null||!label.matches("[\\p{L}\\p{N} ._\\-]{1,40}"))throw new IllegalArgumentException("marker");
     }
     public String encode(){return String.format(Locale.US,"%.7f,%.7f,%s",lon,lat,label);}
     public static MapMarker decode(String body){
