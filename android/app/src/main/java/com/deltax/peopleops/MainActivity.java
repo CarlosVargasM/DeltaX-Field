@@ -29,7 +29,7 @@ public final class MainActivity extends Activity {
     private TextView status,contacts,history,notice;private EditText composer;private Spinner recipient;private ScrollView scroll;
     private Button start,stop,choose,send;private final ArrayList<String> addresses=new ArrayList<>();
     private String lastHistory="";private boolean foreground=false;
-    private Button playButton;private TreasurePanel treasure;private FieldTorch torch;private boolean saveNextFix=false;private final Set<String> seenSOS=new HashSet<>();private Button torchButton;private FieldMap fieldMap;private LinearLayout chatPanel;private Button pinButton,chatButton;private TextView mapStatus;private LocationManager locationManager;private LocationListener locationListener;
+    private Button huntButton;private AfciaHuntPanel huntPanel;private TreasurePanel treasure;private FieldTorch torch;private boolean saveNextFix=false;private final Set<String> seenSOS=new HashSet<>();private Button torchButton;private FieldMap fieldMap;private LinearLayout chatPanel;private Button pinButton,chatButton;private TextView mapStatus;private LocationManager locationManager;private LocationListener locationListener;
     private boolean es(){return WelcomeActivity.language(this).equals("es");}
     private String t(String s,String e){return es()?s:e;}
     private TextView text(String s,int size){TextView v=new TextView(this);v.setText(s);v.setTextSize(size);v.setTextColor(Color.rgb(223,232,220));v.setPadding(8,6,8,6);return v;}
@@ -41,7 +41,7 @@ public final class MainActivity extends Activity {
     private void switchLanguage(){Runnable go=()->{startActivity(new Intent(this,WelcomeActivity.class));finish();};if(session==null){go.run();return;}new AlertDialog.Builder(this).setMessage(t("Cambiar el idioma detendrá la sesión Bluetooth. Los mensajes guardados se conservan.","Changing language stops the Bluetooth session. Saved messages are retained.")).setNegativeButton(t("Cancelar","Cancel"),null).setPositiveButton(t("Continuar","Continue"),(d,i)->go.run()).show();}
     private LinearLayout.LayoutParams fieldSize(){LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,dp(66),1);lp.setMargins(dp(3),dp(3),dp(3),dp(3));return lp;}
     private LinearLayout.LayoutParams toolSize(){LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,dp(50),1);lp.setMargins(dp(2),dp(2),dp(2),dp(2));return lp;}
-    private void help(){new AlertDialog.Builder(this).setTitle(t("Cómo usar PeopleOps","How to use PeopleOps")).setMessage(t("1. GPS: ubica tu posición. Buscar: elige un lugar o escribe coordenadas. Desliza y pellizca el mapa.\n\n2. Marcar: toca un punto del mapa para guardarlo. Compartir: envía una marca autorizada.\n\n3. Chat: empareja y autoriza los teléfonos, activa Bluetooth y envía mensajes sin Internet.\n\n4. Linterna: ilumina el terreno. Bandera de Panamá: mapa offline del BioMuseo y juego del tesoro.\n\nEl mapa mundial requiere Internet; BioMuseo, GPS local y Bluetooth no.","1. GPS: locate yourself. Search: choose a place or enter coordinates. Pan and pinch.\n\n2. Mark: tap the map to save a point. Share: send an authorized marker.\n\n3. Chat: pair and authorize phones, start Bluetooth and message without Internet.\n\n4. Torch: illuminate the field. Panama flag: offline BioMuseo map and treasure game.\n\nThe global map needs Internet; BioMuseo, local GPS and Bluetooth do not.")).setPositiveButton(t("Entendido","Got it"),null).show();}
+    private void help(){new AlertDialog.Builder(this).setTitle(t("Cómo usar PeopleOps","How to use PeopleOps")).setMessage(t("1. GPS: ubica tu posición. Buscar: elige un lugar o escribe coordenadas. Desliza y pellizca el mapa.\n\n2. Marcar: toca un punto del mapa para guardarlo. Compartir: envía una marca autorizada.\n\n3. Chat: empareja y autoriza los teléfonos, activa Bluetooth y envía mensajes sin Internet.\n\n4. Linterna: ilumina el terreno. Búsqueda del tesoro: abre el mapa offline del BioMuseo y los cuatro desafíos AFCIA.\n\nEl mapa mundial requiere Internet; BioMuseo, GPS local y Bluetooth no.","1. GPS: locate yourself. Search: choose a place or enter coordinates. Pan and pinch.\n\n2. Mark: tap the map to save a point. Share: send an authorized marker.\n\n3. Chat: pair and authorize phones, start Bluetooth and message without Internet.\n\n4. Torch: illuminate the field. Treasure hunt: opens the offline BioMuseo map and four AFCIA challenges.\n\nThe global map needs Internet; BioMuseo, local GPS and Bluetooth do not.")).setPositiveButton(t("Entendido","Got it"),null).show();}
     private void searchPlace(){
         EditText query=new EditText(this);query.setSingleLine(true);query.setHint(t("Nombre del lugar o dirección","Place name or address"));
         LinearLayout searchContent=new LinearLayout(this);searchContent.setOrientation(LinearLayout.VERTICAL);searchContent.setPadding(dp(16),dp(6),dp(16),dp(8));
@@ -66,7 +66,7 @@ public final class MainActivity extends Activity {
         LinearLayout header=new LinearLayout(this);header.setGravity(Gravity.CENTER_VERTICAL);LinearLayout identity=new LinearLayout(this);identity.setOrientation(LinearLayout.VERTICAL);ImageView brand=new ImageView(this);brand.setBackgroundColor(background);brand.setImageResource(R.drawable.deltax_logo);brand.setScaleType(ImageView.ScaleType.FIT_CENTER);brand.setContentDescription("DeltaX — Agtech · Carbon Credits · Green Finance");identity.addView(brand,new LinearLayout.LayoutParams(dp(116),dp(54)));identity.addView(text("PEOPLEOPS",11));header.addView(identity,new LinearLayout.LayoutParams(0,-2,1));Button helpButton=button(t("?  Ayuda","?  Help"),this::help);header.addView(helpButton,new LinearLayout.LayoutParams(dp(68),dp(48)));Button languageButton=button("ES / EN",this::switchLanguage);header.addView(languageButton,new LinearLayout.LayoutParams(dp(68),dp(48)));root.addView(header);
         LinearLayout navigation=new LinearLayout(this);
         Button search=button(t("Buscar lugar","Search place"),this::searchPlace);ToolGlyph searchIcon=new ToolGlyph("search");searchIcon.setBounds(0,0,dp(20),dp(20));search.setCompoundDrawables(searchIcon,null,null,null);search.setCompoundDrawablePadding(dp(6));navigation.addView(search,toolSize());
-        Button gps=button(t("Mi ubicación","My location"),()->{fieldMap.worldMode();locate();});ToolGlyph gpsIcon=new ToolGlyph("gps");gpsIcon.setBounds(0,0,dp(20),dp(20));gps.setCompoundDrawables(gpsIcon,null,null,null);gps.setCompoundDrawablePadding(dp(6));navigation.addView(gps,toolSize());root.addView(navigation);
+        Button gps=button(t("Mi ubicación","My location"),()->{if(huntPanel==null||huntPanel.getVisibility()!=View.VISIBLE)fieldMap.worldMode();locate();});ToolGlyph gpsIcon=new ToolGlyph("gps");gpsIcon.setBounds(0,0,dp(20),dp(20));gps.setCompoundDrawables(gpsIcon,null,null,null);gps.setCompoundDrawablePadding(dp(6));navigation.addView(gps,toolSize());root.addView(navigation);
         fieldMap=new FieldMap(this,es(),store,this::mapControls);
         FrameLayout mapFrame=new FrameLayout(this);mapFrame.setBackgroundColor(background);mapFrame.addView(fieldMap,new FrameLayout.LayoutParams(-1,-1));root.addView(mapFrame,new LinearLayout.LayoutParams(-1,0,3));
         LinearLayout zoomTools=new LinearLayout(this);zoomTools.setOrientation(LinearLayout.VERTICAL);
@@ -79,11 +79,11 @@ public final class MainActivity extends Activity {
         chatButton=fieldButton("chat",t("Chat","Chat"),this::toggleChat);mainTools.addView(chatButton,fieldSize());
         torchButton=fieldButton("torch",t("Linterna","Torch"),this::toggleTorch);mainTools.addView(torchButton,fieldSize());root.addView(mainTools);
         LinearLayout mapTools=new LinearLayout(this);
-        Button panama=fieldButton("panama",t("Panamá","Panama"),()->{stopLocation();saveNextFix=false;fieldMap.showPanama();});
-        panama.setContentDescription(t("Panamá · BioMuseo offline","Panama · BioMuseo offline"));mapTools.addView(panama,fieldSize());
-        playButton=button(t("Jugar","Play"),()->{if(torch!=null)torch.cancelSignal();treasure.open();});playButton.setVisibility(View.GONE);mapTools.addView(playButton,fieldSize());
+        huntButton=fieldButton("panama",t("Búsqueda del tesoro","Treasure hunt"),this::toggleHunt);
+        huntButton.setContentDescription(t("Búsqueda del tesoro AFCIA · BioMuseo","AFCIA treasure hunt · BioMuseo"));mapTools.addView(huntButton,fieldSize());
         mapTools.addView(fieldButton("clear",t("Borrar marcas","Clear marks"),()->new AlertDialog.Builder(this).setMessage(t("¿Borrar marcas locales?","Clear local markers?")).setPositiveButton(t("Borrar","Clear"),(d,i)->{try{fieldMap.clearPins();}catch(Exception ex){toast(t("No se pudo borrar","Could not clear"));}}).setNegativeButton(t("Cancelar","Cancel"),null).show()),fieldSize());root.addView(mapTools);
         treasure=new TreasurePanel(this,es());
+        huntPanel=new AfciaHuntPanel(this,es(),this::organizerBroadcast);huntPanel.setVisibility(View.GONE);root.addView(huntPanel,new LinearLayout.LayoutParams(-1,0,3));
         torch=new FieldTorch(this,()->{if(torchButton!=null){boolean signal=torch!=null&&torch.signaling(),on=torch!=null&&torch.on();torchButton.setText(signal?t("Morse activo","Morse active"):on?t("Luz encendida","Light on"):t("Linterna","Torch"));styleButton(torchButton,on||signal);}});
         chatPanel=new LinearLayout(this);chatPanel.setOrientation(LinearLayout.VERTICAL);root.addView(chatPanel,new LinearLayout.LayoutParams(-1,0,2));chatPanel.setVisibility(View.GONE);
         notice=text(t("Bluetooth directo · solo equipos emparejados y autorizados. Sin Internet. Prototipo de campo; mantenlo abierto en ambos celulares.","Direct Bluetooth · paired, authorized devices only. No Internet. Field prototype; keep open on both phones."),13);chatPanel.addView(notice);
@@ -140,17 +140,33 @@ public final class MainActivity extends Activity {
             }).setNegativeButton(t("Cancelar","Cancel"),null).show();
         }).setNegativeButton(t("Cancelar","Cancel"),null).show();
     }
-    private void toggleChat(){boolean open=chatPanel.getVisibility()!=View.VISIBLE;chatPanel.setVisibility(open?View.VISIBLE:View.GONE);chatButton.setText(open?t("Cerrar chat","Close chat"):t("Chat","Chat"));styleButton(chatButton,open);}
-    private void mapControls(){if(playButton!=null)playButton.setVisibility(fieldMap.offline()?View.VISIBLE:View.GONE);if(pinButton!=null){pinButton.setText(fieldMap.placing()?t("Toca mapa","Tap map"):t("Marcar","Mark"));styleButton(pinButton,fieldMap.placing());}}
+    private void toggleChat(){boolean open=chatPanel.getVisibility()!=View.VISIBLE;if(open&&huntPanel!=null&&huntPanel.getVisibility()==View.VISIBLE)closeHunt();chatPanel.setVisibility(open?View.VISIBLE:View.GONE);chatButton.setText(open?t("Cerrar chat","Close chat"):t("Chat","Chat"));styleButton(chatButton,open);}
+    private void toggleHunt(){if(huntPanel.getVisibility()==View.VISIBLE){closeHunt();return;}if(chatPanel.getVisibility()==View.VISIBLE)toggleChat();stopLocation();saveNextFix=false;fieldMap.showPanama();huntPanel.setVisibility(View.VISIBLE);huntButton.setText(t("Cerrar juego","Close game"));styleButton(huntButton,true);locate();}
+    private void closeHunt(){huntPanel.setVisibility(View.GONE);huntButton.setText(t("Búsqueda del tesoro","Treasure hunt"));styleButton(huntButton,false);}
+    private void mapControls(){if(huntPanel!=null&&huntPanel.getVisibility()==View.VISIBLE&&!fieldMap.offline())closeHunt();if(pinButton!=null){pinButton.setText(fieldMap.placing()?t("Toca mapa","Tap map"):t("Marcar","Mark"));styleButton(pinButton,fieldMap.placing());}}
     private void locate(){
-        if(checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)!=PackageManager.PERMISSION_GRANTED&&checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION)!=PackageManager.PERMISSION_GRANTED){requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_COARSE_LOCATION},42);return;}
+        boolean fine=checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED;
+        boolean coarse=checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION)==PackageManager.PERMISSION_GRANTED;
+        if(!fine&&!coarse){requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_COARSE_LOCATION},42);return;}
         stopLocation();locationManager=getSystemService(LocationManager.class);if(locationManager==null)return;
-        try{String provider=locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)&&checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED?LocationManager.GPS_PROVIDER:LocationManager.NETWORK_PROVIDER;
-            if(!locationManager.isProviderEnabled(provider)){toast(t("Ubicación no disponible","Location unavailable"));return;}
-            locationListener=new LocationListener(){public void onLocationChanged(Location l){fieldMap.position(l);stopLocation();if(saveNextFix){saveNextFix=false;fieldMap.saveCurrent();}else toast(t("GPS local · no compartido","Local location · not shared"));}public void onStatusChanged(String p,int s,Bundle b){}public void onProviderEnabled(String p){}public void onProviderDisabled(String p){stopLocation();}};
-            locationManager.requestLocationUpdates(provider,1000,0,locationListener,Looper.getMainLooper());toast(t("Buscando posición local…","Finding local position…"));
-            final LocationListener requested=locationListener;ui.postDelayed(()->{if(locationListener==requested){stopLocation();saveNextFix=false;toast(t("Sin posición disponible","No location fix"));}},20000);
-        }catch(Exception ex){stopLocation();toast(t("Ubicación no disponible","Location unavailable"));}
+        try{
+            ArrayList<String> providers=new ArrayList<>();
+            if(fine&&locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER))providers.add(LocationManager.GPS_PROVIDER);
+            if(locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER))providers.add(LocationManager.NETWORK_PROVIDER);
+            if(providers.isEmpty()){toast(t("Ubicación no disponible","Location unavailable"));return;}
+            Location recent=null;
+            for(String provider:providers){try{Location l=locationManager.getLastKnownLocation(provider);if(l!=null&&l.hasAccuracy()&&l.getAccuracy()<=100&&System.currentTimeMillis()-l.getTime()<=120000&&(recent==null||l.getAccuracy()<recent.getAccuracy()))recent=l;}catch(Exception ignored){}}
+            if(recent!=null&&!saveNextFix)fieldMap.position(recent);
+            locationListener=new LocationListener(){public void onLocationChanged(Location l){
+                if(l==null||!l.hasAccuracy())return;
+                fieldMap.position(l);
+                if(saveNextFix&&l.getAccuracy()<=50){saveNextFix=false;stopLocation();fieldMap.saveCurrent();}
+                else if(l.getAccuracy()<=25&&!saveNextFix)stopLocation();
+            }public void onStatusChanged(String p,int s,Bundle b){}public void onProviderEnabled(String p){}public void onProviderDisabled(String p){}};
+            int registered=0;for(String provider:providers){try{locationManager.requestLocationUpdates(provider,1000,0,locationListener,Looper.getMainLooper());registered++;}catch(Exception ignored){}}
+            if(registered==0){stopLocation();toast(t("Ubicación no disponible","Location unavailable"));return;}
+            final LocationListener requested=locationListener;ui.postDelayed(()->{if(locationListener==requested){stopLocation();if(saveNextFix){saveNextFix=false;toast(t("Sin posición precisa disponible","No precise location available"));}}},20000);
+        }catch(Exception ex){stopLocation();saveNextFix=false;toast(t("Ubicación no disponible","Location unavailable"));}
     }
     private void stopLocation(){if(locationManager!=null&&locationListener!=null){try{locationManager.removeUpdates(locationListener);}catch(Exception ignored){}locationListener=null;}}
     private boolean allowed(){return Build.VERSION.SDK_INT<31||checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT)==PackageManager.PERMISSION_GRANTED;}

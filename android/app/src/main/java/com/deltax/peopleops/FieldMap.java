@@ -17,7 +17,8 @@ final class FieldMap extends View {
     private final OsmTiles tiles;
     private final ScaleGestureDetector pinch;
     private final GestureDetector gesture;
-    private double lon=-79.520,lat=8.982,metresPerPixel=5;
+    private double lon=-79.520,lat=8.982,metresPerPixel=0.3;
+    private double pedestrianScale(){return clamp(180.0/Math.max(320,getWidth()),0.08,0.65); }
     private final BioMuseoMap localMap;private boolean offline=false;
     private Location fix;
     private boolean placing=false;
@@ -67,7 +68,7 @@ final class FieldMap extends View {
     private static double clamp(double n,double min,double max){return Math.max(min,Math.min(max,n));}
     float x(double v){return (float)(getWidth()/2.0+OsmTiles.wrap(OsmTiles.worldX(v)-OsmTiles.worldX(lon))*OsmTiles.size(lat,metresPerPixel));}
     float y(double v){return (float)(getHeight()/2.0+(OsmTiles.worldY(v)-OsmTiles.worldY(lat))*OsmTiles.size(lat,metresPerPixel));}
-    void zoom(double factor){metresPerPixel=clamp(metresPerPixel/factor,0.4,100000);invalidate();}
+    void zoom(double factor){metresPerPixel=clamp(metresPerPixel/factor,0.08,100000);invalidate();}
     boolean showSite(String id){
         if(id.equals("PA-BIOMUSEO-01")){showPanama();return true;}
         double west=180,east=-180,south=90,north=-90;
@@ -80,9 +81,9 @@ final class FieldMap extends View {
     }
     boolean offline(){return offline;}
     void worldMode(){offline=false;invalidate();changed.run();}
-    void showPanama(){offline=true;lon=BioMuseoMap.LON;lat=BioMuseoMap.LAT;metresPerPixel=1.4;invalidate();changed.run();}
+    void showPanama(){offline=true;lon=BioMuseoMap.LON;lat=BioMuseoMap.LAT;metresPerPixel=pedestrianScale();if(fix!=null&&BioMuseoMap.contains(fix.getLatitude(),fix.getLongitude())){lat=fix.getLatitude();lon=fix.getLongitude();}invalidate();changed.run();}
     private void boundLocal(){lon=clamp(lon,BioMuseoMap.WEST,BioMuseoMap.EAST);lat=clamp(lat,BioMuseoMap.SOUTH,BioMuseoMap.NORTH);}
-    void goTo(double latitude,double longitude){if(!Double.isFinite(latitude)||!Double.isFinite(longitude)||Math.abs(latitude)>85.05112878||Math.abs(longitude)>180)throw new IllegalArgumentException();if(offline&&!BioMuseoMap.contains(latitude,longitude))offline=false;lat=latitude;lon=longitude;metresPerPixel=5;invalidate();changed.run();}
+    void goTo(double latitude,double longitude){if(!Double.isFinite(latitude)||!Double.isFinite(longitude)||Math.abs(latitude)>85.05112878||Math.abs(longitude)>180)throw new IllegalArgumentException();if(offline&&!BioMuseoMap.contains(latitude,longitude))offline=false;lat=latitude;lon=longitude;metresPerPixel=pedestrianScale();invalidate();changed.run();}
     boolean toggleTheme(){return tiles.toggleTheme();}
     boolean toggleBasemap(){return tiles.toggle();}
     void mapActive(boolean active){tiles.active(active);}
@@ -95,7 +96,7 @@ final class FieldMap extends View {
     void refreshPins(){try{List<MapMarker> a=store.localPins(),b=store.receivedPins();pins.clear();pins.addAll(a);received.clear();received.addAll(b);invalidate();}catch(Exception ignored){}}
     List<MapMarker> localPins(){return new ArrayList<>(pins);}
     void centerMarker(MapMarker p){goTo(p.lat(),p.lon());}
-    void position(Location l){if(l==null||!Double.isFinite(l.getLatitude())||!Double.isFinite(l.getLongitude()))return;fix=new Location(l);if(!offline||BioMuseoMap.contains(l.getLatitude(),l.getLongitude())){lon=l.getLongitude();lat=l.getLatitude();metresPerPixel=3;}invalidate();}
+    void position(Location l){if(l==null||!Double.isFinite(l.getLatitude())||!Double.isFinite(l.getLongitude()))return;fix=new Location(l);if(!offline||BioMuseoMap.contains(l.getLatitude(),l.getLongitude())){lon=l.getLongitude();lat=l.getLatitude();metresPerPixel=pedestrianScale();}invalidate();}
     void clearPosition(){fix=null;invalidate();}
     @Override public boolean onTouchEvent(MotionEvent e){pinch.onTouchEvent(e);if(!pinch.isInProgress())gesture.onTouchEvent(e);return true;}
     private void drawMarker(Canvas c,MapMarker p,boolean remote){float px=x(p.lon()),py=y(p.lat());color(p.label().equals("SOS")?0xFFFF5151:remote?0xFF65D9EB:0xFFFFC04D,Paint.Style.FILL);c.drawCircle(px,py,9,paint);paint.setTextSize(24);c.drawText((remote?"RX ":"")+p.label(),px+12,py,paint);}
