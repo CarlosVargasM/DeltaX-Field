@@ -68,6 +68,16 @@ final class FieldMap extends View {
     float x(double v){return (float)(getWidth()/2.0+OsmTiles.wrap(OsmTiles.worldX(v)-OsmTiles.worldX(lon))*OsmTiles.size(lat,metresPerPixel));}
     float y(double v){return (float)(getHeight()/2.0+(OsmTiles.worldY(v)-OsmTiles.worldY(lat))*OsmTiles.size(lat,metresPerPixel));}
     void zoom(double factor){metresPerPixel=clamp(metresPerPixel/factor,0.4,100000);invalidate();}
+    boolean showSite(String id){
+        if(id.equals("PA-BIOMUSEO-01")){showPanama();return true;}
+        double west=180,east=-180,south=90,north=-90;
+        for(Area area:areas)if(area.id().equals(id))for(List<double[]> ring:area.rings())for(double[] q:ring){west=Math.min(west,q[0]);east=Math.max(east,q[0]);south=Math.min(south,q[1]);north=Math.max(north,q[1]);}
+        if(west>east||south>north)return false;
+        offline=false;lon=(west+east)/2;lat=(south+north)/2;
+        double w=(east-west)*111320*Math.cos(Math.toRadians(lat)),h=(north-south)*111320;
+        metresPerPixel=Math.max(0.4,1.2*Math.max(w/Math.max(1,getWidth()),h/Math.max(1,getHeight())));
+        invalidate();changed.run();return true;
+    }
     boolean offline(){return offline;}
     void worldMode(){offline=false;invalidate();changed.run();}
     void showPanama(){offline=true;lon=BioMuseoMap.LON;lat=BioMuseoMap.LAT;metresPerPixel=1.4;invalidate();changed.run();}
