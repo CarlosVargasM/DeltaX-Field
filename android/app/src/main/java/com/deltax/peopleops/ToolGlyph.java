@@ -29,6 +29,18 @@ final class ToolGlyph extends Drawable {
             case "clear":path(c,4,6,20,6);path(c,9,6,9,3,15,3,15,6);path(c,6,6,7,21,17,21,18,6);line(c,10,10,10,17);line(c,14,10,14,17);break;
             case "treasure":path(c,3,10,3,20,21,20,21,10);path(c,3,10,6,5,18,5,21,10,3,10);path(c,10,10,10,15,14,15,14,10);break;
             case "sos":path(c,12,3,22,21,2,21,12,3);line(c,12,9,12,14);c.drawCircle(12,17,0.7f,p);break;
+            case "power":case "power-off":path(c,8,4,5,7,3,12,5,18,9,21,15,21,19,18,21,12,19,7,16,4);line(c,12,2,12,12);if(kind.equals("power-off"))line(c,3,21,21,3);break;
+            case "morse":c.drawCircle(3,8,1.4f,p);line(c,8,8,14,8);c.drawCircle(20,8,1.4f,p);line(c,3,16,9,16);c.drawCircle(14,16,1.4f,p);c.drawCircle(20,16,1.4f,p);break;
+            case "next":path(c,5,12,19,12,13,6);path(c,19,12,13,18);break;
+            case "trophy":path(c,7,3,17,3,17,10,15,14,9,14,7,10,7,3);path(c,7,5,3,5,3,10,7,12);path(c,17,5,21,5,21,10,17,12);line(c,12,14,12,20);line(c,7,21,17,21);break;
+            case "check":path(c,4,12,10,18,21,5);break;
+            case "lock":c.drawRoundRect(5,10,19,21,2,2,p);c.drawArc(8,2,16,15,180,180,false,p);break;
+            case "forest":path(c,12,2,4,13,8,13,3,19,21,19,16,13,20,13,12,2);line(c,12,19,12,23);break;
+            case "water":{Path drop=new Path();drop.moveTo(12,2);drop.cubicTo(10,7,4,12,4,16);drop.cubicTo(4,25,20,25,20,16);drop.cubicTo(20,12,14,7,12,2);c.drawPath(drop,p);break;}
+            case "biodiversity":{c.drawOval(2,3,12,13,p);c.drawOval(12,3,22,13,p);c.drawOval(4,13,12,21,p);c.drawOval(12,13,20,21,p);line(c,12,6,12,20);break;}
+            case "soil":path(c,3,21,21,21);line(c,12,21,12,7);c.drawOval(3,3,12,13,p);c.drawOval(12,5,21,15,p);break;
+            case "settings":c.drawCircle(12,12,8,p);c.drawCircle(12,12,3,p);for(int j=0;j<8;j++){double angle=j*Math.PI/4;line(c,12+8*(float)Math.cos(angle),12+8*(float)Math.sin(angle),12+11*(float)Math.cos(angle),12+11*(float)Math.sin(angle));}break;
+            case "user":c.drawCircle(12,7,4,p);c.drawArc(3,13,21,25,180,180,false,p);break;
             case "plus":line(c,12,5,12,19);line(c,5,12,19,12);break;
             case "minus":line(c,5,12,19,12);break;
         }c.restoreToCount(s);

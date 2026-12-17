@@ -20,7 +20,9 @@ final class FieldMap extends View {
     private double lon=-79.520,lat=8.982,metresPerPixel=0.3;
     private double pedestrianScale(){return clamp(180.0/Math.max(320,getWidth()),0.08,0.65); }
     private final BioMuseoMap localMap;private boolean offline=false;
-    private Location fix;
+    private Location fix;private MapMarker huntTarget;
+    void huntTarget(MapMarker p){huntTarget=p;invalidate();}
+    Location currentFix(){return fix==null?null:new Location(fix);}
     private boolean placing=false;
     private final boolean es;
     private final Runnable changed;
@@ -116,6 +118,7 @@ final class FieldMap extends View {
         }
         for(MapMarker p:pins)drawMarker(c,p,false);
         for(MapMarker p:received)drawMarker(c,p,true);
+        if(huntTarget!=null&&offline){float px=x(huntTarget.lon()),py=y(huntTarget.lat());color(0x33FFC04D,Paint.Style.FILL);c.drawCircle(px,py,(float)(30/metresPerPixel),paint);color(0xFFFFC04D,Paint.Style.STROKE);paint.setStrokeWidth(3);c.drawCircle(px,py,(float)(30/metresPerPixel),paint);color(0xFFFFC04D,Paint.Style.FILL);c.drawCircle(px,py,13,paint);paint.setTextSize(24);c.drawText(huntTarget.label(),px+16,py-8,paint);}
         if(fix!=null){float px=x(fix.getLongitude()),py=y(fix.getLatitude());color(0x444BBDFF,Paint.Style.FILL);if(fix.hasAccuracy())c.drawCircle(px,py,(float)(fix.getAccuracy()/metresPerPixel),paint);color(0xFF60CBFF,Paint.Style.FILL);c.drawCircle(px,py,11,paint);}
         color(0xFFDFE8DC,Paint.Style.FILL);paint.setTextSize(25);color(0xE61A2726,Paint.Style.FILL);c.drawRoundRect(6,5,66,43,8,8,paint);color(0xFFDFE8DC,Paint.Style.FILL);c.drawText("N ↑",12,30,paint);
         paint.setTextSize(20);color(0xE61A2726,Paint.Style.FILL);c.drawRect(0,getHeight()-51,getWidth(),getHeight(),paint);color(0xFFDFE8DC,Paint.Style.FILL);c.drawText(String.format(Locale.US,"%.5f  %.5f  |  %.1f m/px",lat,lon,metresPerPixel),12,getHeight()-29,paint);

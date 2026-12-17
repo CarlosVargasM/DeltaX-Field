@@ -83,7 +83,7 @@ public final class MainActivity extends Activity {
         huntButton.setContentDescription(t("Búsqueda del tesoro AFCIA · BioMuseo","AFCIA treasure hunt · BioMuseo"));mapTools.addView(huntButton,fieldSize());
         mapTools.addView(fieldButton("clear",t("Borrar marcas","Clear marks"),()->new AlertDialog.Builder(this).setMessage(t("¿Borrar marcas locales?","Clear local markers?")).setPositiveButton(t("Borrar","Clear"),(d,i)->{try{fieldMap.clearPins();}catch(Exception ex){toast(t("No se pudo borrar","Could not clear"));}}).setNegativeButton(t("Cancelar","Cancel"),null).show()),fieldSize());root.addView(mapTools);
         treasure=new TreasurePanel(this,es());
-        huntPanel=new AfciaHuntPanel(this,es(),this::organizerBroadcast);huntPanel.setVisibility(View.GONE);root.addView(huntPanel,new LinearLayout.LayoutParams(-1,0,3));
+        huntPanel=new AfciaHuntPanel(this,es(),this::organizerBroadcast,fieldMap,this::locate);huntPanel.setVisibility(View.GONE);root.addView(huntPanel,root.indexOfChild(mapFrame),new LinearLayout.LayoutParams(-1,0,4));
         torch=new FieldTorch(this,()->{if(torchButton!=null){boolean signal=torch!=null&&torch.signaling(),on=torch!=null&&torch.on();torchButton.setText(signal?t("Morse activo","Morse active"):on?t("Luz encendida","Light on"):t("Linterna","Torch"));styleButton(torchButton,on||signal);}});
         chatPanel=new LinearLayout(this);chatPanel.setOrientation(LinearLayout.VERTICAL);root.addView(chatPanel,new LinearLayout.LayoutParams(-1,0,2));chatPanel.setVisibility(View.GONE);
         notice=text(t("Bluetooth directo · solo equipos emparejados y autorizados. Sin Internet. Prototipo de campo; mantenlo abierto en ambos celulares.","Direct Bluetooth · paired, authorized devices only. No Internet. Field prototype; keep open on both phones."),13);chatPanel.addView(notice);
@@ -111,11 +111,15 @@ public final class MainActivity extends Activity {
     }
     private void toggleTorch(){
         if(checkSelfPermission(Manifest.permission.CAMERA)!=PackageManager.PERMISSION_GRANTED){requestPermissions(new String[]{Manifest.permission.CAMERA},43);return;}
-        String[] choices={torch.on()||torch.signaling()?t("Apagar","Turn off"):t("Encender","Turn on"),t("Código Morse","Morse code")};
-        new AlertDialog.Builder(this).setTitle(t("Linterna y código Morse","Flashlight and Morse code")).setItems(choices,(d,i)->{
-            if(i==0){if(!torch.toggle())toast(t("Linterna no disponible","Torch unavailable"));}
-            else if(i==1){EditText input=new EditText(this);input.setSingleLine(true);input.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(40)});input.setHint(t("Mensaje (letras y números)","Message (letters and numbers)"));new AlertDialog.Builder(this).setTitle(t("Mensaje Morse","Morse message")).setView(input).setNegativeButton(t("Cancelar","Cancel"),null).setPositiveButton(t("Continuar","Continue"),(x,y)->confirmSignal(input.getText().toString())).show();}
-                    }).setNegativeButton(t("Cerrar","Close"),null).show();
+        boolean active=torch.on()||torch.signaling();
+        iconMenu(t("Linterna","Flashlight"),new String[]{active?"power-off":"power","morse"},new String[]{active?t("Apagar","Off"):t("Encender","On"),t("Morse","Morse")},new Runnable[]{()->{if(!torch.toggle())toast(t("Linterna no disponible","Torch unavailable"));},()->{
+            EditText input=new EditText(this);input.setSingleLine(true);input.setTextColor(0xFF17251D);input.setHintTextColor(0xFF54665B);input.setBackgroundColor(0xFFF1F4EC);input.setPadding(dp(12),dp(10),dp(12),dp(10));input.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(40)});input.setHint(t("Mensaje","Message"));new AlertDialog.Builder(this).setTitle(t("Código Morse","Morse code")).setView(input).setNegativeButton(t("Cancelar","Cancel"),null).setPositiveButton(t("Emitir","Signal"),(x,y)->confirmSignal(input.getText().toString())).show();
+        }});
+    }
+    private void iconMenu(String title,String[] icons,String[] labels,Runnable[] actions){
+        LinearLayout row=new LinearLayout(this);row.setPadding(dp(12),dp(8),dp(12),dp(8));AlertDialog[] dialog=new AlertDialog[1];
+        for(int i=0;i<labels.length;i++){final int index=i;Button b=fieldButton(icons[i],labels[i],()->{dialog[0].dismiss();actions[index].run();});ToolGlyph icon=new ToolGlyph(icons[i]);icon.setBounds(0,0,dp(36),dp(36));b.setCompoundDrawables(null,icon,null,null);b.setTextSize(14);LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,dp(90),1);p.setMargins(dp(4),0,dp(4),0);row.addView(b,p);}
+        dialog[0]=new AlertDialog.Builder(this).setTitle(title).setView(row).setNegativeButton(t("Cerrar","Close"),null).show();
     }
     private void confirmSignal(String message){
         try{String code=MorseCode.encode(message);new AlertDialog.Builder(this).setTitle(t("Señal luminosa","Light signal")).setMessage(code+"\n\n"+t("Luz intermitente. No apuntes a ojos ni a personas sensibles a destellos. No envía mensajes Bluetooth.","Flashing light. Do not aim at eyes or people sensitive to flashes. Does not send Bluetooth messages.")).setNegativeButton(t("Cancelar","Cancel"),null).setPositiveButton(t("Emitir","Signal"),(d,i)->{if(!torch.signal(message,250))toast(t("Linterna no disponible","Torch unavailable"));}).show();}catch(IllegalArgumentException e){toast(t("Usa letras y números, máximo 40 caracteres","Use letters and numbers, maximum 40 characters"));}
@@ -141,8 +145,8 @@ public final class MainActivity extends Activity {
         }).setNegativeButton(t("Cancelar","Cancel"),null).show();
     }
     private void toggleChat(){boolean open=chatPanel.getVisibility()!=View.VISIBLE;if(open&&huntPanel!=null&&huntPanel.getVisibility()==View.VISIBLE)closeHunt();chatPanel.setVisibility(open?View.VISIBLE:View.GONE);chatButton.setText(open?t("Cerrar chat","Close chat"):t("Chat","Chat"));styleButton(chatButton,open);}
-    private void toggleHunt(){if(huntPanel.getVisibility()==View.VISIBLE){closeHunt();return;}if(chatPanel.getVisibility()==View.VISIBLE)toggleChat();stopLocation();saveNextFix=false;fieldMap.showPanama();huntPanel.setVisibility(View.VISIBLE);huntButton.setText(t("Cerrar juego","Close game"));styleButton(huntButton,true);locate();}
-    private void closeHunt(){huntPanel.setVisibility(View.GONE);huntButton.setText(t("Búsqueda del tesoro","Treasure hunt"));styleButton(huntButton,false);}
+    private void toggleHunt(){if(huntPanel.getVisibility()==View.VISIBLE){closeHunt();return;}if(chatPanel.getVisibility()==View.VISIBLE)toggleChat();stopLocation();saveNextFix=false;fieldMap.showPanama();huntPanel.setVisibility(View.VISIBLE);huntButton.setText(t("Cerrar juego","Close game"));styleButton(huntButton,true);huntPanel.open();locate();}
+    private void closeHunt(){huntPanel.setVisibility(View.GONE);huntPanel.closed();stopLocation();huntButton.setText(t("Búsqueda del tesoro","Treasure hunt"));styleButton(huntButton,false);}
     private void mapControls(){if(huntPanel!=null&&huntPanel.getVisibility()==View.VISIBLE&&!fieldMap.offline())closeHunt();if(pinButton!=null){pinButton.setText(fieldMap.placing()?t("Toca mapa","Tap map"):t("Marcar","Mark"));styleButton(pinButton,fieldMap.placing());}}
     private void locate(){
         boolean fine=checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED;
@@ -156,16 +160,16 @@ public final class MainActivity extends Activity {
             if(providers.isEmpty()){toast(t("Ubicación no disponible","Location unavailable"));return;}
             Location recent=null;
             for(String provider:providers){try{Location l=locationManager.getLastKnownLocation(provider);if(l!=null&&l.hasAccuracy()&&l.getAccuracy()<=100&&System.currentTimeMillis()-l.getTime()<=120000&&(recent==null||l.getAccuracy()<recent.getAccuracy()))recent=l;}catch(Exception ignored){}}
-            if(recent!=null&&!saveNextFix)fieldMap.position(recent);
+            if(recent!=null&&!saveNextFix){fieldMap.position(recent);if(huntPanel!=null)huntPanel.location(recent); }
             locationListener=new LocationListener(){public void onLocationChanged(Location l){
                 if(l==null||!l.hasAccuracy())return;
-                fieldMap.position(l);
+                fieldMap.position(l);if(huntPanel!=null)huntPanel.location(l);
                 if(saveNextFix&&l.getAccuracy()<=50){saveNextFix=false;stopLocation();fieldMap.saveCurrent();}
-                else if(l.getAccuracy()<=25&&!saveNextFix)stopLocation();
+                else if(l.getAccuracy()<=25&&!saveNextFix&&(huntPanel==null||huntPanel.getVisibility()!=View.VISIBLE))stopLocation();
             }public void onStatusChanged(String p,int s,Bundle b){}public void onProviderEnabled(String p){}public void onProviderDisabled(String p){}};
             int registered=0;for(String provider:providers){try{locationManager.requestLocationUpdates(provider,1000,0,locationListener,Looper.getMainLooper());registered++;}catch(Exception ignored){}}
             if(registered==0){stopLocation();toast(t("Ubicación no disponible","Location unavailable"));return;}
-            final LocationListener requested=locationListener;ui.postDelayed(()->{if(locationListener==requested){stopLocation();if(saveNextFix){saveNextFix=false;toast(t("Sin posición precisa disponible","No precise location available"));}}},20000);
+            final LocationListener requested=locationListener;ui.postDelayed(()->{if(locationListener==requested&&(huntPanel==null||huntPanel.getVisibility()!=View.VISIBLE||saveNextFix)){stopLocation();if(saveNextFix){saveNextFix=false;toast(t("Sin posición precisa disponible","No precise location available"));}}},20000);
         }catch(Exception ex){stopLocation();saveNextFix=false;toast(t("Ubicación no disponible","Location unavailable"));}
     }
     private void stopLocation(){if(locationManager!=null&&locationListener!=null){try{locationManager.removeUpdates(locationListener);}catch(Exception ignored){}locationListener=null;}}
@@ -220,7 +224,7 @@ public final class MainActivity extends Activity {
     private void toast(String s){Toast.makeText(this,s,Toast.LENGTH_LONG).show();}
     private final Runnable pulse=new Runnable(){public void run(){if(foreground){refresh();ui.postDelayed(this,2000);}}};
     @Override protected void onActivityResult(int req,int result,Intent data){super.onActivityResult(req,result,data);if(treasure!=null)treasure.result(req,result,data);}
-    @Override protected void onStart(){super.onStart();foreground=true;if(treasure!=null)treasure.resume();if(fieldMap!=null)fieldMap.mapActive(true);if(torch!=null)torch.start();ui.post(pulse);}
+    @Override protected void onStart(){super.onStart();foreground=true;if(treasure!=null)treasure.resume();if(fieldMap!=null)fieldMap.mapActive(true);if(huntPanel!=null&&huntPanel.getVisibility()==View.VISIBLE&&locationListener==null)ui.post(this::locate);if(torch!=null)torch.start();ui.post(pulse);}
     @Override protected void onStop(){foreground=false;saveNextFix=false;if(treasure!=null)treasure.pause();if(fieldMap!=null)fieldMap.mapActive(false);if(torch!=null)torch.stop();ui.removeCallbacks(pulse);stopLocation();fieldMap.clearPosition();deactivate();super.onStop();}
     @Override protected void onDestroy(){ui.removeCallbacksAndMessages(null);if(treasure!=null)treasure.close();if(fieldMap!=null)fieldMap.close();super.onDestroy();}
 }
