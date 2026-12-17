@@ -2,7 +2,7 @@ name: PeopleOps Android chat APK
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, android-world-map-ui-04]
     paths: ['android/**', '.github/workflows/android-chat.yml']
 permissions:
   contents: read
@@ -32,11 +32,13 @@ jobs:
           fi
           test -f "$ANDROID_HOME/platforms/android-35/android.jar"
           test -d "$ANDROID_HOME/build-tools/35.0.0"
+      - name: Package verified BioMuseo OSM vector data
+        run: python3 android/tools/package_biomuseo.py
       - name: Unit tests and debug APK
         run: gradle -p android :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: DeltaX-PeopleOps-Bluetooth-debug
+          name: DeltaX-PeopleOps-Treasure-v0.15-AFCIA-celebration
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30

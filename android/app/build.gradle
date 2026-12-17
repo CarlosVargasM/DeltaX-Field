@@ -6,8 +6,8 @@ android {
         applicationId 'com.deltax.peopleops'
         minSdk 26
         targetSdk 34
-        versionCode 3
-        versionName '0.3-field'
+        versionCode 15
+        versionName '0.15-afcia-celebration'
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
@@ -17,3 +17,116 @@ dependencies {
     androidTestImplementation 'androidx.test.ext:junit:1.2.1'
     androidTestImplementation 'androidx.test:runner:1.6.2'
 }
+
+// Generate Android resources from the official corporate image, without redrawing it.
+def logoInput = layout.projectDirectory.file("branding/deltax-official-logo.jpg.base64")
+def brandRes = layout.buildDirectory.dir("generated/res/deltaxBrand")
+def brandTask = tasks.register("generateDeltaXBrand") {
+    inputs.file(logoInput)
+    outputs.dir(brandRes)
+    doLast {
+        byte[] bytes = java.util.Base64.getMimeDecoder().decode(logoInput.asFile.getText("UTF-8"))
+        def original = javax.imageio.ImageIO.read(new java.io.ByteArrayInputStream(bytes))
+        if (original == null || original.width != 240 || original.height != 110) {
+            throw new GradleException("Invalid official DeltaX image")
+        }
+        def folder = new File(brandRes.get().asFile, "drawable-nodpi")
+        folder.mkdirs()
+        new File(folder, "deltax_logo.jpg").bytes = bytes
+        // Use the most frequent exact RGB value on the original image perimeter.
+        def edge = [:].withDefault { 0 }
+        for (int x = 0; x < original.width; x++) {
+            [0, original.height - 1].each { y -> int rgb = original.getRGB(x, y) & 0xFFFFFF; edge[rgb] = edge[rgb] + 1 }
+        }
+        for (int y = 1; y < original.height - 1; y++) {
+            [0, original.width - 1].each { x -> int rgb = original.getRGB(x, y) & 0xFFFFFF; edge[rgb] = edge[rgb] + 1 }
+        }
+        def dominant = edge.max { it.value }.key
+        def hex = String.format("#%06X", dominant)
+        def values = new File(brandRes.get().asFile, "values")
+        values.mkdirs()
+        new File(values, "deltax_brand_colors.xml").setText('<resources><color name="deltax_operational_background">' + hex + '</color></resources>', 'UTF-8')
+        println("DeltaX original logo perimeter color: " + hex)
+        // Icon uses the original X/leaf symbol, cropped without stretching or recoloring.
+        def mark = original.getSubimage(163, 0, 77, 89)
+        def icon = new java.awt.image.BufferedImage(192, 192, java.awt.image.BufferedImage.TYPE_INT_RGB)
+        def g = icon.createGraphics()
+        try {
+            g.color = new java.awt.Color(original.getRGB(0, 0))
+            g.fillRect(0, 0, 192, 192)
+            g.setRenderingHint(java.awt.RenderingHints.KEY_INTERPOLATION, java.awt.RenderingHints.VALUE_INTERPOLATION_BICUBIC)
+            int height = 140
+            int width = Math.round(mark.width * height / (float)mark.height)
+            g.drawImage(mark, (192-width).intdiv(2), (192-height).intdiv(2), width, height, null)
+        } finally { g.dispose() }
+        javax.imageio.ImageIO.write(icon, "png", new File(folder, "deltax_icon.png"))
+    }
+}
+android.sourceSets.main.res.srcDir(brandRes)
+tasks.named("preBuild").configure { dependsOn(brandTask) }
+
+// Package the existing web game verbatim; extract only its own UI sections.
+def huntSource = rootProject.layout.projectDirectory.dir("../docs/peopleops")
+def huntAssets = layout.buildDirectory.dir("generated/assets/treasure")
+def huntNames = ["treasure.mjs","treasure-ui.mjs","field-hunt.mjs","field-hunt-ui.mjs","demo.css"]
+def huntTask = tasks.register("packageTreasureHunt") {
+    inputs.files(huntNames.collect { huntSource.file(it) } + [huntSource.file("index.html")])
+    outputs.dir(huntAssets)
+    doLast {
+        def target = new File(huntAssets.get().asFile,"treasure")
+        if (target.exists()) target.deleteDir()
+        target.mkdirs()
+        huntNames.each { name ->
+            def source = huntSource.file(name).asFile
+            if (!source.isFile()) throw new GradleException("Missing Treasure Hunt source: " + name)
+            def dest = new File(target,name)
+            dest.parentFile.mkdirs()
+            if (name == "treasure-ui.mjs") {
+                dest.setText(source.getText("UTF-8").replace(" (o QR leído externamente)", "").replace(" (or externally scanned QR)", ""), "UTF-8")
+            } else {
+                dest.bytes = source.bytes
+            }
+        }
+        def page = huntSource.file("index.html").asFile.getText("UTF-8")
+        def extract = { tag,id ->
+            def start = page.indexOf("<" + tag + " id=\"" + id + "\"")
+            def endTag = "</" + tag + ">"
+            def end = page.indexOf(endTag,start)
+            if (start < 0 || end < 0) throw new GradleException("Missing Treasure Hunt UI: " + id)
+            page.substring(start,end + endTag.length())
+        }
+        def sections = ["treasure","field-hunt"].collect { extract("section",it) }.join("\n")
+        sections = sections.replace('<button id="hunt-scan" type="button"></button>', '').replace('<button id="fh-scan" type="button"></button>', '')
+        def shell = '''<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>DeltaX Treasure Hunt</title><link rel="stylesheet" href="demo.css"><script src="android-hunt-shell.js"></script></head><body><main>'''
+        def scripts = '<script type="module" src="treasure-ui.mjs"></script><script type="module" src="field-hunt-ui.mjs"></script>'
+        new File(target,"index.html").setText(shell + sections + scripts + "</main></body></html>","UTF-8")
+        new File(target,"android-hunt-shell.js").setText('''
+document.documentElement.lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "es";
+window.setTreasurePlace = (lat,lon) => {
+  document.getElementById("fh-lat").value = lat;
+  document.getElementById("fh-lon").value = lon;
+  const label = document.getElementById("android-place-status");
+  if (label) label.textContent = document.documentElement.lang === "es" ? "Lugar seleccionado" : "Place selected";
+};
+document.addEventListener("DOMContentLoaded", () => {
+  const es = document.documentElement.lang === "es";
+  const lat = document.getElementById("fh-lat"), lon = document.getElementById("fh-lon");
+  if (!lat || !lon) return;
+  for (const el of [lat,lon,document.getElementById("fh-lat-label"),document.getElementById("fh-lon-label")]) if(el) el.hidden = true;
+  const row = document.createElement("div");
+  const saved = document.createElement("button"); saved.type = "button"; saved.textContent = es ? "Elegir lugar guardado" : "Choose saved place";
+  saved.onclick = () => window.DeltaXHunt && window.DeltaXHunt.savedPlaces();
+  const gps = document.createElement("button"); gps.type = "button"; gps.textContent = es ? "Usar mi ubicación" : "Use my location";
+  const status = document.createElement("p"); status.id = "android-place-status"; status.setAttribute("role","status");
+  gps.onclick = () => {status.textContent = es ? "Buscando ubicación…" : "Finding location…"; navigator.geolocation.getCurrentPosition(p => window.setTreasurePlace(p.coords.latitude,p.coords.longitude), () => { status.textContent = es ? "Ubicación no disponible" : "Location unavailable"; }, {enableHighAccuracy:true,maximumAge:0,timeout:15000});};
+  row.append(saved,gps,status);lat.before(row);
+  document.getElementById("fh-station-form").addEventListener("submit", () => {status.textContent = "";});
+});
+''',"UTF-8")
+    }
+}
+android.sourceSets.main.assets.srcDir(huntAssets)
+tasks.named("preBuild").configure { dependsOn(huntTask) }
