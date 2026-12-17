@@ -145,7 +145,7 @@ public final class MainActivity extends Activity {
         }).setNegativeButton(t("Cancelar","Cancel"),null).show();
     }
     private void toggleChat(){boolean open=chatPanel.getVisibility()!=View.VISIBLE;if(open&&huntPanel!=null&&huntPanel.getVisibility()==View.VISIBLE)closeHunt();chatPanel.setVisibility(open?View.VISIBLE:View.GONE);chatButton.setText(open?t("Cerrar chat","Close chat"):t("Chat","Chat"));styleButton(chatButton,open);}
-    private void toggleHunt(){if(huntPanel.getVisibility()==View.VISIBLE){closeHunt();return;}if(chatPanel.getVisibility()==View.VISIBLE)toggleChat();stopLocation();saveNextFix=false;fieldMap.showPanama();huntPanel.setVisibility(View.VISIBLE);huntButton.setText(t("Cerrar juego","Close game"));styleButton(huntButton,true);huntPanel.open();locate();}
+    private void toggleHunt(){if(huntPanel.getVisibility()==View.VISIBLE){closeHunt();return;}if(chatPanel.getVisibility()==View.VISIBLE)toggleChat();stopLocation();saveNextFix=false;fieldMap.showPanama();huntPanel.setVisibility(View.VISIBLE);huntButton.setText(t("Cerrar juego","Close game"));styleButton(huntButton,true);huntPanel.open();}
     private void closeHunt(){huntPanel.setVisibility(View.GONE);huntPanel.closed();stopLocation();huntButton.setText(t("Búsqueda del tesoro","Treasure hunt"));styleButton(huntButton,false);}
     private void mapControls(){if(huntPanel!=null&&huntPanel.getVisibility()==View.VISIBLE&&!fieldMap.offline())closeHunt();if(pinButton!=null){pinButton.setText(fieldMap.placing()?t("Toca mapa","Tap map"):t("Marcar","Mark"));styleButton(pinButton,fieldMap.placing());}}
     private void locate(){
@@ -165,11 +165,11 @@ public final class MainActivity extends Activity {
                 if(l==null||!l.hasAccuracy())return;
                 fieldMap.position(l);if(huntPanel!=null)huntPanel.location(l);
                 if(saveNextFix&&l.getAccuracy()<=50){saveNextFix=false;stopLocation();fieldMap.saveCurrent();}
-                else if(l.getAccuracy()<=25&&!saveNextFix&&(huntPanel==null||huntPanel.getVisibility()!=View.VISIBLE))stopLocation();
+                else if(l.getAccuracy()<=25&&!saveNextFix)stopLocation();
             }public void onStatusChanged(String p,int s,Bundle b){}public void onProviderEnabled(String p){}public void onProviderDisabled(String p){}};
             int registered=0;for(String provider:providers){try{locationManager.requestLocationUpdates(provider,1000,0,locationListener,Looper.getMainLooper());registered++;}catch(Exception ignored){}}
             if(registered==0){stopLocation();toast(t("Ubicación no disponible","Location unavailable"));return;}
-            final LocationListener requested=locationListener;ui.postDelayed(()->{if(locationListener==requested&&(huntPanel==null||huntPanel.getVisibility()!=View.VISIBLE||saveNextFix)){stopLocation();if(saveNextFix){saveNextFix=false;toast(t("Sin posición precisa disponible","No precise location available"));}}},20000);
+            final LocationListener requested=locationListener;ui.postDelayed(()->{if(locationListener==requested){stopLocation();if(saveNextFix){saveNextFix=false;toast(t("Sin posición precisa disponible","No precise location available"));}}},20000);
         }catch(Exception ex){stopLocation();saveNextFix=false;toast(t("Ubicación no disponible","Location unavailable"));}
     }
     private void stopLocation(){if(locationManager!=null&&locationListener!=null){try{locationManager.removeUpdates(locationListener);}catch(Exception ignored){}locationListener=null;}}
@@ -224,7 +224,7 @@ public final class MainActivity extends Activity {
     private void toast(String s){Toast.makeText(this,s,Toast.LENGTH_LONG).show();}
     private final Runnable pulse=new Runnable(){public void run(){if(foreground){refresh();ui.postDelayed(this,2000);}}};
     @Override protected void onActivityResult(int req,int result,Intent data){super.onActivityResult(req,result,data);if(treasure!=null)treasure.result(req,result,data);}
-    @Override protected void onStart(){super.onStart();foreground=true;if(treasure!=null)treasure.resume();if(fieldMap!=null)fieldMap.mapActive(true);if(huntPanel!=null&&huntPanel.getVisibility()==View.VISIBLE&&locationListener==null)ui.post(this::locate);if(torch!=null)torch.start();ui.post(pulse);}
+    @Override protected void onStart(){super.onStart();foreground=true;if(treasure!=null)treasure.resume();if(fieldMap!=null)fieldMap.mapActive(true);if(torch!=null)torch.start();ui.post(pulse);}
     @Override protected void onStop(){foreground=false;saveNextFix=false;if(treasure!=null)treasure.pause();if(fieldMap!=null)fieldMap.mapActive(false);if(torch!=null)torch.stop();ui.removeCallbacks(pulse);stopLocation();fieldMap.clearPosition();deactivate();super.onStop();}
     @Override protected void onDestroy(){ui.removeCallbacksAndMessages(null);if(treasure!=null)treasure.close();if(fieldMap!=null)fieldMap.close();super.onDestroy();}
 }
