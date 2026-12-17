@@ -29,7 +29,7 @@ public final class MainActivity extends Activity {
     private TextView status,contacts,history,notice;private EditText composer;private Spinner recipient;private ScrollView scroll;
     private Button start,stop,choose,send;private final ArrayList<String> addresses=new ArrayList<>();
     private String lastHistory="";private boolean foreground=false;
-    private Button huntButton;private AfciaHuntPanel huntPanel;private TreasurePanel treasure;private FieldTorch torch;private boolean saveNextFix=false;private final Set<String> seenSOS=new HashSet<>();private Button torchButton;private FieldMap fieldMap;private LinearLayout chatPanel;private Button pinButton,chatButton;private TextView mapStatus;private LocationManager locationManager;private LocationListener locationListener;
+    private View[] huntHiddenViews;private LinearLayout huntExitBar;private Button huntButton;private AfciaHuntPanel huntPanel;private TreasurePanel treasure;private FieldTorch torch;private boolean saveNextFix=false;private final Set<String> seenSOS=new HashSet<>();private Button torchButton;private FieldMap fieldMap;private LinearLayout chatPanel;private Button pinButton,chatButton;private TextView mapStatus;private LocationManager locationManager;private LocationListener locationListener;
     private boolean es(){return WelcomeActivity.language(this).equals("es");}
     private String t(String s,String e){return es()?s:e;}
     private TextView text(String s,int size){TextView v=new TextView(this);v.setText(s);v.setTextSize(size);v.setTextColor(Color.rgb(223,232,220));v.setPadding(8,6,8,6);return v;}
@@ -84,6 +84,8 @@ public final class MainActivity extends Activity {
         mapTools.addView(fieldButton("clear",t("Borrar marcas","Clear marks"),()->new AlertDialog.Builder(this).setMessage(t("¿Borrar marcas locales?","Clear local markers?")).setPositiveButton(t("Borrar","Clear"),(d,i)->{try{fieldMap.clearPins();}catch(Exception ex){toast(t("No se pudo borrar","Could not clear"));}}).setNegativeButton(t("Cancelar","Cancel"),null).show()),fieldSize());root.addView(mapTools);
         treasure=new TreasurePanel(this,es());
         huntPanel=new AfciaHuntPanel(this,es(),this::organizerBroadcast,fieldMap,this::locate);huntPanel.setVisibility(View.GONE);root.addView(huntPanel,root.indexOfChild(mapFrame),new LinearLayout.LayoutParams(-1,0,4));
+        huntExitBar=new LinearLayout(this);Button exitGame=button(t("Volver al mapa","Back to map"),this::closeHunt);ToolGlyph backIcon=new ToolGlyph("map");backIcon.setBounds(0,0,dp(22),dp(22));exitGame.setCompoundDrawables(backIcon,null,null,null);exitGame.setCompoundDrawablePadding(dp(6));huntExitBar.addView(exitGame,new LinearLayout.LayoutParams(-1,dp(48)));huntExitBar.setVisibility(View.GONE);root.addView(huntExitBar,root.indexOfChild(huntPanel));
+        huntHiddenViews=new View[]{header,navigation,mapFrame,mapStatus,mainTools,mapTools};
         torch=new FieldTorch(this,()->{if(torchButton!=null){boolean signal=torch!=null&&torch.signaling(),on=torch!=null&&torch.on();torchButton.setText(signal?t("Morse activo","Morse active"):on?t("Luz encendida","Light on"):t("Linterna","Torch"));styleButton(torchButton,on||signal);}});
         chatPanel=new LinearLayout(this);chatPanel.setOrientation(LinearLayout.VERTICAL);root.addView(chatPanel,new LinearLayout.LayoutParams(-1,0,2));chatPanel.setVisibility(View.GONE);
         notice=text(t("Bluetooth directo · solo equipos emparejados y autorizados. Sin Internet. Prototipo de campo; mantenlo abierto en ambos celulares.","Direct Bluetooth · paired, authorized devices only. No Internet. Field prototype; keep open on both phones."),13);chatPanel.addView(notice);
@@ -145,9 +147,10 @@ public final class MainActivity extends Activity {
         }).setNegativeButton(t("Cancelar","Cancel"),null).show();
     }
     private void toggleChat(){boolean open=chatPanel.getVisibility()!=View.VISIBLE;if(open&&huntPanel!=null&&huntPanel.getVisibility()==View.VISIBLE)closeHunt();chatPanel.setVisibility(open?View.VISIBLE:View.GONE);chatButton.setText(open?t("Cerrar chat","Close chat"):t("Chat","Chat"));styleButton(chatButton,open);}
-    private void toggleHunt(){if(huntPanel.getVisibility()==View.VISIBLE){closeHunt();return;}if(chatPanel.getVisibility()==View.VISIBLE)toggleChat();stopLocation();saveNextFix=false;fieldMap.showPanama();huntPanel.setVisibility(View.VISIBLE);huntButton.setText(t("Cerrar juego","Close game"));styleButton(huntButton,true);huntPanel.open();}
-    private void closeHunt(){huntPanel.setVisibility(View.GONE);huntPanel.closed();stopLocation();huntButton.setText(t("Búsqueda del tesoro","Treasure hunt"));styleButton(huntButton,false);}
-    private void mapControls(){if(huntPanel!=null&&huntPanel.getVisibility()==View.VISIBLE&&!fieldMap.offline())closeHunt();if(pinButton!=null){pinButton.setText(fieldMap.placing()?t("Toca mapa","Tap map"):t("Marcar","Mark"));styleButton(pinButton,fieldMap.placing());}}
+    private void toggleHunt(){if(huntPanel.getVisibility()==View.VISIBLE){closeHunt();return;}if(chatPanel.getVisibility()==View.VISIBLE)toggleChat();stopLocation();saveNextFix=false;for(View v:huntHiddenViews)v.setVisibility(View.GONE);fieldMap.mapActive(false);huntExitBar.setVisibility(View.VISIBLE);huntPanel.setVisibility(View.VISIBLE);huntPanel.open();}
+    private void closeHunt(){huntPanel.setVisibility(View.GONE);huntPanel.closed();huntExitBar.setVisibility(View.GONE);for(View v:huntHiddenViews)v.setVisibility(View.VISIBLE);fieldMap.mapActive(foreground);}
+    @Override public void onBackPressed(){if(huntPanel!=null&&huntPanel.getVisibility()==View.VISIBLE){closeHunt();return;}super.onBackPressed();}
+    private void mapControls(){if(pinButton!=null){pinButton.setText(fieldMap.placing()?t("Toca mapa","Tap map"):t("Marcar","Mark"));styleButton(pinButton,fieldMap.placing());}}
     private void locate(){
         boolean fine=checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED;
         boolean coarse=checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION)==PackageManager.PERMISSION_GRANTED;
@@ -224,7 +227,7 @@ public final class MainActivity extends Activity {
     private void toast(String s){Toast.makeText(this,s,Toast.LENGTH_LONG).show();}
     private final Runnable pulse=new Runnable(){public void run(){if(foreground){refresh();ui.postDelayed(this,2000);}}};
     @Override protected void onActivityResult(int req,int result,Intent data){super.onActivityResult(req,result,data);if(treasure!=null)treasure.result(req,result,data);}
-    @Override protected void onStart(){super.onStart();foreground=true;if(treasure!=null)treasure.resume();if(fieldMap!=null)fieldMap.mapActive(true);if(torch!=null)torch.start();ui.post(pulse);}
-    @Override protected void onStop(){foreground=false;saveNextFix=false;if(treasure!=null)treasure.pause();if(fieldMap!=null)fieldMap.mapActive(false);if(torch!=null)torch.stop();ui.removeCallbacks(pulse);stopLocation();fieldMap.clearPosition();deactivate();super.onStop();}
+    @Override protected void onStart(){super.onStart();foreground=true;if(treasure!=null)treasure.resume();if(fieldMap!=null)fieldMap.mapActive(huntPanel==null||huntPanel.getVisibility()!=View.VISIBLE);if(torch!=null)torch.start();ui.post(pulse);}
+    @Override protected void onStop(){foreground=false;saveNextFix=false;if(huntPanel!=null)huntPanel.stopCelebration();if(treasure!=null)treasure.pause();if(fieldMap!=null)fieldMap.mapActive(false);if(torch!=null)torch.stop();ui.removeCallbacks(pulse);stopLocation();fieldMap.clearPosition();deactivate();super.onStop();}
     @Override protected void onDestroy(){ui.removeCallbacksAndMessages(null);if(treasure!=null)treasure.close();if(fieldMap!=null)fieldMap.close();super.onDestroy();}
 }
