@@ -6,8 +6,8 @@ android {
         applicationId 'com.deltax.peopleops'
         minSdk 26
         targetSdk 34
-        versionCode 9
-        versionName '0.9-panama-places'
+        versionCode 10
+        versionName '0.10-integrated-brand'
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
@@ -33,6 +33,20 @@ def brandTask = tasks.register("generateDeltaXBrand") {
         def folder = new File(brandRes.get().asFile, "drawable-nodpi")
         folder.mkdirs()
         new File(folder, "deltax_logo.jpg").bytes = bytes
+        // Use the most frequent exact RGB value on the original image perimeter.
+        def edge = [:].withDefault { 0 }
+        for (int x = 0; x < original.width; x++) {
+            [0, original.height - 1].each { y -> int rgb = original.getRGB(x, y) & 0xFFFFFF; edge[rgb] = edge[rgb] + 1 }
+        }
+        for (int y = 1; y < original.height - 1; y++) {
+            [0, original.width - 1].each { x -> int rgb = original.getRGB(x, y) & 0xFFFFFF; edge[rgb] = edge[rgb] + 1 }
+        }
+        def dominant = edge.max { it.value }.key
+        def hex = String.format("#%06X", dominant)
+        def values = new File(brandRes.get().asFile, "values")
+        values.mkdirs()
+        new File(values, "deltax_brand_colors.xml").setText('<resources><color name="deltax_operational_background">' + hex + '</color></resources>', 'UTF-8')
+        println("DeltaX original logo perimeter color: " + hex)
         // Icon uses the original X/leaf symbol, cropped without stretching or recoloring.
         def mark = original.getSubimage(163, 0, 77, 89)
         def icon = new java.awt.image.BufferedImage(192, 192, java.awt.image.BufferedImage.TYPE_INT_RGB)

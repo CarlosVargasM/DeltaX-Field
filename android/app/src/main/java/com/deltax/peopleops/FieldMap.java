@@ -101,7 +101,7 @@ final class FieldMap extends View {
     private void drawMarker(Canvas c,MapMarker p,boolean remote){float px=x(p.lon()),py=y(p.lat());color(p.label().equals("SOS")?0xFFFF5151:remote?0xFF65D9EB:0xFFFFC04D,Paint.Style.FILL);c.drawCircle(px,py,9,paint);paint.setTextSize(24);c.drawText((remote?"RX ":"")+p.label(),px+12,py,paint);}
     private void color(int c,Paint.Style style){paint.setColor(c);paint.setStyle(style);}
     @Override protected void onDraw(Canvas c){
-        super.onDraw(c);c.drawColor(Color.rgb(22,36,33));
+        super.onDraw(c);c.drawColor(getContext().getColor(R.color.deltax_operational_background));
         color(Color.rgb(42,59,53),Paint.Style.STROKE);paint.setStrokeWidth(1);
         boolean hasMap=offline?localMap.draw(c,this,metresPerPixel):tiles.draw(c,lon,lat,metresPerPixel);
         if(!hasMap){for(int i=0;i<getWidth();i+=80)c.drawLine(i,0,i,getHeight(),paint);for(int i=0;i<getHeight();i+=80)c.drawLine(0,i,getWidth(),i,paint);}
