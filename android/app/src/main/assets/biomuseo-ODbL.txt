@@ -1,0 +1,1 @@
+BioMuseo map data © OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright). Offline extract of tagged OSM nodes and ways, bbox WGS84 -79.550,8.926,-79.539,8.938. Source URL, timestamp and counts are inside the JSON data. No raster tile prefetch. Multipolygon relations not imported; existing approved boundaries are retained.

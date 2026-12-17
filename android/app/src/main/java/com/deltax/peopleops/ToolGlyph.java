@@ -9,6 +9,14 @@ final class ToolGlyph extends Drawable {
     private void path(Canvas c,float... points){Path d=new Path();d.moveTo(points[0],points[1]);for(int i=2;i<points.length;i+=2)d.lineTo(points[i],points[i+1]);c.drawPath(d,p);}
     @Override public void draw(Canvas c){Rect b=getBounds();int s=c.save();c.translate(b.left,b.top);c.scale(b.width()/24f,b.height()/24f);
         switch(kind){
+            case "panama":{
+                Paint flag=new Paint(Paint.ANTI_ALIAS_FLAG);flag.setStyle(Paint.Style.FILL);
+                flag.setColor(0xFFFFFFFF);c.drawRect(2,4,22,20,flag);
+                flag.setColor(0xFFDA121A);c.drawRect(12,4,22,12,flag);
+                flag.setColor(0xFF072357);c.drawRect(2,12,12,20,flag);
+                for(int i=0;i<2;i++){float cx=i==0?7:17,cy=i==0?8:16;flag.setColor(i==0?0xFF072357:0xFFDA121A);Path star=new Path();for(int k=0;k<10;k++){double ang=-Math.PI/2+k*Math.PI/5;float rad=k%2==0?2.8f:1.1f;float xx=cx+(float)Math.cos(ang)*rad,yy=cy+(float)Math.sin(ang)*rad;if(k==0)star.moveTo(xx,yy);else star.lineTo(xx,yy);}star.close();c.drawPath(star,flag);}
+                break;
+            }
             case "search":c.drawCircle(10,10,6,p);line(c,14.5f,14.5f,21,21);break;
             case "gps":c.drawCircle(12,12,7,p);c.drawCircle(12,12,2,p);line(c,12,2,12,5);line(c,12,19,12,22);line(c,2,12,5,12);line(c,19,12,22,12);break;
             case "mark":Path pin=new Path();pin.moveTo(12,22);pin.cubicTo(8,17,4,13,4,9);pin.cubicTo(4,-1,20,-1,20,9);pin.cubicTo(20,13,16,17,12,22);pin.close();c.drawPath(pin,p);c.drawCircle(12,9,2.5f,p);break;

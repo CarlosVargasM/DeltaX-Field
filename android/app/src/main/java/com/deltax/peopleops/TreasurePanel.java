@@ -27,7 +27,7 @@ final class TreasurePanel {
         dialog=new Dialog(a,android.R.style.Theme_Material_NoActionBar);
         LinearLayout root=new LinearLayout(a);root.setOrientation(LinearLayout.VERTICAL);
         Button back=new Button(a);back.setAllCaps(false);back.setText(t("Volver al mapa","Back to map"));back.setOnClickListener(v->close());root.addView(back);
-        LinearLayout actions=new LinearLayout(a);Button notice=new Button(a);notice.setAllCaps(false);notice.setText(t("Aviso general","General announcement"));notice.setOnClickListener(v->a.organizerBroadcast());actions.addView(notice,new LinearLayout.LayoutParams(0,-2,1));Button sos=new Button(a);sos.setAllCaps(false);sos.setText(t("Emergencia SOS","Emergency SOS"));sos.setTextColor(0xFFFF6666);sos.setOnClickListener(v->a.emergency());actions.addView(sos,new LinearLayout.LayoutParams(0,-2,1));root.addView(actions);
+        LinearLayout actions=new LinearLayout(a);Button notice=new Button(a);notice.setAllCaps(false);notice.setText(t("Aviso general","General announcement"));notice.setOnClickListener(v->a.organizerBroadcast());actions.addView(notice,new LinearLayout.LayoutParams(0,-2,1));root.addView(actions);
         web=new WebView(a);root.addView(web,new LinearLayout.LayoutParams(-1,0,1));
         WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setGeolocationEnabled(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);s.setMediaPlaybackRequiresUserGesture(true);
         web.addJavascriptInterface(new LocalActions(),"DeltaXHunt");

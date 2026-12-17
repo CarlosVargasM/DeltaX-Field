@@ -17,7 +17,8 @@ final class FieldMap extends View {
     private final OsmTiles tiles;
     private final ScaleGestureDetector pinch;
     private final GestureDetector gesture;
-    private double lon=0,lat=0,metresPerPixel=90000;
+    private double lon=-79.520,lat=8.982,metresPerPixel=5;
+    private final BioMuseoMap localMap;private boolean offline=false;
     private Location fix;
     private boolean placing=false;
     private final boolean es;
@@ -25,7 +26,7 @@ final class FieldMap extends View {
     private String error="";
     record Area(String id,String label,List<List<double[]>> rings){}
     FieldMap(Context context,boolean spanish,ChatStore database,Runnable cb){
-        super(context);tiles=new OsmTiles(this);es=spanish;store=database;changed=cb;refreshPins();setContentDescription(es?"Mapa mundial interactivo":"Interactive world map");
+        super(context);tiles=new OsmTiles(this);localMap=new BioMuseoMap(context);es=spanish;store=database;changed=cb;refreshPins();setContentDescription(es?"Mapa mundial interactivo":"Interactive world map");
         try(InputStream in=context.getAssets().open("panama-demo.geojson")){
             ByteArrayOutputStream b=new ByteArrayOutputStream();byte[] buf=new byte[4096];int n;
             while((n=in.read(buf))!=-1){b.write(buf,0,n);if(b.size()>200000)throw new IOException("asset size");}
@@ -43,7 +44,7 @@ final class FieldMap extends View {
             public boolean onDown(android.view.MotionEvent e){return true;}
             public boolean onScroll(android.view.MotionEvent a,android.view.MotionEvent b,float dx,float dy){
                 if(placing||pinch.isInProgress())return true;
-                double size=OsmTiles.size(lat,metresPerPixel);lon=OsmTiles.longitude(OsmTiles.worldX(lon)+dx/size);lat=OsmTiles.latitude(OsmTiles.worldY(lat)+dy/size);invalidate();return true;
+                double size=OsmTiles.size(lat,metresPerPixel);lon=OsmTiles.longitude(OsmTiles.worldX(lon)+dx/size);lat=OsmTiles.latitude(OsmTiles.worldY(lat)+dy/size);if(offline)boundLocal();invalidate();return true;
             }
             public boolean onSingleTapConfirmed(android.view.MotionEvent e){
                 if(placing&&pins.size()<100){double size=OsmTiles.size(lat,metresPerPixel),x=OsmTiles.longitude(OsmTiles.worldX(lon)+(e.getX()-getWidth()/2.0)/size),y=OsmTiles.latitude(OsmTiles.worldY(lat)+(e.getY()-getHeight()/2.0)/size);
@@ -64,11 +65,14 @@ final class FieldMap extends View {
         areas.add(new Area(id,label,list));
     }
     private static double clamp(double n,double min,double max){return Math.max(min,Math.min(max,n));}
-    private float x(double v){return (float)(getWidth()/2.0+OsmTiles.wrap(OsmTiles.worldX(v)-OsmTiles.worldX(lon))*OsmTiles.size(lat,metresPerPixel));}
-    private float y(double v){return (float)(getHeight()/2.0+(OsmTiles.worldY(v)-OsmTiles.worldY(lat))*OsmTiles.size(lat,metresPerPixel));}
+    float x(double v){return (float)(getWidth()/2.0+OsmTiles.wrap(OsmTiles.worldX(v)-OsmTiles.worldX(lon))*OsmTiles.size(lat,metresPerPixel));}
+    float y(double v){return (float)(getHeight()/2.0+(OsmTiles.worldY(v)-OsmTiles.worldY(lat))*OsmTiles.size(lat,metresPerPixel));}
     void zoom(double factor){metresPerPixel=clamp(metresPerPixel/factor,0.4,100000);invalidate();}
-    void reset(){lon=0;lat=0;metresPerPixel=90000;invalidate();}
-    void goTo(double latitude,double longitude){if(!Double.isFinite(latitude)||!Double.isFinite(longitude)||Math.abs(latitude)>85.05112878||Math.abs(longitude)>180)throw new IllegalArgumentException();lat=latitude;lon=longitude;metresPerPixel=5;invalidate();}
+    boolean offline(){return offline;}
+    void worldMode(){offline=false;invalidate();changed.run();}
+    void showPanama(){offline=true;lon=BioMuseoMap.LON;lat=BioMuseoMap.LAT;metresPerPixel=1.4;invalidate();changed.run();}
+    private void boundLocal(){lon=clamp(lon,BioMuseoMap.WEST,BioMuseoMap.EAST);lat=clamp(lat,BioMuseoMap.SOUTH,BioMuseoMap.NORTH);}
+    void goTo(double latitude,double longitude){if(!Double.isFinite(latitude)||!Double.isFinite(longitude)||Math.abs(latitude)>85.05112878||Math.abs(longitude)>180)throw new IllegalArgumentException();if(offline&&!BioMuseoMap.contains(latitude,longitude))offline=false;lat=latitude;lon=longitude;metresPerPixel=5;invalidate();changed.run();}
     boolean toggleTheme(){return tiles.toggleTheme();}
     boolean toggleBasemap(){return tiles.toggle();}
     void mapActive(boolean active){tiles.active(active);}
@@ -80,8 +84,8 @@ final class FieldMap extends View {
     void clearPins(){store.clearPins();refreshPins();placing=false;changed.run();invalidate();}
     void refreshPins(){try{List<MapMarker> a=store.localPins(),b=store.receivedPins();pins.clear();pins.addAll(a);received.clear();received.addAll(b);invalidate();}catch(Exception ignored){}}
     List<MapMarker> localPins(){return new ArrayList<>(pins);}
-    void centerMarker(MapMarker p){lon=p.lon();lat=p.lat();metresPerPixel=3;invalidate();}
-    void position(Location l){if(l==null||!Double.isFinite(l.getLatitude())||!Double.isFinite(l.getLongitude()))return;fix=new Location(l);lon=l.getLongitude();lat=l.getLatitude();metresPerPixel=3;invalidate();}
+    void centerMarker(MapMarker p){goTo(p.lat(),p.lon());}
+    void position(Location l){if(l==null||!Double.isFinite(l.getLatitude())||!Double.isFinite(l.getLongitude()))return;fix=new Location(l);if(!offline||BioMuseoMap.contains(l.getLatitude(),l.getLongitude())){lon=l.getLongitude();lat=l.getLatitude();metresPerPixel=3;}invalidate();}
     void clearPosition(){fix=null;invalidate();}
     @Override public boolean onTouchEvent(MotionEvent e){pinch.onTouchEvent(e);if(!pinch.isInProgress())gesture.onTouchEvent(e);return true;}
     private void drawMarker(Canvas c,MapMarker p,boolean remote){float px=x(p.lon()),py=y(p.lat());color(p.label().equals("SOS")?0xFFFF5151:remote?0xFF65D9EB:0xFFFFC04D,Paint.Style.FILL);c.drawCircle(px,py,9,paint);paint.setTextSize(24);c.drawText((remote?"RX ":"")+p.label(),px+12,py,paint);}
@@ -89,7 +93,7 @@ final class FieldMap extends View {
     @Override protected void onDraw(Canvas c){
         super.onDraw(c);c.drawColor(Color.rgb(22,36,33));
         color(Color.rgb(42,59,53),Paint.Style.STROKE);paint.setStrokeWidth(1);
-        boolean hasMap=tiles.draw(c,lon,lat,metresPerPixel);
+        boolean hasMap=offline?localMap.draw(c,this,metresPerPixel):tiles.draw(c,lon,lat,metresPerPixel);
         if(!hasMap){for(int i=0;i<getWidth();i+=80)c.drawLine(i,0,i,getHeight(),paint);for(int i=0;i<getHeight();i+=80)c.drawLine(0,i,getWidth(),i,paint);}
         for(Area a:areas){
             if(Math.abs(OsmTiles.wrap(OsmTiles.worldX(-79.54)-OsmTiles.worldX(lon)))>.25)continue;
@@ -104,7 +108,7 @@ final class FieldMap extends View {
         if(fix!=null){float px=x(fix.getLongitude()),py=y(fix.getLatitude());color(0x444BBDFF,Paint.Style.FILL);if(fix.hasAccuracy())c.drawCircle(px,py,(float)(fix.getAccuracy()/metresPerPixel),paint);color(0xFF60CBFF,Paint.Style.FILL);c.drawCircle(px,py,11,paint);}
         color(0xFFDFE8DC,Paint.Style.FILL);paint.setTextSize(25);color(0xE61A2726,Paint.Style.FILL);c.drawRoundRect(6,5,66,43,8,8,paint);color(0xFFDFE8DC,Paint.Style.FILL);c.drawText("N ↑",12,30,paint);
         paint.setTextSize(20);color(0xE61A2726,Paint.Style.FILL);c.drawRect(0,getHeight()-51,getWidth(),getHeight(),paint);color(0xFFDFE8DC,Paint.Style.FILL);c.drawText(String.format(Locale.US,"%.5f  %.5f  |  %.1f m/px",lat,lon,metresPerPixel),12,getHeight()-29,paint);
-        c.drawText(hasMap?(es?"Cartografía OSM":"OSM basemap"):(es?"Sin mapa base · herramientas locales":"No basemap · local tools"),12,getHeight()-7,paint);
+        c.drawText(offline?(hasMap?(es?"BioMuseo · mapa offline":"BioMuseo · offline map"):(es?"Mapa local no disponible":"Local map unavailable")):(hasMap?(es?"Cartografía OSM":"OSM basemap"):(es?"Sin mapa base · herramientas locales":"No basemap · local tools")),12,getHeight()-7,paint);
         if(!error.isEmpty())c.drawText(error,12,64,paint);
     }
 }
