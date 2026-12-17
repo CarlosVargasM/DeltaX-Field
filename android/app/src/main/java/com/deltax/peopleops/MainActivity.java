@@ -111,12 +111,11 @@ public final class MainActivity extends Activity {
     }
     private void toggleTorch(){
         if(checkSelfPermission(Manifest.permission.CAMERA)!=PackageManager.PERMISSION_GRANTED){requestPermissions(new String[]{Manifest.permission.CAMERA},43);return;}
-        String[] choices={torch.on()&&!torch.signaling()?t("Apagar luz continua","Turn continuous light off"):t("Encender luz continua","Turn continuous light on"),t("Enviar código Morse","Send Morse code"),t("Detener señal / apagar","Stop signal / turn off")};
+        String[] choices={torch.on()||torch.signaling()?t("Apagar","Turn off"):t("Encender","Turn on"),t("Código Morse","Morse code")};
         new AlertDialog.Builder(this).setTitle(t("Linterna y código Morse","Flashlight and Morse code")).setItems(choices,(d,i)->{
-            if(i==0){if(torch.signaling())torch.cancelSignal();if(!torch.toggle())toast(t("Linterna no disponible","Torch unavailable"));}
+            if(i==0){if(!torch.toggle())toast(t("Linterna no disponible","Torch unavailable"));}
             else if(i==1){EditText input=new EditText(this);input.setSingleLine(true);input.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(40)});input.setHint(t("Mensaje (letras y números)","Message (letters and numbers)"));new AlertDialog.Builder(this).setTitle(t("Mensaje Morse","Morse message")).setView(input).setNegativeButton(t("Cancelar","Cancel"),null).setPositiveButton(t("Continuar","Continue"),(x,y)->confirmSignal(input.getText().toString())).show();}
-            else torch.cancelSignal();
-        }).setNegativeButton(t("Cerrar","Close"),null).show();
+                    }).setNegativeButton(t("Cerrar","Close"),null).show();
     }
     private void confirmSignal(String message){
         try{String code=MorseCode.encode(message);new AlertDialog.Builder(this).setTitle(t("Señal luminosa","Light signal")).setMessage(code+"\n\n"+t("Luz intermitente. No apuntes a ojos ni a personas sensibles a destellos. No envía mensajes Bluetooth.","Flashing light. Do not aim at eyes or people sensitive to flashes. Does not send Bluetooth messages.")).setNegativeButton(t("Cancelar","Cancel"),null).setPositiveButton(t("Emitir","Signal"),(d,i)->{if(!torch.signal(message,250))toast(t("Linterna no disponible","Torch unavailable"));}).show();}catch(IllegalArgumentException e){toast(t("Usa letras y números, máximo 40 caracteres","Use letters and numbers, maximum 40 characters"));}
