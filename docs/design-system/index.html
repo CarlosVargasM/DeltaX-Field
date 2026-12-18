@@ -1,33 +1,35 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>DeltaX PeopleOps · Referencia visual V29</title><link rel="icon" href="assets/deltax-icon-192.png"><link rel="stylesheet" href="peopleops.css"></head>
-<body class="dx-peopleops">
-<main class="dx-app">
-  <header class="dx-header"><h1 class="dx-brand">DeltaX-PeopleOps <small class="dx-version">V29 · DESIGN SYSTEM</small></h1><button class="dx-button" id="lang">EN</button></header>
-  <div class="dx-shell">
-    <aside class="dx-left" id="left">
-      <h2 data-es="REFERENCIA VISUAL" data-en="VISUAL REFERENCE">REFERENCIA VISUAL</h2>
-      <div class="dx-site"><label for="variant" data-es="Formato" data-en="Format">Formato</label><select id="variant"><option>PeopleOps V29</option><option>PeopleOps V29 · touch 44 px</option></select><button class="dx-button dx-files-toggle" aria-expanded="false" id="drawer" data-es="Archivos" data-en="Files">Archivos</button></div>
-      <div class="dx-files">
-        <p data-es="Archivos para reutilización en otros proyectos." data-en="Assets for reuse in other projects.">Archivos para reutilización en otros proyectos.</p>
-        <p><a href="README.md">Especificación / Specification</a></p>
-        <p><a href="tokens.json">Tokens JSON</a></p>
-        <p><a href="peopleops.css">CSS reutilizable / Reusable CSS</a></p>
-        <p><a href="reference/peopleops-v29.css">CSS original V29</a></p>
-        <p><a href="source-inventory.json">Fuentes / Sources</a></p>
-      </div>
-    </aside>
-    <div class="dx-center">
-      <nav class="dx-nav" aria-label="Componentes / Components"><button class="dx-button" data-view="brand" aria-pressed="true" data-es="MARCA" data-en="BRAND">MARCA</button><button class="dx-button" data-view="colors" aria-pressed="false" data-es="PALETA" data-en="PALETTE">PALETA</button><button class="dx-button" data-view="buttons" aria-pressed="false" data-es="CONTROLES" data-en="CONTROLS">CONTROLES</button><button class="dx-button" data-view="layout" aria-pressed="false" data-es="PANELES" data-en="PANELS">PANELES</button><button class="dx-button" data-view="data" aria-pressed="false" data-es="DATOS" data-en="DATA">DATOS</button></nav>
-      <div class="dx-workspace">
-        <div class="dx-pane dx-visual-pane" data-pane="brand"><section class="dx-visual-section"><h2 data-es="IDENTIDAD · ACTIVOS ORIGINALES" data-en="IDENTITY · ORIGINAL ASSETS">IDENTIDAD · ACTIVOS ORIGINALES</h2><div class="dx-visual" style="flex-wrap:wrap;gap:16px;padding:16px;overflow:auto"><figure style="margin:0;text-align:center"><img src="assets/deltax-icon-192.png" alt="DeltaX original 192 × 192" style="width:min(144px,35vw);height:auto;aspect-ratio:1"><figcaption>192 × 192 PNG</figcaption></figure><figure style="margin:0;text-align:center"><img src="assets/deltax-icon-512.png" alt="DeltaX original 512 × 512" style="width:min(192px,44vw);height:auto;aspect-ratio:1"><figcaption>512 × 512 PNG</figcaption></figure></div><div class="dx-visual-meta" data-es="PNG originales sin modificación. El cockpit V29 utiliza la marca textual." data-en="Unmodified original PNGs. The V29 cockpit uses a text wordmark.">PNG originales sin modificación. El cockpit V29 utiliza la marca textual.</div></section></div>
-        <div class="dx-pane" data-pane="colors" hidden><section><h2 data-es="Paleta operacional" data-en="Operational palette">Paleta operacional</h2><table class="dx-table"><thead><tr><th>Color</th><th>HEX</th><th data-es="Uso" data-en="Role">Uso</th></tr></thead><tbody id="swatches"></tbody></table></section></div>
-        <div class="dx-pane" data-pane="buttons" hidden><section><h2 data-es="Botones y controles" data-en="Buttons & controls">Botones y controles</h2><p data-es="Ejemplos de renderizado; no ejecutan motores." data-en="Rendering samples; no engines are run.">Ejemplos de renderizado; no ejecutan motores.</p><button class="dx-button" id="action" data-es="Acción de muestra" data-en="Sample action">Acción de muestra</button><button class="dx-button" disabled data-es="No disponible" data-en="Unavailable">No disponible</button><p id="action-state" role="status"></p><div class="dx-controls" style="max-height:none"><label for="demo-select" data-es="Variable" data-en="Variable">Variable</label><select id="demo-select"><option>m/s</option><option>°C</option><option>mm/h</option></select><label for="demo-range" data-es="Intensidad" data-en="Intensity">Intensidad</label><input id="demo-range" type="range" min="15" max="100" value="65"><p><output id="range-value" for="demo-range">65%</output></p><button class="dx-button" id="open-dialog" data-es="Diálogo" data-en="Dialog">Diálogo</button></div></section></div>
-        <div class="dx-pane dx-visual-pane" data-pane="layout" hidden><section class="dx-visual-section"><h2 data-es="Visor prioritario" data-en="Primary viewer">Visor prioritario</h2><div class="dx-visual" role="img" aria-label="Contenedor vacío de referencia" data-es="Área visual · sin observaciones" data-en="Visual area · no observations">Área visual · sin observaciones</div><div class="dx-visual-meta" role="status" data-es="Datos no disponibles · patrón de procedencia" data-en="Data unavailable · provenance pattern">Datos no disponibles · patrón de procedencia</div><div class="dx-controls"><p data-es="Controles debajo del visor: cuadrícula de cuatro columnas en escritorio y dos en móvil." data-en="Controls below viewer: four columns on desktop, two on mobile.">Controles debajo del visor: cuadrícula de cuatro columnas en escritorio y dos en móvil.</p><button class="dx-button" disabled>—</button><button class="dx-button" disabled>—</button></div></section></div>
-        <div class="dx-pane" data-pane="data" hidden><section><h2 data-es="Indicadores y procedencia" data-en="Indicators and provenance">Indicadores y procedencia</h2><div class="dx-stats"><div class="dx-stat"><span data-es="Superficie (ha)" data-en="Area (ha)">Superficie (ha)</span><strong>—</strong></div><div class="dx-stat"><span>CO₂ (t)</span><strong>—</strong></div><div class="dx-stat"><span data-es="Fecha" data-en="Date">Fecha</span><strong>—</strong></div></div><p class="dx-notice" data-es="Sin fuente operativa. Solo referencia visual." data-en="No operational source. Visual reference only.">Sin fuente operativa. Solo referencia visual.</p><table class="dx-table"><thead><tr><th data-es="Indicador" data-en="Indicator">Indicador</th><th data-es="Valor" data-en="Value">Valor</th><th data-es="Estado" data-en="Status">Estado</th></tr></thead><tbody><tr><td>NDVI</td><td>—</td><td data-es="No disponible" data-en="Unavailable">No disponible</td></tr><tr><td>CO₂</td><td>—</td><td data-es="No disponible" data-en="Unavailable">No disponible</td></tr></tbody></table></section></div>
-      </div>
-    </div>
-    <aside class="dx-info"><h2 data-es="ESTADO / PROCEDENCIA" data-en="STATUS / PROVENANCE">ESTADO / PROCEDENCIA</h2><p data-es="PeopleOps V29 · interfaz publicada verificada." data-en="PeopleOps V29 · published interface verified.">PeopleOps V29 · interfaz publicada verificada.</p><p class="dx-source-detail"><a href="https://carlosvargasm.github.io/DeltaX-PeopleOps/peopleops/">PeopleOps original</a></p><p class="dx-long-note" data-es="Modo de referencia: no hay simulaciones, datos de campo ni motores activos. La mejora táctil de 44 px es opcional, no forma parte de V29." data-en="Reference mode: no simulations, field data, or active engines. Optional 44 px touch mode is not original V29.">Modo de referencia: no hay simulaciones, datos de campo ni motores activos. La mejora táctil de 44 px es opcional, no forma parte de V29.</p></aside>
-  </div>
-</main>
-<dialog class="dx-dialog" id="dialog" aria-labelledby="dialog-heading"><h2 id="dialog-heading" data-es="Diálogo de muestra" data-en="Sample dialog">Diálogo de muestra</h2><p data-es="Escala QR: máximo 520 px de ancho y 90vh de alto." data-en="QR scale: maximum 520 px width and 90vh height.">Escala QR: máximo 520 px de ancho y 90vh de alto.</p><button class="dx-button" id="close-dialog" data-es="Cerrar" data-en="Close">Cerrar</button></dialog>
-<script type="module" src="reference.mjs"></script></body></html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>DeltaX · PeopleOps — identidad natural</title><link rel="icon" href="assets/deltax-icon.png"><link rel="stylesheet" href="peopleops-mobile.css">
+<style>
+html,body{margin:0;background:#FAF9F1}body{font-family:Roboto,"Noto Sans",Arial,sans-serif;color:#23372a}
+.preview-shell{max-width:420px;margin:auto}.dx-natural.dx-welcome{min-height:100svh}
+.details{max-width:680px;margin:0 auto;padding:28px 24px 48px;border-top:1px solid #BBC5B3}
+.details h2{font-family:Georgia,serif;font-weight:400;font-size:26px}.details p,.details li{font-size:14px;line-height:1.5}.details a{color:#314D34}
+.details ul{padding-left:20px}.details img{width:64px;height:64px;vertical-align:middle;margin-right:12px}
+dialog{border:1px solid #BBC5B3;border-radius:16px;max-width:min(320px,90vw);padding:24px;color:#23372A;background:#FAF9F1}
+dialog::backdrop{background:#20381666}
+@media(min-width:800px){body{display:grid;grid-template-columns:minmax(380px,420px) minmax(300px,440px);gap:48px;justify-content:center;align-items:start;padding:20px}.preview-shell{width:100%;border:1px solid #bbc5b3;border-radius:24px;overflow:hidden}.dx-natural.dx-welcome{min-height:730px}.details{border:0;padding:32px 0;max-width:none;margin:0}}
+</style></head>
+<body>
+<div class="preview-shell"><main class="dx-natural dx-welcome">
+<header class="dx-welcome-header"><p class="dx-product-name">PEOPLEOPS</p><button class="dx-lang" data-lang="es" aria-label="Español" aria-pressed="true">ES</button><button class="dx-lang" data-lang="en" aria-label="English" aria-pressed="false">EN</button></header>
+<img class="dx-logo" src="assets/deltax-logo.jpg" alt="DeltaX — Agtech · Carbon Credits · Green Finance">
+<div class="dx-spacer"></div>
+<h1 class="dx-hero" id="hero">EXPLORA.
+DESCUBRE.
+CONECTA.</h1>
+<p class="dx-description" id="description">Deja que la naturaleza sea tu guía.
+Explora nuevos territorios, descubre lo que te rodea y comparte tus aventuras. Mantente conectado con tu equipo, incluso sin Internet.</p>
+<div class="dx-spacer"></div>
+<button class="dx-cta" id="cta">Comenzar aventura  →</button>
+<p class="dx-footer" id="footer">Mapa mundial · GPS · Comunicación Bluetooth</p>
+</main></div>
+<section class="details dx-natural" aria-label="Archivos de diseño"><h2>Sistema visual DeltaX</h2><p>Referencia principal: PeopleOps Android, versión 0.15 AFCIA. Recursos originales y medidas extraídas directamente del APK.</p><ul><li><a href="README.md">Especificación completa</a></li><li><a href="tokens.json">Tokens de diseño JSON</a></li><li><a href="peopleops-mobile.css">CSS reutilizable</a></li><li><a href="assets/deltax-logo.jpg">Logotipo original</a></li><li><a href="assets/deltax-icon.png">Icono original</a></li><li><a href="assets/leaf-texture.jpg">Textura original del botón</a></li><li><a href="mobile-source-inventory.json">Inventario de evidencia</a></li><li><a href="cockpit-v29.html">Referencia secundaria: cockpit web V29</a></li></ul><p><img src="assets/deltax-icon.png" alt="Icono DeltaX">Identidad original</p><p>Los controles de operación nativa son una variante separada.</p><button class="dx-native-tool" aria-pressed="false" id="tool">Control operativo</button></section>
+<dialog class="dx-natural" id="demo"><p id="message">Esta es una referencia visual. La aplicación PeopleOps abre su pantalla operativa al pulsar este botón.</p><button class="dx-native-tool" id="close">Cerrar</button></dialog>
+<script type="module">
+const strings={es:{hero:"EXPLORA.\nDESCUBRE.\nCONECTA.",description:"Deja que la naturaleza sea tu guía.\nExplora nuevos territorios, descubre lo que te rodea y comparte tus aventuras. Mantente conectado con tu equipo, incluso sin Internet.",cta:"Comenzar aventura  →",footer:"Mapa mundial · GPS · Comunicación Bluetooth",message:"Esta es una referencia visual. La aplicación PeopleOps abre su pantalla operativa al pulsar este botón.",close:"Cerrar"},en:{hero:"EXPLORE.\nDISCOVER.\nCONNECT.",description:"Let nature be your guide.\nExplore new territories, discover your surroundings and share your adventures. Stay connected with your team, even without Internet.",cta:"Start your adventure  →",footer:"World map · GPS · Bluetooth communication",message:"This is a visual reference. The original PeopleOps app opens its operational screen when this button is pressed.",close:"Close"}};
+const $=id=>document.getElementById(id);
+function setLanguage(lang){document.documentElement.lang=lang;for(const [id,label] of Object.entries(strings[lang]))$(id).textContent=label;document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));try{localStorage.setItem("dx-reference-lang",lang)}catch{}}
+let lang="es";try{if(localStorage.getItem("dx-reference-lang")==="en")lang="en"}catch{}
+setLanguage(lang);document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>setLanguage(b.dataset.lang));$("cta").onclick=()=>$("demo").showModal();$("close").onclick=()=>$("demo").close();$("tool").onclick=e=>e.currentTarget.setAttribute("aria-pressed",String(e.currentTarget.getAttribute("aria-pressed")!=="true"));
+</script></body></html>

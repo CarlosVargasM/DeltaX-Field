@@ -1,0 +1,724 @@
+{
+  "schema": "deltax.peopleops.design-system.v1",
+  "name": "DeltaX PeopleOps · V29 Operations",
+  "source": {
+    "repository": "CarlosVargasM/DeltaX-PeopleOps",
+    "commit": "5e3565c10b58d6dd9c374e939bc2fd19f0e060cd",
+    "observed": "2026-12-18",
+    "published": "https://carlosvargasm.github.io/DeltaX-PeopleOps/peopleops/",
+    "status": "V29 confirmed in live browser; repository sources pinned",
+    "notes": "Valores CSS originales; medidas reales solo escritorio 1363×936. Referencia, no cambio de motores."
+  },
+  "identity": {
+    "wordmark": "DeltaX-PeopleOps",
+    "build": "V29 · OPERATIONS",
+    "fieldWordmark": "DeltaX Field",
+    "androidWordmark": "DELTAX / PEOPLEOPS",
+    "cockpitLogo": "wordmark; no image/logo inserted",
+    "icons": [
+      {
+        "asset": "assets/deltax-icon-192.png",
+        "size": [
+          192,
+          192
+        ],
+        "source": "docs/icon-192.png",
+        "blob_sha": "045511a1d4e8f07df442c05afcb53b09c6074f4a"
+      },
+      {
+        "asset": "assets/deltax-icon-512.png",
+        "size": [
+          512,
+          512
+        ],
+        "source": "docs/icon-512.png",
+        "blob_sha": "6c7c17e5c878fd5f2facdfb65eef81196b044c51"
+      }
+    ],
+    "nativeIcon": "Android manifest does not define a custom android:icon",
+    "pwaPeopleOps": "standalone; theme and background #101820; no icons array",
+    "pwaField": "standalone; theme and background #161615; icons 192 and 512"
+  },
+  "cockpit": {
+    "colors": {
+      "background": "#0c141c",
+      "baseBackground": "#101820",
+      "panel": "#111e28",
+      "visual": "#0b1519",
+      "surface": "#17232d",
+      "text": "#e4eef3",
+      "heading": "#ffb44c",
+      "metric": "#b5e5e0",
+      "status": "#9de8eb",
+      "label": "#b5c5d0",
+      "description": "#a6bac8",
+      "link": "#8edce6",
+      "button": "#263b4b",
+      "buttonText": "#ffffff",
+      "buttonBorder": "#81b0bc",
+      "divider": "#34485a",
+      "visualBorder": "#304650",
+      "mapBorder": "#46616d",
+      "sectionBorder": "#54776c",
+      "cardBorder": "#426078",
+      "notice": "#ffcf8d",
+      "accentActiveText": "#101820"
+    },
+    "font": {
+      "body": "13px system-ui",
+      "base": "16px system-ui",
+      "heading": {
+        "size": "18px",
+        "weight": 700,
+        "letterSpacing": ".04em"
+      },
+      "build": {
+        "size": "10px",
+        "weight": 500,
+        "marginLeft": "8px",
+        "nowrap": true
+      },
+      "section": {
+        "size": "14px",
+        "weight": 700
+      },
+      "asideHeading": "13px",
+      "asideText": "12px",
+      "fieldLabel": "12px",
+      "controlsLabel": "11px",
+      "nav": {
+        "size": "11px",
+        "font": "native button (Arial in measured browser)",
+        "lineHeight": 1.1,
+        "activeWeight": 700
+      },
+      "description": "10px",
+      "status": "12px",
+      "code": "11px",
+      "metric": "1.9rem"
+    },
+    "layout": {
+      "body": "100vh; 100dvh; overflow:hidden",
+      "main": {
+        "padding": 8,
+        "gap": 6,
+        "height": "100%",
+        "direction": "column"
+      },
+      "header": {
+        "minHeight": 34,
+        "borderBottom": "1px #34485a"
+      },
+      "desktopColumns": "minmax(210px,245px) minmax(0,1fr) minmax(180px,220px)",
+      "gridGap": 6,
+      "asidePadding": 10,
+      "navCols": 5,
+      "navGap": 2,
+      "navPadding": 3,
+      "panePadding": 8,
+      "sectionPadding": 8,
+      "sectionMarginBottom": 8,
+      "visual": {
+        "minHeight": 100,
+        "flex": 1,
+        "fit": "contain",
+        "metaMaxHeight": 72,
+        "internalCanvas": [
+          640,
+          400
+        ]
+      },
+      "controls": {
+        "columns": 4,
+        "gap": 4,
+        "maxHeight": "36%"
+      },
+      "tablet": {
+        "maxWidth": 1050,
+        "columns": "200px minmax(0,1fr)",
+        "status": "footer, full width",
+        "statusMaxHeight": 62,
+        "statusPadding": "4px 8px",
+        "statusGap": 10
+      },
+      "mobile": {
+        "maxWidth": 650,
+        "mainPadding": 4,
+        "mainGap": 3,
+        "layout": "stacked: compact site row, flexible center, status footer",
+        "sitePadding": 4,
+        "siteColumns": "auto minmax(0,1fr) auto",
+        "siteLabelFont": "10px",
+        "siteSelect": {
+          "font": "11px",
+          "padding": 4
+        },
+        "drawer": {
+          "top": 35,
+          "maxHeight": "60vh",
+          "zIndex": 10,
+          "padding": 10
+        },
+        "navFont": "9px",
+        "navPadding": "5px 2px",
+        "panePadding": 3,
+        "sectionPadding": 4,
+        "sectionFont": "12px",
+        "controlsCols": 2,
+        "controlsMaxHeight": "43%",
+        "statusMaxHeight": 46,
+        "visualMetaMaxHeight": 44,
+        "metaFont": "10px"
+      }
+    },
+    "controls": {
+      "button": {
+        "padding": "10px",
+        "margin": "3px",
+        "border": "1px solid #81b0bc",
+        "radius": 4,
+        "background": "#263b4b",
+        "font": "native"
+      },
+      "headerButton": {
+        "padding": "4px 10px",
+        "margin": 0
+      },
+      "navButton": {
+        "fontSize": 11,
+        "lineHeight": 1.1,
+        "padding": "6px 3px",
+        "radius": 0,
+        "margin": 0,
+        "borderColor": "#34485a",
+        "activeBackground": "#ffb44c",
+        "activeForeground": "#101820",
+        "activeWeight": 700
+      },
+      "sidebarButton": {
+        "width": "100%",
+        "padding": 10,
+        "margin": "5px 0",
+        "textAlign": "left"
+      },
+      "controlButton": {
+        "padding": 5,
+        "fontSize": 11,
+        "margin": 0
+      },
+      "field": {
+        "native": true,
+        "fullWidth": true,
+        "noUniformHeight": true
+      },
+      "fieldset": {
+        "padding": 8,
+        "marginBottom": 8
+      },
+      "dialog": {
+        "qrWidth": "min(94vw,520px)",
+        "arWidth": "min(94vw,640px)",
+        "maxHeight": "90vh",
+        "radius": 8,
+        "backdrop": "#000a",
+        "padding": {
+          "qr": 18,
+          "ar": 16
+        }
+      },
+      "range": {
+        "night": {
+          "width": "min(75%,320px)",
+          "accent": "#e1b161"
+        },
+        "orbit": {
+          "width": "min(90%,340px)",
+          "accent": "#ffb44c"
+        }
+      },
+      "table": {
+        "cellPadding": "9px 5px",
+        "borderBottom": "1px solid #34485a"
+      },
+      "stat": {
+        "padding": 14,
+        "gap": 12,
+        "minWidth": 120,
+        "strong": "1.9rem"
+      },
+      "pre": {
+        "background": "#17232d",
+        "padding": 12,
+        "wrap": true
+      }
+    },
+    "measuredDesktop": {
+      "viewport": [
+        1363,
+        936
+      ],
+      "scrollSize": [
+        1363,
+        936
+      ],
+      "main": [
+        1363,
+        936
+      ],
+      "header": [
+        1347,
+        35
+      ],
+      "left": [
+        245,
+        879
+      ],
+      "center": [
+        870,
+        879
+      ],
+      "right": [
+        220,
+        879
+      ],
+      "nav": [
+        868,
+        61.19
+      ],
+      "languageButton": [
+        40.52,
+        25
+      ],
+      "moduleButton": [
+        170.8,
+        26.09
+      ],
+      "sidebarButton": [
+        223,
+        37
+      ],
+      "controlButton": [
+        206,
+        24
+      ],
+      "siteSelect": [
+        223,
+        19
+      ],
+      "fileInput": [
+        223,
+        21
+      ],
+      "variableSelect": [
+        206,
+        19
+      ],
+      "slider": [
+        206,
+        16
+      ],
+      "visual": [
+        836,
+        594.81
+      ],
+      "canvas": [
+        834,
+        592.81
+      ],
+      "controls": [
+        836,
+        124
+      ],
+      "note": "CSS px; intrinsic width/height vary with content, font, browser, and viewport. No fixed size implied."
+    },
+    "modes": {
+      "default": "cockpit, starts CFD",
+      "lab": "#lab renders long original page, max-width 940px; padding 20px",
+      "acceptedPanama": "Only if manifest exists and is validated; live observed cockpit fallback",
+      "navigation": [
+        [
+          "ATMÓSFERA / AGUA",
+          "ATMOSPHERE / WATER"
+        ],
+        [
+          "SATÉLITES",
+          "SATELLITES"
+        ],
+        [
+          "MAPA",
+          "MAP"
+        ],
+        [
+          "GEMELO 3D",
+          "3D TWIN"
+        ],
+        [
+          "REALIDAD AUMENTADA",
+          "AUGMENTED REALITY"
+        ],
+        [
+          "GAUSSIAN",
+          "GAUSSIAN"
+        ],
+        [
+          "SEMÁNTICA",
+          "SEMANTICS"
+        ],
+        [
+          "CO₂",
+          "CO₂"
+        ],
+        [
+          "OPERACIONES",
+          "OPERATIONS"
+        ]
+      ]
+    }
+  },
+  "field": {
+    "colors": {
+      "background": "#161615",
+      "surface": "#22221f",
+      "text": "#f5f3ea",
+      "yellow": "#f7d344",
+      "muted": "#c5c2b8",
+      "border": "#5b584e",
+      "error": "#ff9a83",
+      "smallError": "#ffab97",
+      "territorialBorder": "#46534e",
+      "countryActive": "#eec54a"
+    },
+    "font": "16px/1.5 system-ui, sans-serif",
+    "brand": "1.3rem/800",
+    "h1": "clamp(2rem,5vw,3.6rem); line-height 1.08",
+    "h2": "1.25rem",
+    "layout": {
+      "maxWidth": "72rem",
+      "outerWidth": "min(72rem,calc(100% - 2.5rem))",
+      "gap": "1rem",
+      "marginTop": "2.5rem",
+      "columns": 2,
+      "breakpoint": 720,
+      "mobileColumns": 1,
+      "panelRadius": ".8rem",
+      "panelPadding": "clamp(1rem,3vw,1.8rem)"
+    },
+    "controls": {
+      "minHeight": 44,
+      "radius": ".4rem",
+      "padding": ".45rem .7rem",
+      "font": "inherit",
+      "labelWeight": 650,
+      "primaryWeight": 750,
+      "focus": "2px solid #f7d344; offset 3px",
+      "disabledOpacity": 0.58
+    }
+  },
+  "visualizations": {
+    "map": {
+      "schematicBackground": "#172b33",
+      "colors": {
+        "road": "#f5b34d",
+        "path": "#f5b34d",
+        "bridge": "#ddd",
+        "parcel": "#53b69e",
+        "water": "#45bdf2",
+        "clinic": "#f0b1ca",
+        "food": "#ffd16a",
+        "shelter": "#b8a1ee",
+        "community": "#92d0bf"
+      },
+      "pointRadius": "8 × symbolScale",
+      "pointStroke": "#fff",
+      "label": "12 × symbolScale",
+      "labelColor": "#edf6fa",
+      "height": "clamp(320px,65vh,640px)",
+      "cockpitHeight": "min(50vh,420px)",
+      "viewBox": "800 500",
+      "night": {
+        "styles": [
+          "muted-dark",
+          "gray",
+          "natural",
+          "toner-dark",
+          "colorful",
+          "night-red"
+        ],
+        "default": "muted-dark",
+        "intensity": {
+          "min": 15,
+          "max": 100,
+          "step": 5,
+          "default": 65
+        },
+        "symbol": {
+          "min": 80,
+          "max": 180,
+          "step": 10,
+          "default": 100
+        },
+        "roads": true,
+        "paths": true,
+        "highContrastBackground": "#080a0b",
+        "redBorder": "#754040",
+        "redText": "#f5b0a8"
+      }
+    },
+    "cfd": {
+      "canvas": [
+        640,
+        400
+      ],
+      "background": "#0b1519",
+      "palette": "hsl(round(220 - 180*f) 85% 60%)",
+      "temperatureSquare": 4,
+      "vectorTipSquare": 2
+    },
+    "environment": {
+      "canvas": [
+        640,
+        400
+      ],
+      "palette": "hsl(round(220 - 180*f) 80% 57%)",
+      "outside": "#819099",
+      "overlap": "#df87ff",
+      "quality": "#ffb44c",
+      "pointSize": 3
+    },
+    "semantic": {
+      "canvas": [
+        640,
+        400
+      ],
+      "colors": [
+        "#3dd9a4",
+        "#ffb44c",
+        "#69aaff",
+        "#df87ff",
+        "#f88e9b"
+      ],
+      "overlap": "#ffffff",
+      "unmatched": "#87969f",
+      "pointSize": 3
+    },
+    "vision": {
+      "canvas": [
+        640,
+        360
+      ],
+      "colors": [
+        "#3dd9a4",
+        "#ffb44c",
+        "#69aaff",
+        "#df87ff"
+      ],
+      "maskAlpha": 0.27,
+      "boxStroke": 2,
+      "label": "14px sans-serif"
+    },
+    "orbit": {
+      "canvas": [
+        640,
+        400
+      ],
+      "background": "#0b1519",
+      "yaw": {
+        "min": -180,
+        "max": 180,
+        "default": 25
+      },
+      "pitch": {
+        "min": -85,
+        "max": 85,
+        "default": 25
+      },
+      "zoom": {
+        "min": 50,
+        "max": 300,
+        "default": 100
+      }
+    },
+    "sensorGraph": {
+      "viewBox": [
+        640,
+        220
+      ],
+      "axis": "#7893a3",
+      "line": "#80ddd0",
+      "lineWidth": 2,
+      "label": "#e4eef3",
+      "labelSize": 10,
+      "pointRadius": 5
+    },
+    "treasure": {
+      "boardHeight": 280,
+      "sectionGap": 24,
+      "foundBorder": "#84d4a2",
+      "foundText": "#b8f4c9",
+      "markerBorder": "#e3bd71",
+      "palettes": {
+        "forest": [
+          "#226b4a",
+          "#72c787",
+          "#377957",
+          "#8cd59b",
+          "#14523b",
+          "#a4e5a7"
+        ],
+        "water": [
+          "#1f5c98",
+          "#5ab8e4",
+          "#227fa8",
+          "#91d9f7",
+          "#16466b",
+          "#7ccce8"
+        ],
+        "wildlife": [
+          "#9c5426",
+          "#efbb59",
+          "#b77927",
+          "#ffe08e",
+          "#774222",
+          "#ffd36d"
+        ],
+        "soil": [
+          "#6e452c",
+          "#bd8860",
+          "#946344",
+          "#e8bf90",
+          "#523019",
+          "#dca778"
+        ],
+        "field": [
+          "#89611d",
+          "#e9b449",
+          "#aa791f",
+          "#ffe096",
+          "#6e4814",
+          "#f9ce67"
+        ]
+      }
+    },
+    "qr": {
+      "screenGrid": "repeat(auto-fit,minmax(145px,1fr))",
+      "gap": 12,
+      "cardPadding": 12,
+      "codeMaxWidth": 180,
+      "printGrid": "2 equal columns",
+      "printGap": "10mm",
+      "printCode": "45mm"
+    },
+    "xrHud": {
+      "left": 8,
+      "right": 8,
+      "bottom": 16,
+      "padding": 12,
+      "background": "#101820dd",
+      "radius": 8,
+      "maxHeight": "44vh",
+      "border": "#81b0bc",
+      "crosshairFontSize": 24
+    },
+    "acceptedPanama": {
+      "columns": "minmax(0,1fr) 215px",
+      "rows": "auto minmax(0,1fr)",
+      "gap": 5,
+      "navColumns": 3,
+      "navGap": 4,
+      "metricSize": 17,
+      "mobile": {
+        "at": 650,
+        "columns": 1,
+        "indicatorsColumns": 3,
+        "metrics": 11,
+        "maxHeight": 135
+      }
+    }
+  },
+  "nativeAndroid": {
+    "theme": "@android:style/Theme.Material.NoActionBar",
+    "activity": "single, vertical LinearLayout; map first; chat panel toggles GONE/VISIBLE",
+    "colors": {
+      "root": "#151c1a",
+      "text": "#dfe8dc",
+      "map": "#162421",
+      "grid": "#2a3b35",
+      "areaFill": "#6658a56f (ARGB)",
+      "areaStroke": "#93c69b",
+      "areaLabel": "#e4ecd9",
+      "localPin": "#ffc04d",
+      "receivedPin": "#65d9eb",
+      "gps": "#60cbff",
+      "accuracy": "#444bbdff (ARGB)"
+    },
+    "padding": {
+      "rootRawPx": [
+        12,
+        8,
+        12,
+        12
+      ],
+      "textRawPx": [
+        8,
+        6,
+        8,
+        6
+      ]
+    },
+    "textSP": {
+      "brand": 19,
+      "status": 14,
+      "contacts": 13,
+      "notice": 13,
+      "history": 15,
+      "mapStatus": 11
+    },
+    "controls": {
+      "font": "Android native Button; setAllCaps(false)",
+      "width": "equal-weight groups",
+      "height": "WRAP_CONTENT, not fixed",
+      "mapRow": [
+        "+",
+        "−",
+        "Centrar",
+        "GPS"
+      ],
+      "actionRow": [
+        "Marcar",
+        "Borrar marcas",
+        "Chat"
+      ],
+      "secondActionRow": [
+        "Linterna",
+        "Compartir marca"
+      ],
+      "chatRow": [
+        "Emparejar",
+        "Contactos",
+        "Activar",
+        "Detener"
+      ],
+      "mapWeight": 1,
+      "chatWeight": 2,
+      "historyWeight": 1,
+      "composerLines": [
+        1,
+        3
+      ]
+    },
+    "map": {
+      "gridPixels": 80,
+      "gridStrokePx": 1,
+      "areaStrokePx": 2,
+      "markerRadiusPx": 9,
+      "gpsRadiusPx": 11,
+      "labelPixels": {
+        "marker": 24,
+        "area": 23,
+        "north": 25,
+        "coordinates": 20
+      },
+      "zoomFactor": 1.6
+    }
+  }
+}

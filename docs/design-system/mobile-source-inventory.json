@@ -1,0 +1,50 @@
+{
+  "apk": "DeltaX-PeopleOps-v0.15-AFCIA.apk",
+  "apk_sha256": "129246dc3948c82a61acd6d302b4f9277276d49c19bb1acc8e3ec55426a4fbae",
+  "apk_bytes": 171712,
+  "method": "DEX bytecode read, original asset extraction, visual comparison against owner-provided capture; capture does not ship",
+  "classes": {
+    "WelcomeActivity": [
+      "render",
+      "lang",
+      "shape",
+      "text",
+      "onCreate",
+      "language",
+      "choose"
+    ],
+    "WelcomeActivity$LeafDrawable": [
+      "draw"
+    ],
+    "MainActivity": [
+      "onCreate",
+      "button",
+      "fieldButton",
+      "fieldSize",
+      "toolSize",
+      "styleButton",
+      "shape",
+      "text"
+    ]
+  },
+  "assets": [
+    {
+      "path": "assets/deltax-icon.png",
+      "bytes": 31908,
+      "sha256": "50d0445f907db7fc7a7a7b976e7ed857c57efa0e1150aea205609d3b0637f821",
+      "source": "res/drawable-nodpi-v4/deltax_icon.png"
+    },
+    {
+      "path": "assets/deltax-logo.jpg",
+      "bytes": 5513,
+      "sha256": "47c813009fe2bce4d500c822d0c625d3be8214b1473d67198b8c739913875073",
+      "source": "res/drawable-nodpi-v4/deltax_logo.jpg"
+    },
+    {
+      "path": "assets/leaf-texture.jpg",
+      "bytes": 1605,
+      "sha256": "81ad14f91fbca616aa62fdcbd8167092633ede89c5b65da02875a5e4b8ec1b9f",
+      "source": "classes2.dex; WelcomeActivity.render; embedded LEAF Base64; byte-for-byte decoded"
+    }
+  ]
+}

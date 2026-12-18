@@ -1,0 +1,43 @@
+/* DeltaX PeopleOps · Android welcome reference. Scoped, no operational dependency.
+   Geometry mirrors dp numerically in CSS px; generic native fonts use web fallbacks. */
+.dx-natural {
+  --dx-paper:#FAF9F1; --dx-ink:#23372A; --dx-muted:#4B5F4D;
+  --dx-selected:#314D34; --dx-outline:#BBC5B3; --dx-cta-fallback:#31532B;
+  --dx-radius:16px; --dx-side:24px;
+  --dx-serif:"Noto Serif",Georgia,"Times New Roman",serif;
+  --dx-sans:Roboto,"Noto Sans",Arial,sans-serif;
+  color:var(--dx-ink); background:var(--dx-paper); font-family:var(--dx-sans);
+  color-scheme:light;
+}
+.dx-natural,.dx-natural *{box-sizing:border-box}
+.dx-natural.dx-welcome{
+  min-height:100svh; padding:16px var(--dx-side) 24px; display:flex; flex-direction:column;
+  align-items:center; width:100%; margin:0 auto;
+}
+.dx-natural .dx-welcome-header{width:100%;display:flex;align-items:center;gap:6px;min-height:48px}
+.dx-natural .dx-product-name{font-size:14px;font-weight:500;letter-spacing:.12em;margin:0;flex:1;line-height:1.3}
+.dx-natural .dx-lang{
+  width:52px;height:48px;flex:0 0 52px;border:1px solid var(--dx-outline);border-radius:var(--dx-radius);
+  background:var(--dx-paper);color:var(--dx-ink);font-size:13px;font-family:inherit;font-weight:500;
+  padding:0 10px;cursor:pointer;box-shadow:0 1px 3px #23372a25;
+}
+.dx-natural .dx-lang[aria-pressed="true"]{background:var(--dx-selected);color:#fff;border-color:var(--dx-selected)}
+.dx-natural .dx-logo{display:block;height:114px;width:100%;object-fit:contain;margin-top:18px}
+.dx-natural .dx-spacer{flex:1 0 0px;min-height:0}
+.dx-natural .dx-hero{font-family:var(--dx-serif);font-size:37px;font-weight:400;line-height:1.15;text-align:center;margin:0;width:100%;white-space:pre-line}
+.dx-natural .dx-description{font-size:16px;line-height:1.4;white-space:pre-line;text-align:center;color:var(--dx-muted);padding:20px 2px 8px;margin:0;width:100%}
+.dx-natural .dx-cta{
+  background:linear-gradient(#20381666,#20381666),url("assets/leaf-texture.jpg") center/100% 100% no-repeat,var(--dx-cta-fallback);
+  width:100%;min-height:60px;border:0;border-radius:var(--dx-radius);padding:0 10px;color:white;
+  font:700 16px/1.25 var(--dx-sans);cursor:pointer;white-space:pre-wrap;
+}
+.dx-natural .dx-cta:active{filter:brightness(1.1)}
+.dx-natural :is(button,a):focus-visible{outline:2px solid var(--dx-ink);outline-offset:3px}
+.dx-natural .dx-footer{font-size:11px;line-height:1.4;color:var(--dx-muted);padding:12px 0 0;text-align:center;margin:0}
+.dx-natural .dx-native-tool{
+  color:#E5F1F0;background:#243A2D;border:1px solid #45614B;border-radius:9px;min-height:48px;
+  padding:4px;font:700 13px/1.2 var(--dx-sans);cursor:pointer
+}
+.dx-natural .dx-native-tool[aria-pressed="true"]{background:#3D6942;color:white;border-color:#B8D58B}
+.dx-natural .dx-native-tool:disabled,.dx-natural .dx-cta:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:340px){.dx-natural .dx-hero{font-size:clamp(27px,10vw,37px)}}

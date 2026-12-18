@@ -120,6 +120,6 @@ Android 0.2: mapa vectorial de perímetros demo Panamá, herramientas de zoom, m
 
 Android 0.3: linterna nativa, marcas persistentes y envío explícito de marcas por Bluetooth con recibos. [Alcance](research/android-field-tools.md). Pruebas físicas pendientes.
 
-## Sistema visual reutilizable PeopleOps V29
+## Sistema visual reutilizable PeopleOps — identidad natural Android
 
-[Especificación integral de diseño](docs/design-system/README.md) · [referencia visual](https://carlosvargasm.github.io/DeltaX-PeopleOps/design-system/) · [tokens JSON](docs/design-system/tokens.json) · [CSS reutilizable](docs/design-system/peopleops.css). Incluye iconos originales PNG, tamaños reales de controles, paletas, tipografía, composición responsive, visores y referencia Android. Conserva el CSS original y la procedencia por SHA. La guía no cambia la interfaz actual ni sus motores.
+[Especificación principal](docs/design-system/README.md) · [referencia visual](https://carlosvargasm.github.io/DeltaX-PeopleOps/design-system/) · [tokens JSON](docs/design-system/tokens.json) · [CSS reutilizable](docs/design-system/peopleops-mobile.css). Identidad de la bienvenida Android v0.15 AFCIA verificada desde APK: logo e icono DeltaX originales, textura, tamaños nativos, tipografía, colores y controles ES/EN. Se conserva el [cockpit web V29](docs/design-system/cockpit-v29.md) como referencia secundaria. No se modificaron las aplicaciones ni sus motores.
