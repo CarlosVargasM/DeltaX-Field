@@ -1,0 +1,85 @@
+:root{color-scheme:dark;font:16px system-ui;background:#101820;color:#e4eef3}body{margin:0}main{max-width:940px;margin:auto;padding:20px}header{display:flex;justify-content:space-between;align-items:center}h1{font-size:1.6rem;color:#ffb44c}h2{font-size:1.1rem;margin-top:28px}.stats{display:flex;gap:12px;flex-wrap:wrap}.stat{padding:14px;border:1px solid #426078;flex:1;min-width:120px}.stat strong{display:block;font-size:1.9rem;color:#b5e5e0}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid #34485a}button{background:#263b4b;color:white;border:1px solid #81b0bc;border-radius:4px;padding:10px;cursor:pointer;margin:3px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#17232d;padding:12px}#notice{color:#ffcf8d}.request{padding:12px;border:1px solid #426078;margin-bottom:8px}p{line-height:1.5}
+#map{display:block;width:100%;background:#172b33;border:1px solid #46616d}label{display:block;margin:12px 0 4px}.reference-image{max-width:100%;max-height:400px;object-fit:contain}
+#panama-map iframe{display:block;width:100%;height:clamp(300px,60vh,600px);border:1px solid #46616d}#panama-demo a{color:#9ad9ff}
+#panama-map{height:clamp(320px,65vh,640px);width:100%;position:relative;border:1px solid #46616d;background:#101820}#panama-style{padding:10px;background:#263b4b;color:#fff;border:1px solid #81b0bc}#panama-map .maplibregl-ctrl button{margin:0;padding:0}#panama-map .maplibregl-ctrl-attrib{color:#222}#panama-map .maplibregl-ctrl-attrib a{color:#222}
+#night-controls{border:1px solid #46616d;margin:24px 0;padding:14px}#night-controls input[type=range]{width:min(75%,320px);vertical-align:middle;accent-color:#e1b161}#night-controls output{margin-left:8px}#map,#panama-map canvas{filter:brightness(var(--map-intensity,0.65))}html[data-night="night-red"] #map,html[data-night="night-red"] #panama-map canvas{filter:url(#night-red-filter) brightness(var(--map-intensity,0.65))}html[data-night="night-red"] #night-controls{border-color:#754040;color:#f5b0a8}html[data-night="toner-dark"] #map{background:#080a0b}#night-note{font-size:.9rem;color:#bdd0d9}
+
+#treasure{border:1px solid #54776c;padding:16px;margin-top:24px}#treasure h2{color:#ffb44c;margin-top:0}#hunt-board{height:280px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 25% 25%,#284b38,transparent 43%),radial-gradient(ellipse at 75% 35%,#16485c,transparent 42%),#152923;border:1px solid #54776c}#hunt-board:before{content:'';position:absolute;inset:0;background:linear-gradient(32deg,transparent 48%,#a3b28b55 49%,#a3b28b55 51%,transparent 52%);pointer-events:none}.hunt-point{position:absolute;transform:translate(-50%,-50%);max-width:40%;font-size:.9rem;margin:0;border-color:#e3bd71}.hunt-point[data-found=true]{border-color:#84d4a2;color:#b8f4c9}#hunt-bar{width:100%;accent-color:#e3bd71}#hunt-code{max-width:100%;box-sizing:border-box;padding:8px}#hunt-rank{padding-left:24px}html[data-night=night-red] #hunt-board{filter:url(#night-red-filter) brightness(var(--map-intensity,.65))}html[data-night=toner-dark] #hunt-board{background:#080a0b}html[data-night=muted-dark] #hunt-board{filter:brightness(var(--map-intensity,.65))}
+
+#field-hunt{border:1px solid #54776c;padding:16px;margin-top:24px}#field-hunt input:not([type=checkbox]){box-sizing:border-box;max-width:100%;padding:8px}#fh-compass{display:block;color:#e4eef3}#fh-active[hidden]{display:none}
+
+#qr-dialog{box-sizing:border-box;width:min(94vw,520px);max-height:90vh;overflow:auto;border:1px solid #54776c;border-radius:8px;background:#17232d;color:#e4eef3;padding:18px}#qr-dialog::backdrop{background:#000a}#qr-video{width:100%;max-height:42vh;object-fit:contain;background:#080a0b}#qr-file{max-width:100%}#qr-dialog h2{margin-top:0}
+
+#qr-print-section{border:1px solid #54776c;padding:16px;margin-top:24px}#qr-print-sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.qr-print-card{background:#fff;color:#111;padding:12px;text-align:center;border:1px solid #777;min-width:0;break-inside:avoid}.qr-print-card h3{font-size:1rem;margin:0}.qr-print-card p{font-size:.85rem;margin:6px 0;overflow-wrap:anywhere}.qr-print-card img{display:block;width:100%;max-width:180px;height:auto;aspect-ratio:1;margin:auto}.qr-print-card strong{display:block;font-size:.85rem;overflow-wrap:anywhere}.qr-print-card button{font-size:.8rem} @media print{body.print-qr{background:#fff!important;color:#111!important}body.print-qr main{max-width:none;padding:0}body.print-qr main>:not(#qr-print-section){display:none!important}body.print-qr #qr-print-section{border:0;padding:0;margin:0}body.print-qr #qr-print-section>:not(#qr-print-sheet){display:none!important}body.print-qr #qr-print-sheet{grid-template-columns:repeat(2,minmax(0,1fr));gap:10mm}body.print-qr .qr-print-card{break-inside:avoid;border:1px solid #aaa}body.print-qr .qr-print-card img{width:45mm;max-width:100%}body.print-qr .qr-print-card button{display:none!important}}
+
+#treasure-ar{border:1px solid #54776c;padding:16px;margin-top:24px}#ar-dialog{box-sizing:border-box;width:min(94vw,640px);max-height:90vh;overflow:auto;border:1px solid #54776c;border-radius:8px;background:#17232d;color:#e4eef3;padding:16px}#ar-dialog::backdrop{background:#000a}#ar-canvas{display:block;width:100%;max-height:48vh;object-fit:contain;background:#0b1519}#ar-file{max-width:100%}#ar-status{color:#b5e5e0}
+
+#spatial-engine{border:1px solid #54776c;padding:16px;margin-top:24px}#spatial-overlay[hidden]{display:none!important}#spatial-overlay{position:fixed;inset:0;pointer-events:none;color:#fff;background:transparent}#spatial-hud{position:absolute;left:8px;right:8px;bottom:16px;padding:12px;background:#101820dd;border:1px solid #81b0bc;border-radius:8px;pointer-events:auto}#spatial-hud h3{margin:0;color:#ffb44c}#spatial-hud button{font-size:.85rem}#spatial-crosshair{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:24px;color:#fff;text-shadow:0 1px 4px #000}
+
+#spatial-cloud-summary,#spatial-depth,#spatial-planes,#spatial-capture-count{font-size:.9rem;margin:5px 0}
+
+#spatial-orbit{display:block;width:100%;height:auto;border:1px solid #46616d}#spatial-engine input[type=range]{width:min(90%,340px);accent-color:#ffb44c}
+
+#vision-engine{border:1px solid #54776c;padding:16px;margin-top:24px}#vision-canvas{display:block;width:100%;height:auto;background:#0b1519}
+
+#semantic-canvas{width:100%;height:auto;display:block;background:#0b1519}
+
+#gaussian-canvas{display:block;width:100%;height:auto;max-width:640px;background:#0b1519;border:1px solid #304650;box-sizing:border-box} #gaussian-engine input[type=range]{width:100%;max-width:640px}
+
+#twin-engine input,#twin-engine select{max-width:100%;box-sizing:border-box}#twin-summary{white-space:pre-wrap;overflow-wrap:anywhere}
+
+#georef-engine input,#georef-engine select{max-width:100%}#georef-summary{white-space:pre-wrap;overflow-wrap:anywhere}
+
+#env-canvas{display:block;width:100%;height:auto;max-width:640px;border:1px solid #304650}#env-engine input,#env-engine select{max-width:100%}#env-summary{white-space:pre-wrap;overflow-wrap:anywhere}
+
+#territorial-ar-engine{border:1px solid #54776c;padding:16px;margin-top:24px}#territorial-ar-hud[hidden]{display:none}#spatial-hud{max-height:44vh;overflow:auto}#territorial-ar-live{font-size:.85rem;overflow-wrap:anywhere;color:#b5e5e0}
+
+#cfd-canvas{display:block;width:100%;height:auto;max-width:640px;border:1px solid #304650}#cfd-engine input,#cfd-engine select{max-width:100%}
+
+#pa-demo{border:1px solid #54776c;padding:16px;margin:16px 0}#pa-demo h2{color:#ffb44c;margin-top:0}#pa-demo input,#pa-demo select{max-width:100%;box-sizing:border-box}#pa-demo-checks,#pa-demo-source{overflow-wrap:anywhere;font-size:.85rem}
+
+/* Single-screen operational workspace. No document scroll; large modules have internal scroll. */
+body.cockpit{height:100vh;height:100dvh;overflow:hidden;background:#0c141c;color:#e4eef3;font-size:13px}
+.cockpit main{box-sizing:border-box;width:100%;max-width:none;height:100%;padding:8px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.cockpit main>header{flex:none;min-height:34px;border-bottom:1px solid #34485a}
+.cockpit main>header h1{font-size:18px;margin:0;letter-spacing:.04em}
+.cockpit main>header button{padding:4px 10px;margin:0}
+#cockpit-shell{flex:1;min-height:0;display:grid;grid-template-columns:minmax(210px,245px) minmax(0,1fr) minmax(180px,220px);gap:6px}
+#cockpit-left,#cockpit-info,#cockpit-center{min-width:0;min-height:0;background:#111e28;border:1px solid #34485a;box-sizing:border-box}
+#cockpit-left,#cockpit-info{padding:10px;overflow:auto}
+#cockpit-left h2,#cockpit-info h2{font-size:13px;color:#ffb44c;margin:0 0 8px}
+#cockpit-info p{margin:8px 0;overflow-wrap:anywhere;font-size:12px}#cockpit-info a{color:#8edce6}
+#cockpit-site label,#cockpit-files label{margin:8px 0 3px;font-size:12px;color:#b5c5d0}
+#cockpit-site select,#cockpit-files input{width:100%;max-width:100%;box-sizing:border-box}
+#cockpit-files button{display:block;width:100%;margin:5px 0;text-align:left}
+#cockpit-center{display:flex;flex-direction:column;overflow:hidden}
+#cockpit-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:3px;border-bottom:1px solid #34485a;flex:none}
+#cockpit-nav button{font-size:11px;padding:6px 3px;margin:0;border-color:#34485a;border-radius:0;min-width:0;white-space:normal;line-height:1.1}
+#cockpit-nav button[aria-pressed=true]{color:#101820;background:#ffb44c;border-color:#ffb44c;font-weight:700}
+#cockpit-workspace{flex:1;min-height:0;overflow:hidden;position:relative}
+.cockpit-pane{height:100%;overflow:auto;box-sizing:border-box;padding:8px}
+.cockpit-pane[hidden]{display:none!important}
+.cockpit-pane section,.cockpit-pane fieldset{margin:0 0 8px;padding:8px;min-width:0;box-sizing:border-box}
+.cockpit-pane h2{font-size:14px;margin:0 0 6px;color:#ffb44c}
+.cockpit-pane input,.cockpit-pane select{max-width:100%;box-sizing:border-box}
+.cockpit-pane p{margin:5px 0}
+.cockpit #cockpit-cfd,.cockpit #cockpit-environment{overflow:hidden}
+.cockpit-visual-section{height:100%;display:flex;flex-direction:column;gap:4px;overflow:hidden}
+.cockpit-visual{min-height:100px;flex:1;display:flex;align-items:center;justify-content:center;background:#0b1519;overflow:hidden;border:1px solid #304650}
+.cockpit .cockpit-visual canvas{width:100%!important;height:100%!important;max-width:none!important;max-height:none;object-fit:contain;border:0!important}
+.cockpit-visual-meta{flex:none;max-height:72px;overflow:auto;color:#9de8eb;font-size:12px}
+.cockpit-visual-meta pre{padding:4px;margin:0;font-size:11px}
+.cockpit-controls{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:4px;max-height:36%;overflow:auto}
+.cockpit-controls label{margin:0;font-size:11px}.cockpit-controls input,.cockpit-controls select{width:100%;min-width:0}.cockpit-controls button{margin:0;padding:5px;font-size:11px}
+.cockpit-controls>p{grid-column:1/-1;color:#a6bac8;font-size:10px;margin:1px 0}
+.cockpit #panama-map{height:min(50vh,420px)}#cockpit-drawer{display:none}
+@media(max-width:1050px){#cockpit-shell{grid-template-columns:200px minmax(0,1fr)}#cockpit-info{grid-column:1/-1;max-height:62px;display:flex;gap:10px;align-items:center;overflow:auto;white-space:nowrap;padding:4px 8px}#cockpit-info p{margin:0;max-width:320px;white-space:normal}#cockpit-info h2,#cockpit-info #pa-demo-note,#cockpit-note{display:none}#cockpit-shell{grid-template-rows:minmax(0,1fr) auto}}
+@media(max-width:650px){.cockpit main{padding:4px;gap:3px}#cockpit-shell{display:flex;flex-direction:column;gap:3px;position:relative}#cockpit-left{flex:none;padding:4px;overflow:visible}#cockpit-left h2{display:none}#cockpit-site{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px}#cockpit-site label{margin:0;font-size:10px}#cockpit-site select{font-size:11px;padding:4px}#cockpit-drawer{display:block;font-size:10px;margin:0;padding:5px}
+#cockpit-files{display:none;position:absolute;top:35px;left:0;right:0;z-index:10;background:#17232d;border:1px solid #81b0bc;padding:10px;max-height:60vh;overflow:auto}#cockpit-left.files-open #cockpit-files{display:block}
+#cockpit-center{flex:1}#cockpit-info{flex:none;max-height:46px;font-size:10px}#cockpit-info p{font-size:10px}#cockpit-info #pa-demo-source,#cockpit-info #pa-demo-archive{display:none}#cockpit-nav button{font-size:9px;padding:5px 2px}
+.cockpit-pane{padding:3px}.cockpit-pane section{padding:4px}.cockpit-pane h2{font-size:12px}.cockpit-controls{grid-template-columns:repeat(2,minmax(0,1fr));max-height:43%}.cockpit-controls>p{font-size:10px}.cockpit-visual-meta{max-height:44px;font-size:10px}.cockpit-visual{min-height:100px}}
+@media print{body.cockpit{height:auto;overflow:visible}.cockpit main{height:auto;overflow:visible}body.cockpit.print-qr #cockpit-shell{display:block}body.cockpit.print-qr #cockpit-left,body.cockpit.print-qr #cockpit-info,body.cockpit.print-qr #cockpit-nav{display:none}body.cockpit.print-qr #cockpit-center,body.cockpit.print-qr #cockpit-workspace,body.cockpit.print-qr #cockpit-operations{display:block;overflow:visible;height:auto}body.cockpit.print-qr #cockpit-operations>:not(#qr-print-section){display:none!important}}
+
+#build-version{font-size:10px;color:#9de8eb;font-weight:500;white-space:nowrap;margin-left:8px}.cockpit main>header h1{white-space:normal;min-width:0}
+
+#accepted-panama{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 215px;grid-template-rows:auto minmax(0,1fr);gap:5px;overflow:hidden}#accepted-panama nav{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}#accepted-panama nav button{margin:0;text-align:left}#accepted-panama nav button[aria-pressed=true]{background:#ffb44c;color:#0c141c}#accepted-panama iframe{width:100%;height:100%;border:1px solid #34485a;min-height:0;background:#0c141c}#accepted-panama aside{overflow:auto;padding:8px;border:1px solid #34485a}#accepted-panama aside h2{color:#ffb44c;margin:0 0 8px}#accepted-panama aside div{border-bottom:1px solid #34485a;padding:7px 0}#accepted-panama aside small,#accepted-panama aside strong{display:block}#accepted-panama aside strong{color:#9de8eb;font-size:17px}#cockpit-shell[hidden]{display:none!important}@media(max-width:650px){#accepted-panama{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto}#accepted-panama aside{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;max-height:135px}#accepted-panama aside h2,#accepted-panama aside p{grid-column:1/-1;margin:0;font-size:10px}#accepted-panama aside div{padding:3px}#accepted-panama aside strong{font-size:11px}#accepted-panama nav button{font-size:10px;padding:4px}}

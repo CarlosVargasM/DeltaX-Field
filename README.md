@@ -119,3 +119,7 @@ Fase 18: panel demostración Panamá para los tres IDs del piloto, importación 
 Android 0.2: mapa vectorial de perímetros demo Panamá, herramientas de zoom, marcadores locales, GPS consentido y chat Bluetooth en la misma pantalla. [Alcance](research/android-operational-map.md). Sin mapa base, ni ubicación compartida, ni validación física todavía.
 
 Android 0.3: linterna nativa, marcas persistentes y envío explícito de marcas por Bluetooth con recibos. [Alcance](research/android-field-tools.md). Pruebas físicas pendientes.
+
+## Sistema visual reutilizable PeopleOps V29
+
+[Especificación integral de diseño](docs/design-system/README.md) · [referencia visual](https://carlosvargasm.github.io/DeltaX-PeopleOps/design-system/) · [tokens JSON](docs/design-system/tokens.json) · [CSS reutilizable](docs/design-system/peopleops.css). Incluye iconos originales PNG, tamaños reales de controles, paletas, tipografía, composición responsive, visores y referencia Android. Conserva el CSS original y la procedencia por SHA. La guía no cambia la interfaz actual ni sus motores.

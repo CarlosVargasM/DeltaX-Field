@@ -1,0 +1,396 @@
+{
+  "source_commit": "5e3565c10b58d6dd9c374e939bc2fd19f0e060cd",
+  "verified_date": "2026-12-18",
+  "sources": [
+    {
+      "path": "android/app/src/main/AndroidManifest.xml",
+      "blob_sha": "146ffca44a159ef0a376d324224d546653c20771",
+      "bytes": 1215,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/android/app/src/main/AndroidManifest.xml"
+    },
+    {
+      "path": "android/app/src/main/java/com/deltax/peopleops/FieldMap.java",
+      "blob_sha": "2b7bd6d9bc43c8cf3b2b9c73a1234c36c0370254",
+      "bytes": 7965,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/android/app/src/main/java/com/deltax/peopleops/FieldMap.java"
+    },
+    {
+      "path": "android/app/src/main/java/com/deltax/peopleops/MainActivity.java",
+      "blob_sha": "12f3b7f8877da6529b0cd035147277a47da8a635",
+      "bytes": 17181,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/android/app/src/main/java/com/deltax/peopleops/MainActivity.java"
+    },
+    {
+      "path": "docs/icon-192.png",
+      "blob_sha": "045511a1d4e8f07df442c05afcb53b09c6074f4a",
+      "bytes": 1347,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/icon-192.png"
+    },
+    {
+      "path": "docs/icon-512.png",
+      "blob_sha": "6c7c17e5c878fd5f2facdfb65eef81196b044c51",
+      "bytes": 4725,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/icon-512.png"
+    },
+    {
+      "path": "docs/index.html",
+      "blob_sha": "18699eff0f45d0a037e2f260ce8bbef91a57cb01",
+      "bytes": 5401,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/index.html"
+    },
+    {
+      "path": "docs/manifest.webmanifest",
+      "blob_sha": "e0ef67e1f7ab0da5e1c8613de7d7f6b2f6069f69",
+      "bytes": 358,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/manifest.webmanifest"
+    },
+    {
+      "path": "docs/parcels.css",
+      "blob_sha": "f394a3d7c3b0f117c748f49bcb1d6e4d3cb3de3d",
+      "bytes": 208,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/parcels.css"
+    },
+    {
+      "path": "docs/parcels.html",
+      "blob_sha": "fba652758098d72824de2157fcfe7dc13b2dfe86",
+      "bytes": 2575,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/parcels.html"
+    },
+    {
+      "path": "docs/peopleops/cockpit.mjs",
+      "blob_sha": "c87ebc718f1f28832fcce0a1ff5fe74fdd596557",
+      "bytes": 4725,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/cockpit.mjs"
+    },
+    {
+      "path": "docs/peopleops/community.mjs",
+      "blob_sha": "e4ee7bacd2665a2640627a25e99ccc47d2fe0abb",
+      "bytes": 2177,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/community.mjs"
+    },
+    {
+      "path": "docs/peopleops/coordination.mjs",
+      "blob_sha": "45d3b40a2b7e176d2ee6a983079fa124f654d1d4",
+      "bytes": 2069,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/coordination.mjs"
+    },
+    {
+      "path": "docs/peopleops/demo.css",
+      "blob_sha": "9abeb2b4c46e4e2f8aea9e5da401c6fe8d013e8c",
+      "bytes": 14711,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/demo.css"
+    },
+    {
+      "path": "docs/peopleops/demo.mjs",
+      "blob_sha": "094a4a759c5491cc52912ecc5a8368c59960b21e",
+      "bytes": 5884,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/demo.mjs"
+    },
+    {
+      "path": "docs/peopleops/field-hunt-ui.mjs",
+      "blob_sha": "366e1f0849da2a80772af98fb122be1b77dc48e5",
+      "bytes": 7064,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/field-hunt-ui.mjs"
+    },
+    {
+      "path": "docs/peopleops/field-hunt.mjs",
+      "blob_sha": "e12aefecbf02aa9fbe48795e152ba8dc25e9e510",
+      "bytes": 2059,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/field-hunt.mjs"
+    },
+    {
+      "path": "docs/peopleops/incidents-ui.mjs",
+      "blob_sha": "aa445973b51d1cff16363b45d7747b4080e06fd3",
+      "bytes": 3547,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/incidents-ui.mjs"
+    },
+    {
+      "path": "docs/peopleops/incidents.mjs",
+      "blob_sha": "b02f6c5177f1b52fc95cca2089655f2778fa5d6f",
+      "bytes": 1567,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/incidents.mjs"
+    },
+    {
+      "path": "docs/peopleops/index.html",
+      "blob_sha": "c4592163fa8a4cbb7cf17751273a038b2dd1e37f",
+      "bytes": 21862,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/index.html"
+    },
+    {
+      "path": "docs/peopleops/manifest.webmanifest",
+      "blob_sha": "27ec5fe65b88ce72465946df574f25b66312c081",
+      "bytes": 201,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/manifest.webmanifest"
+    },
+    {
+      "path": "docs/peopleops/map-ui.mjs",
+      "blob_sha": "58195c3d66b0b13ef00b1a76e8857ad89bde83bd",
+      "bytes": 4396,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/map-ui.mjs"
+    },
+    {
+      "path": "docs/peopleops/night-ui.mjs",
+      "blob_sha": "ffd941d540b32ef9eba64e86e0cb31b852e837ab",
+      "bytes": 2000,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/night-ui.mjs"
+    },
+    {
+      "path": "docs/peopleops/night.mjs",
+      "blob_sha": "4bb3f2dc8c1f92ba824ed75ff12243fe1ee1de69",
+      "bytes": 2685,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/night.mjs"
+    },
+    {
+      "path": "docs/peopleops/offline-geo.mjs",
+      "blob_sha": "628457f17361308c6b4605d57bd3febbb11d8cb4",
+      "bytes": 3676,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/offline-geo.mjs"
+    },
+    {
+      "path": "docs/peopleops/panama-accepted-ui.mjs",
+      "blob_sha": "c4218042badbe43d56848860d9112e8943d105c8",
+      "bytes": 2954,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/panama-accepted-ui.mjs"
+    },
+    {
+      "path": "docs/peopleops/panama-demo-ui.mjs",
+      "blob_sha": "87f81ff41c0526283ef611185a3b51dbb09724a8",
+      "bytes": 5669,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/panama-demo-ui.mjs"
+    },
+    {
+      "path": "docs/peopleops/panama-demo.mjs",
+      "blob_sha": "0aacc2822df18c9a53774a3136008550d2eb53ee",
+      "bytes": 1403,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/panama-demo.mjs"
+    },
+    {
+      "path": "docs/peopleops/panama-map.mjs",
+      "blob_sha": "ae30306348be98bbb28a6321739a57360100cf30",
+      "bytes": 4449,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/panama-map.mjs"
+    },
+    {
+      "path": "docs/peopleops/qr-print-ui.mjs",
+      "blob_sha": "8393caaf9e2ee2ba30b644964d5502f26fd26a80",
+      "bytes": 3882,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/qr-print-ui.mjs"
+    },
+    {
+      "path": "docs/peopleops/qr-print.mjs",
+      "blob_sha": "61c2d20fedce0543fbe82b6b1575818853ee203e",
+      "bytes": 1024,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/qr-print.mjs"
+    },
+    {
+      "path": "docs/peopleops/qr-ui.mjs",
+      "blob_sha": "2b5b7322acac3c35d088aaf4995bf8aa815163e4",
+      "bytes": 4686,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/qr-ui.mjs"
+    },
+    {
+      "path": "docs/peopleops/qr.mjs",
+      "blob_sha": "0bc502ae83c62a974f2c585eeb2619832d5c438f",
+      "bytes": 672,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/qr.mjs"
+    },
+    {
+      "path": "docs/peopleops/resources-ui.mjs",
+      "blob_sha": "bb71e5c9f3a6f86fe04cc53cf9c6358537166fcf",
+      "bytes": 3330,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/resources-ui.mjs"
+    },
+    {
+      "path": "docs/peopleops/resources.mjs",
+      "blob_sha": "48ff675d56b398efca7834090f78d3d351fe50dd",
+      "bytes": 1316,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/resources.mjs"
+    },
+    {
+      "path": "docs/peopleops/sensors-ui.mjs",
+      "blob_sha": "bedeb1d9a879718dbbaac7a415ec430a760eb761",
+      "bytes": 3370,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/sensors-ui.mjs"
+    },
+    {
+      "path": "docs/peopleops/sensors.mjs",
+      "blob_sha": "f7d4e86cac4d17b57502f4af2287b0a0ecb57ab4",
+      "bytes": 1192,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/sensors.mjs"
+    },
+    {
+      "path": "docs/peopleops/spatial-cfd-ui.mjs",
+      "blob_sha": "c57ecd22defbaf20ac1f5b5e85ff86ee1960a4e1",
+      "bytes": 4252,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/spatial-cfd-ui.mjs"
+    },
+    {
+      "path": "docs/peopleops/spatial-cfd.mjs",
+      "blob_sha": "624085d891383d6d2c66a927b933c1635c0b166a",
+      "bytes": 1708,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/spatial-cfd.mjs"
+    },
+    {
+      "path": "docs/peopleops/spatial-environment-ui.mjs",
+      "blob_sha": "94d23128ab7f359a16491bec6854488b39b62be1",
+      "bytes": 6958,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/spatial-environment-ui.mjs"
+    },
+    {
+      "path": "docs/peopleops/spatial-environment.mjs",
+      "blob_sha": "62f8c019388f6e9761f53ff857fec8c4776ea06e",
+      "bytes": 7213,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/spatial-environment.mjs"
+    },
+    {
+      "path": "docs/peopleops/spatial-gaussian-ui.mjs",
+      "blob_sha": "59afcc6cc9b685fb545353b8f2fb307d50799d8b",
+      "bytes": 4032,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/spatial-gaussian-ui.mjs"
+    },
+    {
+      "path": "docs/peopleops/spatial-gaussian.mjs",
+      "blob_sha": "e7f77d98c4e5d8db0a8ae50dd6012ae5eff52848",
+      "bytes": 6651,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/spatial-gaussian.mjs"
+    },
+    {
+      "path": "docs/peopleops/spatial-geometry.mjs",
+      "blob_sha": "c307d52cc46780d7864acc246a09f3abc2acd284",
+      "bytes": 2779,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/spatial-geometry.mjs"
+    },
+    {
+      "path": "docs/peopleops/spatial-georef-ui.mjs",
+      "blob_sha": "9af34f927c32fb33ac56c045d3bae619b51d4232",
+      "bytes": 5199,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/spatial-georef-ui.mjs"
+    },
+    {
+      "path": "docs/peopleops/spatial-georef.mjs",
+      "blob_sha": "12514bdaa864f85abe9d9a0baa52485089978205",
+      "bytes": 7679,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/spatial-georef.mjs"
+    },
+    {
+      "path": "docs/peopleops/spatial-import.mjs",
+      "blob_sha": "c6f89be192fd7c2a8769c7238db4cccfc57ef1ab",
+      "bytes": 4075,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/spatial-import.mjs"
+    },
+    {
+      "path": "docs/peopleops/spatial-mesh.mjs",
+      "blob_sha": "69678a9b93d755e3653519fd4061950197394f4c",
+      "bytes": 3549,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/spatial-mesh.mjs"
+    },
+    {
+      "path": "docs/peopleops/spatial-orbit-ui.mjs",
+      "blob_sha": "e5e9801b5bd1d6906abbe47661e39df6ece291d1",
+      "bytes": 5143,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/spatial-orbit-ui.mjs"
+    },
+    {
+      "path": "docs/peopleops/spatial-semantic-ui.mjs",
+      "blob_sha": "9c952891364e1c0473f76e5d39712eb9172a221d",
+      "bytes": 3881,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/spatial-semantic-ui.mjs"
+    },
+    {
+      "path": "docs/peopleops/spatial-semantic.mjs",
+      "blob_sha": "ad1977b0b095f5b06c4bdf9f950944badfd11d6a",
+      "bytes": 1224,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/spatial-semantic.mjs"
+    },
+    {
+      "path": "docs/peopleops/spatial-territorial-ar-ui.mjs",
+      "blob_sha": "0bc90ba4b06bf4d5a9a9907ca5b6513567ec3d80",
+      "bytes": 4864,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/spatial-territorial-ar-ui.mjs"
+    },
+    {
+      "path": "docs/peopleops/spatial-territorial-ar.mjs",
+      "blob_sha": "3101c880c0655ba54f51df77191bafdbe04e3ae0",
+      "bytes": 3243,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/spatial-territorial-ar.mjs"
+    },
+    {
+      "path": "docs/peopleops/spatial-twin-ui.mjs",
+      "blob_sha": "5826d41d007dc4ef62db910afbc1d1be51fa8c7c",
+      "bytes": 7442,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/spatial-twin-ui.mjs"
+    },
+    {
+      "path": "docs/peopleops/spatial-twin.mjs",
+      "blob_sha": "e7a0f3a8d7797b1c8d3a380ea15f7c8154feffa8",
+      "bytes": 4445,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/spatial-twin.mjs"
+    },
+    {
+      "path": "docs/peopleops/spatial-ui.mjs",
+      "blob_sha": "391ba86ca5344ce2439fbd45852c0692695b51dd",
+      "bytes": 11794,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/spatial-ui.mjs"
+    },
+    {
+      "path": "docs/peopleops/spatial-vision-ui.mjs",
+      "blob_sha": "2e6624c0c32bcd06b8c08851da7a3811593c99a5",
+      "bytes": 4277,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/spatial-vision-ui.mjs"
+    },
+    {
+      "path": "docs/peopleops/spatial-vision.mjs",
+      "blob_sha": "d439ae5b810a691786939d35b042e35ac5c84487",
+      "bytes": 1156,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/spatial-vision.mjs"
+    },
+    {
+      "path": "docs/peopleops/spatial.mjs",
+      "blob_sha": "761acbb7de8806259ac3c8edea8d5d852103d4b3",
+      "bytes": 1071,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/spatial.mjs"
+    },
+    {
+      "path": "docs/peopleops/sw.js",
+      "blob_sha": "719c66953b84bedaf3c235112fca568254ed7a34",
+      "bytes": 2384,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/sw.js"
+    },
+    {
+      "path": "docs/peopleops/treasure-ar-ui.mjs",
+      "blob_sha": "76884acf6d039d2baf1446aa926f378d4d006c7b",
+      "bytes": 6238,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/treasure-ar-ui.mjs"
+    },
+    {
+      "path": "docs/peopleops/treasure-ar.mjs",
+      "blob_sha": "aa469701cdab88a39ddbafb655226c24402635f4",
+      "bytes": 2172,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/treasure-ar.mjs"
+    },
+    {
+      "path": "docs/peopleops/treasure-ui.mjs",
+      "blob_sha": "f84f099bedc9cc7e39130449dd62a8bb31940da1",
+      "bytes": 4190,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/treasure-ui.mjs"
+    },
+    {
+      "path": "docs/peopleops/treasure.mjs",
+      "blob_sha": "efa9653ed068b673d9309723a33758f7beaf394b",
+      "bytes": 2731,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/peopleops/treasure.mjs"
+    },
+    {
+      "path": "docs/style.css",
+      "blob_sha": "75d37e1b80e54a82af700341180cf3fabebc3d59",
+      "bytes": 3050,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/docs/style.css"
+    },
+    {
+      "path": "tests/peopleops-cockpit.cjs",
+      "blob_sha": "2c9c3d6cc8fb7432cb5eda66471de7f173cdbf58",
+      "bytes": 2507,
+      "url": "https://github.com/CarlosVargasM/DeltaX-PeopleOps/blob/5e3565c10b58d6dd9c374e939bc2fd19f0e060cd/tests/peopleops-cockpit.cjs"
+    }
+  ]
+}
